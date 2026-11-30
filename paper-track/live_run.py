@@ -12,6 +12,8 @@ the record step. RUNBOOK.md is the procedure; STRATEGY.md the design.
     python3 paper-track/live_run.py check   data/runs/in/<date>-check.json   # same as signal, writes nothing
     python3 paper-track/live_run.py status  [<date>]                   # did today's run finish?
     python3 paper-track/live_run.py draw-orders                        # whole-share buys for the latest margin draw
+    python3 paper-track/live_run.py preflight                          # before writing the input: exit 3 if the market is closed now
+    python3 paper-track/live_run.py fit-buys <buying_power> [<date>]   # resize today's printed buys to the cash the sells left
 
 Exit codes: 0 ok, 2 GUARD tripped (do not trade), 3 market closed (stop).
 
@@ -815,11 +817,82 @@ def cmd_status(date=None):
     return 0
 
 
+def cmd_preflight(now=None):
+    """Run FIRST, before writing data/runs/in/<today>.json (owner 2026-11-30). On an early-close date the
+    regular 15:50 run fires after the 13:00 close; writing its input would overwrite the 12:50 run's input
+    file, which the post-close record and every later audit read. Exit 3 (market closed: stop, write nothing)
+    on a weekend or at/after an early close; 0 otherwise."""
+    from zoneinfo import ZoneInfo
+    now = now or datetime.datetime.now(ZoneInfo('America/New_York'))
+    today, hm = now.date().isoformat(), now.strftime('%H:%M')
+    if now.weekday() >= 5:
+        print(f'MARKET CLOSED: {today} is a weekend. Stop; write nothing.')
+        return 3
+    if today in EARLY_CLOSES and hm >= EARLY_CLOSES[today]:
+        print(f'MARKET CLOSED: {today} closed early at {EARLY_CLOSES[today]} ET (now {hm} ET). Stop; write nothing '
+              f'(data/runs/in/{today}.json holds the 12:50 run\'s input).')
+        return 3
+    print(f'preflight ok: {today} {hm} ET')
+    return 0
+
+
+def fit_buys(orders, buying_power):
+    """Resize the printed BUY orders to the cash actually available after the sells filled (owner 2026-11-30).
+    The signal prices sells at their limits; a sell that fills lower (a re-placed limit inside the 0.3% chase)
+    leaves less cash than the printed buys need, and a whole-share buy over buying power is rejected. Scales
+    every buy by the same factor, floors whole-share limit quantities, and puts the leftover cash (less $1)
+    into the dollar-based stub of the largest buy. Returns (new_buys, fits_unchanged)."""
+    import math
+    buys = [dict(o) for o in orders if o['side'] == 'buy']
+    def cost(o):
+        return o['quantity'] * o['limit'] if o['kind'] == 'limit' else float(o.get('dollars') or 0.0)
+    need = sum(cost(o) for o in buys)
+    if not buys or need <= buying_power:
+        return buys, True
+    f = buying_power / need
+    for o in buys:
+        if o['kind'] == 'limit':
+            o['quantity'] = math.floor(o['quantity'] * f)
+            o['dollars'] = round(o['quantity'] * o['limit'], 2)
+        else:
+            o['dollars'] = round(float(o.get('dollars') or 0.0) * f, 2)
+    left = round(buying_power - sum(cost(o) for o in buys) - 1.0, 2)
+    if left > 0:
+        big = max(buys, key=cost)['symbol']
+        stub = next((o for o in buys if o['symbol'] == big and o['kind'] != 'limit'), None)
+        if stub is None:
+            stub = dict(symbol=big, side='buy', kind='market_dollars', dollars=0.0)
+            buys.append(stub)
+        stub['dollars'] = round(float(stub.get('dollars') or 0.0) + left, 2)
+    return [o for o in buys if (o.get('quantity') or 0) > 0 or (o['kind'] != 'limit' and o.get('dollars', 0) >= 1.0)], False
+
+
+def cmd_fit_buys(buying_power, date=None):
+    date = date or datetime.date.today().isoformat()
+    run = _load_run(date)
+    if not run:
+        print(f'{date}: NO RUN FILE')
+        return 1
+    buys, same = fit_buys(run.get('orders', []), buying_power)
+    print(f"buying power ${buying_power:,.2f}: " + ('the printed buys fit; place them as printed' if same
+          else 'the printed buys do NOT fit; place these instead:'))
+    for o in buys:
+        if o['kind'] == 'limit':
+            print(f"  BUY  {o['symbol']:5} {o['quantity']:>9} sh  LIMIT {o['limit']:.2f}  (~${o['quantity'] * o['limit']:,.2f})")
+        else:
+            print(f"  BUY  {o['symbol']:5} ${o['dollars']:,.2f}  MARKET dollar-based (regular hours)")
+    return 0
+
+
 def main(argv):
     os.chdir(ROOT)                # tracker logs use repo-relative paths
-    if len(argv) < 2 or argv[1] not in ('signal', 'check', 'record', 'status', 'draw-orders'):
+    if len(argv) < 2 or argv[1] not in ('signal', 'check', 'record', 'status', 'draw-orders', 'preflight', 'fit-buys'):
         print(__doc__)
         return 1
+    if argv[1] == 'preflight':
+        return cmd_preflight()
+    if argv[1] == 'fit-buys':
+        return cmd_fit_buys(float(argv[2]), argv[3] if len(argv) > 3 else None)
     if argv[1] == 'draw-orders':
         return cmd_draw_orders()
     if argv[1] == 'status':

@@ -1528,3 +1528,28 @@ def check_risk_brake():
 
 
 check_risk_brake()
+
+
+def check_preflight_and_fit_buys():
+    """Operations fixes (owner 2026-11-30): preflight stops the 15:50 run after an early close before it writes
+    anything; fit-buys resizes printed buys to the cash the sells actually left."""
+    import datetime as _dt
+    from zoneinfo import ZoneInfo
+    import live_run as L
+    tz = ZoneInfo('America/New_York')
+    assert L.cmd_preflight(_dt.datetime(2026, 11, 27, 15, 51, tzinfo=tz)) == 3
+    assert L.cmd_preflight(_dt.datetime(2026, 11, 27, 12, 51, tzinfo=tz)) == 0
+    assert L.cmd_preflight(_dt.datetime(2026, 11, 28, 15, 51, tzinfo=tz)) == 3
+    assert L.cmd_preflight(_dt.datetime(2026, 12, 1, 15, 51, tzinfo=tz)) == 0
+    orders = [dict(symbol='QQQ', side='sell', kind='limit', quantity=499, limit=661.43),
+              dict(symbol='BOXX', side='buy', kind='limit', quantity=2770, limit=119.29),
+              dict(symbol='BOXX', side='buy', kind='market_dollars', dollars=44.27)]
+    b, same = L.fit_buys(orders, 400000.0)
+    assert same and b[0]['quantity'] == 2770
+    b, same = L.fit_buys(orders, 329961.37)          # 2026-11-30: the QQQ sale filled $0.98 under its limit
+    tot = sum(o['quantity'] * o['limit'] if o['kind'] == 'limit' else o['dollars'] for o in b)
+    assert not same and tot <= 329961.37 and 329961.37 - tot < 2.0 and b[0]['quantity'] == 2765, b
+    print('preflight and fit-buys OK')
+
+
+check_preflight_and_fit_buys()

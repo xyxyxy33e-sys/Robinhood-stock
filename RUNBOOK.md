@@ -42,6 +42,11 @@ Account `576391551` only. Everything below is US/Eastern.
 
 ## 1. Trade run — 15:50, Mon–Fri
 
+1.0 **Preflight, before anything else** (owner 2026-11-30): run `python3 paper-track/live_run.py preflight`.
+Exit **3** = market closed (a weekend, or the regular 15:50 run on an early-close day after the 13:00 close):
+stop at once, fetch nothing and **write nothing** — on an early-close day `data/runs/in/<today>.json` holds the
+12:50 run's input and must not be overwritten. Exit 0: carry on with 1.1. (Holidays still exit 3 at 1.3.)
+
 1.1 **Fetch** (four calls, nothing else):
 - `get_equity_quotes` for `QQQ QQEW SPY TQQQ QLD XLU BOXX VIXY` (the core trades SPY from 2026-11-20, SPMO before; the volatility sleeve trades VIXY from 2026-11-11, VIXM before)
 - `get_index_quotes` for VIX, id `3b912aa2-88f9-4682-8ae3-e39520bdf4db`
@@ -71,6 +76,10 @@ the orders. It also writes `data/runs/<today>.json`, which every later step read
 - `LIMIT` lines are whole-share marketable limits. Never chase more than 0.3% beyond the printed limit.
 - `MARKET dollar-based` and `MARKET` stub lines are regular-hours market orders.
 - If a buy exceeds buying power, wait for the sells to fill.
+- **Size the buys to the cash the sells left** (owner 2026-11-30). Once every sell has filled, read
+  `buying_power` (`get_portfolio`) and run `python3 paper-track/live_run.py fit-buys <buying_power>`. If it says
+  the printed buys fit, place them as printed; otherwise place the resized buys it prints instead (a sell that
+  filled under its limit, e.g. after a re-placed limit inside the chase, leaves less cash than the signal assumed).
 - Target 15:54–15:57; never place after 15:59. **Early-close days** (13:00 close, `live_run.EARLY_CLOSES`):
   the trade run fires at 12:50 instead; target 12:54–12:57, never after 12:59. The 15:50 run then exits 3.
 - **VIXY trades in regular hours only on Robinhood (like VIXM before it).** It must fill in this window; if it cannot, it waits for the next open; report that.
