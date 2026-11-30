@@ -98,6 +98,8 @@
           "date": "2026-10-16",
           "kind": "tier-15",
           "amount": 20950.89,
+          "transferred": 20000.0,
+          "transfer_note": "2026-11-30 reconciliation with the app's transfer history (data/transfers.csv): the 16 Oct transfer from 6826 was $20,000.00; the other $950.89 of the cash seen in Agentic that day was already there, so 'amount' is the cash deployed, not the sum transferred",
           "note": "owner draw for the 16 Oct -15% tier, borrowed in 6826 and transferred by the owner; amount = cash seen in Agentic ($21,020.13 - $69.24), above the min(10% acct, 25% collateral) cap of $34,795 by owner choice; Support confirmed internal transfers keep the bonus",
           "bought": [
             {
