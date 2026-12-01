@@ -1,0 +1,48 @@
+=== REAL panel 2015-11-03..2026-11-27  (2783 sessions), 2bp one-way, live design harness_live(vixy_source=old)
+variant                        CAGR  Sharpe   maxDD  tr/yr
+V0 close (baseline)           51.6%   2.102  -16.8%   46.1
+T1 deep-E exit                51.2%   2.093  -16.8%   47.0
+T2 A trim                     51.5%   2.110  -16.8%   54.2
+T3 D ladder                   51.2%   2.101  -16.8%   48.2
+XD D->A/B/C on rise           52.2%   2.124  -16.8%   46.5
+XC C->B/A on rise             52.1%   2.120  -16.8%   46.2
+XO other                      51.7%   2.102  -16.8%   46.1
+ALL (T1+T2+T3+X*)             51.8%   2.140  -16.8%   57.8
+  triggers (sessions >= s0): count / false touches (close back, rebuy) / true / avg fwd-5d QQQ ret after true
+   T1    15 /    5 /   10   fwd5d   0.74%
+   T2    74 /   35 /   39   fwd5d  -0.10%
+   T3    38 /   11 /   27   fwd5d   1.08%
+   XD     9 /    2 /    7   fwd5d  -1.35%
+       X breakdown (stages):
+       {'D>D': 1, 'D>A': 9}
+   XC     4 /    0 /    4   fwd5d  -0.56%
+       X breakdown (stages):
+       {'C>F': 3, 'C>B': 1}
+   XO     1 /    0 /    1   fwd5d   5.50%
+       X breakdown (stages):
+       {'A>D': 1}
+
+=== PROXY panel 2001-01-03..2026-11-27  (6513 sessions), 2bp one-way, live design harness_live(vixy_source=old)
+variant                        CAGR  Sharpe   maxDD  tr/yr
+V0 close (baseline)           34.5%   1.488  -22.1%   42.3
+T1 deep-E exit                34.4%   1.485  -22.1%   43.3
+T2 A trim                     35.0%   1.503  -22.1%   48.9
+T3 D ladder                   34.1%   1.481  -22.1%   44.0
+XD D->A/B/C on rise           34.9%   1.504  -22.1%   42.8
+XC C->B/A on rise             34.5%   1.491  -22.1%   42.8
+XO other                      34.5%   1.491  -22.1%   42.3
+ALL (T1+T2+T3+X*)             35.1%   1.517  -22.1%   52.5
+  triggers (sessions >= s0): count / false touches (close back, rebuy) / true / avg fwd-5d QQQ ret after true
+   T1    31 /   13 /   18   fwd5d   0.52%
+   T2   147 /   70 /   77   fwd5d  -0.06%
+   T3    65 /   18 /   47   fwd5d   0.53%
+   XD    18 /    5 /   13   fwd5d  -0.23%
+       X breakdown (stages):
+       {'D>A': 18, 'D>D': 2}
+   XC    19 /    3 /   16   fwd5d   0.05%
+       X breakdown (stages):
+       {'C>A': 4, 'C>B': 13, 'C>E': 1, 'C>F': 3}
+   XO     5 /    0 /    5   fwd5d   1.63%
+       X breakdown (stages):
+       {'A>C': 1, 'A>D': 3, 'B>A': 1}
+
