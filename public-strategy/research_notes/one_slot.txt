@@ -1,0 +1,11 @@
+         | before tax: CAGR Sharpe MaxDD worst yr | after tax | 2007-2015 pre/after | 2016-9999 pre/after
+live     | 13.09  0.84  -19.6  -12.6            |  9.01     | 12.62 /  8.71    | 13.59 /  9.31   
+best1    | 13.15  0.84  -19.6  -12.0            |  9.06     | 12.66 /  8.74    | 13.67 /  9.38   
+best1pos | 13.09  0.84  -19.6  -12.6            |  9.01     | 12.62 /  8.71    | 13.59 /  9.31   
+
+Months where best1 holds a fund and live holds none (fund, its 6-month return at the pick, its return over the next month, T-bills that month):
+  2015-08-31  TLT  -5.1%  next month +2.0%  T-bills +0.00%
+  2015-09-30  TLT  -4.2%  next month -0.4%  T-bills +0.00%
+  2022-09-30  DBC  -8.3%  next month +5.1%  T-bills +0.30%
+  2022-10-31  VTI  -5.4%  next month +5.2%  T-bills +0.34%
+  2022-11-30  VTI  -0.3%  next month -5.9%  T-bills +0.35%

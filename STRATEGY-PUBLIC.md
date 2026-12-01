@@ -552,3 +552,14 @@ with span N, 2% band. Live: 13.1% / 0.84 / -19.6%, 9.0% after tax; 14.1% / 0.78 
   9.4% to 13.3%, 5.6% to 9.2% after tax; 6.7% to 13.5%, 4.2% to 11.0%. Above-either on the 50-span is 0.2 points ahead on
   2007-2026 (13.3%, 9.2%) and 1.6 behind on 1960-2007 (12.5%, 10.1%, -48% drawdown).
 All twenty are behind live on 1960-2007; none is ahead in both periods. No change.
+
+## One rotation slot in the best fund when none beats T-bills (tested 2026-12-01): no evidence, no change
+
+Owner: "test holding only one BOXX slot and the best fund", on the day the December rotation picked nothing (best: VNQ
++1.2% against T-bills +2.07%). `research_notes/one_slot.py`, `.txt`. Live 13.09% / 0.84 / -19.6%, 9.01% after tax.
+- **Best fund in one slot whatever its return:** 13.15%, 9.06% after tax; halves 12.66 / 13.67 against 12.62 / 13.59.
+  It differs from live in 5 of 232 months (Aug-Sep 2015 TLT, Sep 2022 DBC, Oct-Nov 2022 VTI): the fund's next month was
+  +2.0%, -0.4%, +5.1%, +5.2%, -5.9%. Three up, two down; +0.05 points a year is five coin flips.
+- **Only if the best fund's return is above zero:** identical to live. In all five months the best fund was negative,
+  so a "positive but below T-bills" pick, as VNQ is today, has never occurred in the sample.
+The rotation funds start in 2007, so there is no longer history to settle it. No change.
