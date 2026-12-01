@@ -1,0 +1,40 @@
+1. Bought and held (total return)            CAGR   vol  Sharpe  MaxDD | 2007-15 | 2016-26
+   VNQ                                       5.6  29.5   0.28  -70.2 |   5.7   |   5.6
+   VTI                                      10.2  19.9   0.52  -55.5 |   6.0   |  13.8
+   EFA                                       4.1  21.7   0.22  -61.0 |  -0.8   |   8.1
+   IEF                                       3.2   7.0   0.27  -23.9 |   6.1   |   0.9
+   TLT                                       2.8  15.1   0.16  -48.4 |   7.8   |  -1.0
+   GLD                                       8.8  18.3   0.47  -45.6 |   5.4   |  11.5
+   DBC                                       1.8  19.3   0.11  -76.4 |  -7.0   |   9.4
+
+2. Now (2026-11-19): 1m +2.2%, 3m -4.3%, 6m -1.6%, 12m +8.7%, 3y +32.9%, 5y +3.5%
+   vs its 200-day average -0.3%; below its 252-session high -6.6%; below its all-time high (total return) -6.6%, set 2026-07-28; trailing 12-month distributions 3.7%
+
+3. Daily-return correlation with VNQ: VTI +0.75, IEF -0.15, TLT -0.16; since 2022: VTI +0.67, IEF +0.33, TLT +0.32
+
+4. VNQ at 231 month-ends, by its 6-month return then
+   all months                                          | 231 | next month avg +0.7%, median +1.2%, up  60%, beat T-bills  58%, worst -31.7% | next 3 months avg +2.0%
+   6-month return above T-bills                        | 145 | next month avg +0.8%, median +1.2%, up  59%, beat T-bills  57%, worst -10.6% | next 3 months avg +1.9%
+   positive but below T-bills (as now)                 |  10 | next month avg -2.2%, median +0.3%, up  70%, beat T-bills  50%, worst -31.7% | next 3 months avg -4.0%
+   within 2 points of T-bills, below                   |  14 | next month avg -1.1%, median +0.1%, up  57%, beat T-bills  43%, worst -31.7% | next 3 months avg -0.3%
+   negative                                            |  76 | next month avg +0.9%, median +2.3%, up  61%, beat T-bills  61%, worst -22.7% | next 3 months avg +3.0%
+
+5. By its rank among the seven funds
+   ranked 1st or 2nd and above T-bills (held by the strategy)|  69 | next month avg +0.3%, median +0.8%, up  55%, beat T-bills  54%, worst  -8.4% | next 3 months avg -0.1%
+   ranked 1st                                          |  40 | next month avg -0.5%, median -0.1%, up  48%, beat T-bills  48%, worst  -8.4% | next 3 months avg +0.3%
+   ranked 1st or 2nd                                   |  71 | next month avg -0.4%, median +0.7%, up  54%, beat T-bills  52%, worst -31.7% | next 3 months avg -0.7%
+   ranked 3rd to 7th                                   | 160 | next month avg +1.2%, median +1.8%, up  62%, beat T-bills  61%, worst -22.7% | next 3 months avg +3.2%
+
+6. As a strategy holding: 69 of 231 months (30%); sum of its monthly returns while held +18%, x 25% slot = +4.5 points; by period: 2007-2011 15 months +20%, 2012-2016 26 months -0%, 2017-2021 21 months +14%, 2022-2026 7 months -15%
+   last five times held: 2024-08 +3.3%, 2024-09 -3.4%, 2024-10 +4.3%, 2024-11 -8.4%, 2026-07 -2.5%
+
+7. The whole strategy with one rotation fund left out (all seven tried, so VNQ is not singled out after the fact)
+   left out | CAGR Sharpe MaxDD | after tax | 2007-15 pre/after | 2016-26 pre/after
+   none     | 13.1  0.84  -19.6 |   9.0     |  12.6 /  8.7      |  13.6 /  9.3
+   VTI      | 13.5  0.88  -17.6 |   9.7     |  12.2 /  8.6      |  14.6 / 10.7
+   EFA      | 12.6  0.82  -19.6 |   8.7     |  12.1 /  8.5      |  13.1 /  9.0
+   EEM      | 13.1  0.86  -19.6 |   9.2     |  11.9 /  8.3      |  14.1 / 10.0
+   TLT      | 12.7  0.79  -25.3 |   8.9     |  12.7 /  9.1      |  12.9 /  8.9
+   GLD      | 11.3  0.73  -23.7 |   8.0     |  11.2 /  7.9      |  11.6 /  8.2
+   DBC      | 13.1  0.84  -21.2 |   9.2     |  11.7 /  8.2      |  14.3 / 10.0
+   VNQ      | 13.8  0.90  -18.6 |   9.9     |  12.2 /  8.8      |  15.3 / 10.8

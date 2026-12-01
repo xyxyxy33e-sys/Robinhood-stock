@@ -563,3 +563,19 @@ Owner: "test holding only one BOXX slot and the best fund", on the day the Decem
 - **Only if the best fund's return is above zero:** identical to live. In all five months the best fund was negative,
   so a "positive but below T-bills" pick, as VNQ is today, has never occurred in the sample.
 The rotation funds start in 2007, so there is no longer history to settle it. No change.
+
+## VNQ on its own (studied 2026-12-01): a weak momentum fund; dropping it is a candidate, not adopted
+
+Owner: "analyze vnq on its own". `research_notes/vnq_alone.py`, `.txt`; Jul 2007 - 19 Nov 2026.
+- Bought and held: 5.6% a year, 29.5% volatility, -70.2% worst drop (VTI 10.2%, 19.9%, -55.5%). Correlation with VTI
+  0.75; with Treasuries -0.15 over the whole period but +0.33 since 2022 (it now falls with bonds as well as stocks).
+- Momentum does not work on it: in the 69 months the strategy held it, its next month averaged +0.3% (-0.1% over three
+  months); in the 160 months it ranked 3rd to 7th, +1.2% (+3.2%). When it ranked first, -0.5%. Its 69 months added about
+  4.5 points to the strategy in 19 years, -15% summed over its 7 months since 2022.
+- "Positive but below T-bills", as on 30 Nov 2026: 10 months, next month -2.2% on average (median +0.3%, one -31.7% in
+  Oct 2008), next three months -4.0%. Small sample; no support for holding it now.
+- Leaving one fund out of the rotation, all seven tried: without VNQ 13.8% / 0.90 / -18.6%, 9.9% after tax, against
+  13.1% / 0.84 / -19.6%, 9.0%; halves 12.2 / 15.3 against 12.6 / 13.6 (after tax 8.8 / 10.8 against 8.7 / 9.3). Best of
+  the seven, but it is behind before tax in 2007-2015, it was picked after seeing the data, and leaving out VTI does
+  nearly as well (13.5%, 9.7%), which says some of this is the luck of a seven-way pick. Leaving out GLD costs 1.8
+  points. Candidate for the owner; no change.
