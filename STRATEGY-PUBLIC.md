@@ -579,3 +579,16 @@ Owner: "analyze vnq on its own". `research_notes/vnq_alone.py`, `.txt`; Jul 2007
   the seven, but it is behind before tax in 2007-2015, it was picked after seeing the data, and leaving out VTI does
   nearly as well (13.5%, 9.7%), which says some of this is the luck of a seven-way pick. Leaving out GLD costs 1.8
   points. Candidate for the owner; no change.
+
+## Payouts and fund prices around the ex-dividend date (studied 2026-12-01): no edge to trade
+
+Owner: "research dividend payout to funds price on the period". `research_notes/exdiv.py`, `.txt`; every ex-date of the
+paying funds since Jul 2007 (VNQ 78, VTI 78, EFA 39, EEM 42, IEF 233, TLT 232, DBC 8, SSO 68).
+- On the ex-day the price gives up about the payout: median 63% to 131% of it across funds (VNQ 72%, VTI 103%, EFA 96%,
+  IEF 122%). The ex-day total return (price change plus payout) is not distinguishable from an ordinary day for any
+  fund (t between -1.6 and +1.5).
+- Buying 5 sessions before and selling 5 after earns no more than any 11 sessions: VNQ -0.42% against +0.33%, VTI
+  +0.43% against +0.45%, IEF +0.12% against +0.13%; EEM and DBC are higher on 42 and 8 events (noise).
+- VNQ's December ex-day had a positive total return in 15 of 19 years (average +0.6%), but those days are 20-27 Dec,
+  when stocks in general rise; its Decembers averaged +2.1% with a range of -8.4% to +16.7%, negative in 3 of the last 4.
+Nothing here changes a rule; total return, which the rotation already ranks on, is the right measure.
