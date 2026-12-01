@@ -540,3 +540,15 @@ same three uses, 2% band on each line. Live: 13.1% / 0.84 / -19.6%, 9.0% after t
 - **SSO above either:** 12.5% to 12.9%, 8.7% to 9.0%; 11.8% to 13.0%, 9.6% to 10.6%, drawdowns -43% to -57% on
   1960-2007 (it buys back into falling markets on every bounce). Nearest to live, never ahead of it.
 All fifteen are behind live in both periods, before and after tax. No change.
+
+## Exponential averages in place of simple ones (tested 2026-12-01): rejected
+
+Owner: "try ema instead of sma". Same script (`EMA=10,20,50,100,150`), output `research_notes/second_line_ema.txt`; EMA
+with span N, 2% band. Live: 13.1% / 0.84 / -19.6%, 9.0% after tax; 14.1% / 0.78 / -34.5%, 11.2% (1960-2007).
+- **One EMA line in place of the 200-day SMA** (span 100 / 150 / 200 / 250 / 300): 10.8% to 12.2%, 7.4% to 8.7% after
+  tax; 1960-2007 10.6% to 13.4%, 7.7% to 10.7%, drawdowns -43% to -63%. The 200-span EMA is the worst on 2007-2026
+  (10.8%) and the best on 1960-2007 (13.4%): no stable span, all behind.
+- **EMA as a second line next to the 200-day SMA** (span 10 / 20 / 50 / 100 / 150; half each, above both, above either):
+  9.4% to 13.3%, 5.6% to 9.2% after tax; 6.7% to 13.5%, 4.2% to 11.0%. Above-either on the 50-span is 0.2 points ahead on
+  2007-2026 (13.3%, 9.2%) and 1.6 behind on 1960-2007 (12.5%, 10.1%, -48% drawdown).
+All twenty are behind live on 1960-2007; none is ahead in both periods. No change.

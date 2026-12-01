@@ -8,8 +8,11 @@ Part B: the trend half alone on 1960 - Jun 2007 (built 2x S&P)."""
 import os, sys, json, datetime as dt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np, better as B
-def line(N):
+def line(N, ema=False):
     x = B.X['SPY']; c = np.cumsum(np.insert(x, 0, 0)); m = np.full(B.n, np.nan); m[N - 1:] = (c[N:] - c[:-N]) / N
+    if ema:                                   # EMA with span N (alpha 2/(N+1)), seeded with the first N-day SMA
+        k = 2 / (N + 1)
+        for i in range(N, B.n): m[i] = m[i - 1] + k * (x[i] - m[i - 1])
     g = x / m - 1; on = None; out = [None] * B.n
     for i in range(B.n):
         if np.isnan(g[i]) or np.isnan(B.sma[i]): continue
@@ -17,7 +20,11 @@ def line(N):
     return out
 class S(B.Live):
     def __init__(s, rule=None, **k):
-        super().__init__(**k); s.mode = rule.rstrip('0123456789') if rule else None; s.a = line(200); s.b = line(int(rule[len(s.mode):])) if rule else s.a; s.m = 1.0
+        super().__init__(**k); e = bool(rule) and rule.startswith('e'); rule = rule[1:] if e else rule       # 'e' prefix: the second line is an EMA; 'main' + N: one EMA line in place of the 200-day SMA
+        s.mode = rule.rstrip('0123456789') if rule else None; N = int(rule[len(s.mode):]) if rule else 200
+        if s.mode == 'main': s.a = line(N, True); s.b = s.a; s.mode = None
+        else: s.a = line(200); s.b = line(N, e) if rule else s.a
+        s.m = 1.0
     def step(s, i):
         tr = False; a, b = s.a[i], s.b[i]
         if a is not None:
@@ -35,14 +42,14 @@ class S(B.Live):
             th = 0.5 if s.rot_kind != 'none' else 1.0; t['SSO'] *= s.m
             if s.iefok: t['IEF'] = t.get('IEF', 0) + th * (1 - s.m)
         return t
-RULES = tuple(f"{m}{n}" for n in os.environ.get('LINES', '100,150,300').split(',') for m in ('split', 'and', 'or'))   # LINES=10,15,20,30,50: owner's second run, same day
+RULES = tuple(f"{m}{n}" for n in os.environ.get('LINES', '100,150,300').split(',') for m in ('split', 'and', 'or')) if not os.environ.get('EMA') else tuple(f'emain{n}' for n in ('100', '150', '200', '250', '300')) + tuple(f"e{m}{n}" for n in os.environ['EMA'].split(',') for m in ('split', 'and', 'or'))   # LINES=10,15,20,30,50: owner's second run, same day
 def table(extra, start, end, halves):
-    print(f"{'':9s}| before tax: CAGR Sharpe MaxDD worst yr | after tax | " + ' | '.join(f"{a[:4]}-{b[:4]} pre/after" for a, b in halves) + " | trade days/yr")
+    print(f"{'':10s}| before tax: CAGR Sharpe MaxDD worst yr | after tax | " + ' | '.join(f"{a[:4]}-{b[:4]} pre/after" for a, b in halves) + " | trade days/yr")
     for nm, k in [('live', {})] + [(r, dict(rule=r)) for r in RULES]:
         mk = lambda: S(band=.02, **{**dict(panic=.5), **extra, **k})
         a = B.sim(mk, start=start, end=end); t = B.sim(mk, start=start, end=end, tax=True); sa, st = B.stats(a[0], a[1]), B.stats(t[0], t[1])
         h = [B.stats(*B.sim(mk, start=x, end=y, tax=tx)[:2])[0] for x, y in halves for tx in (False, True)]
-        print(f"{nm:9s}| {sa[0]:5.1f} {sa[1]:5.2f} {sa[2]:6.1f} {sa[3]:6.1f}            | {st[0]:5.1f}     | " + ' | '.join(f"{h[2*j]:5.1f} / {h[2*j+1]:5.1f}     " for j in range(len(halves))) + f" | {a[2] / (len(a[1]) / 252):5.1f}")
+        print(f"{nm:10s}| {sa[0]:5.1f} {sa[1]:5.2f} {sa[2]:6.1f} {sa[3]:6.1f}            | {st[0]:5.1f}     | " + ' | '.join(f"{h[2*j]:5.1f} / {h[2*j+1]:5.1f}     " for j in range(len(halves))) + f" | {a[2] / (len(a[1]) / 252):5.1f}")
 print("A. Whole strategy, Jul 2007 - 19 Nov 2026")
 table({}, '2007-07-02', '9999', [('2007-07-02', '2015-12-31'), ('2016-01-04', '9999')])
 d = json.load(open(os.path.join(B.CACHE, 'GSPC_long.json')))['chart']['result'][0]
