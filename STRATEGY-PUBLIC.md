@@ -514,3 +514,18 @@ alone 14.1% / 0.78 / -34.5%, 11.2% (1960-2007; halves 10.0 / 18.4).
   versions are no better than live. Fails the both-halves bar.
 - Quicker in and slower out (+1% / -3%): worse everywhere.
 No change.
+
+## A second moving-average line next to the 200-day (tested 2026-12-01): rejected
+
+Owner: "what about a second dma line". The 50-day line was already rejected (seven rules, golden cross included).
+`research_notes/second_line.py`, `.txt`: a 100-, 150- or 300-day line with the same 2% band, used three ways (half the
+SSO on each line; SSO only above both; SSO above either). Live: 13.1% / 0.84 / -19.6%, 9.0% after tax (2007-2026);
+trend half alone 14.1% / 0.78 / -34.5%, 11.2% (1960-2007).
+- **100-day:** 12.1% to 12.3%, 8.0% to 8.6% after tax; 1960-2007 11.9% to 12.4% with drawdowns of -45% to -50%.
+- **150-day:** above-both is the best of the nine on 2007-2026 (13.5% / 0.88 / -17.5%, 9.2% after tax) but behind in
+  2007-2015 (12.3% against 12.6%) and well behind on 1960-2007 (13.0%, 9.9% after tax). Half-and-half 13.0%, 9.0%;
+  13.2%, 10.4%. Above-either 12.4%; 13.2% with a -50% drawdown.
+- **300-day:** 12.8% to 13.0%, 8.7% to 9.3% after tax; 1960-2007 13.5% to 14.3%, 10.7% to 11.4%. Above-either is 0.2 to
+  0.3 points ahead after tax in both periods but loses 2007-2015 (11.2% against 12.6%) and deepens the 1960-2007
+  drawdown to -40.8%. Noise.
+No version is ahead in both periods and both halves. No change.
