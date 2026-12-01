@@ -592,3 +592,17 @@ paying funds since Jul 2007 (VNQ 78, VTI 78, EFA 39, EEM 42, IEF 233, TLT 232, D
 - VNQ's December ex-day had a positive total return in 15 of 19 years (average +0.6%), but those days are 20-27 Dec,
   when stocks in general rise; its Decembers averaged +2.1% with a range of -8.4% to +16.7%, negative in 3 of the last 4.
 Nothing here changes a rule; total return, which the rotation already ranks on, is the right measure.
+
+## Each fund by calendar month (studied 2026-12-01): no seasonal rule supported
+
+Owner: "each fund's performance in every month". `research_notes/seasonality.py`, `.txt`; total return by month, Jul
+2007 - Oct 2026, 19-20 observations a cell, 108 cells (about 5 would pass t > 2 by chance; 9 pass with the same sign in
+both halves).
+- Stock funds: best months April (VTI +2.3%, EFA +2.5%, EEM +2.6%, VNQ +3.5%), July (VTI +2.5%, VNQ +3.1%, up 19 of 20
+  years) and November (VTI +2.4%); worst September (VTI -0.5%, VNQ -1.6%).
+- GLD January +3.8% (up 68%); Treasuries strongest in November (TLT +2.1%, IEF +1.2%) and weakest in October (up 30%).
+- The longer S&P record does not back the strongest cell: July averaged +0.3% in 1960-2006 against +2.4% in 2007-2026.
+  What holds in both eras is a weak September (-0.8%, -0.6%), and a firm April and November (+1.1% / +2.3%, +1.6% /
+  +1.6%). December was +1.5% in 1960-2006 and +0.6% since.
+- The seven funds' averages are a point or two a month against monthly swings of 4 to 8 points, and the other six funds
+  have no history before 2007 to check against. Not tested as a rule; nothing here justifies one.
