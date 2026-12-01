@@ -496,3 +496,21 @@ holdings Jul 2007 - 19 Nov 2026; "points" = what the SSO position added to the w
   15). Not actionable: a size cut after re-entry (rec20/rec60) and wider bands are already logged as rejected, because
   the quick re-entries that work (Nov 2023: +23 points) pay for the ones that do not.
 - VIX at entry does not separate winners from losers. After the exit SPY was lower 63 sessions on in 5 of 15 cases.
+
+## Rules suggested by the holdings study (tested 2026-12-01): none adopted; a slower exit is the nearest miss
+
+Owner: "any rules can be found from this?". `research_notes/entry_exit_rules.py`, `.txt`; twelve versions named before
+running. Live: 13.1% / 0.84 / -19.6%, 9.0% after tax (2007-2026; halves 12.6 / 13.6, after tax 8.7 / 9.3); trend half
+alone 14.1% / 0.78 / -34.5%, 11.2% (1960-2007; halves 10.0 / 18.4).
+- **Harder to get in** (3 / 5 / 10 sessions above +2% before buying; buy above +3% / +4%): 12.9% to 13.3% and 8.9% to
+  9.0% after tax on 2007-2026, drawdown 2 points shallower; 13.2% to 14.0%, 10.5% to 11.1% on 1960-2007. Level at best,
+  behind on the long history.
+- **No re-entry for 21 / 42 sessions after an exit:** 13.0% and 12.5% (8.9%, 8.5%); 13.8% and 14.3% (11.0%, 11.3%). The
+  two lengths point opposite ways in the two periods: noise.
+- **Slower to get out** (sell after 5 sessions in a row below -2%; or sell below -4%): 13.2%, 9.4% after tax on
+  2007-2026 and 14.8% to 14.9%, 11.8% on 1960-2007, with 1.0 to 1.1 switches a year against 1.7. But both lose 2007-2015
+  (11.7% and 12.0% against 12.6%; 8.0% and 8.3% after tax against 8.7%) because they sat longer in the 2008 fall, the
+  5-session version deepens the worst drop (-20.6%, and -37.7% against -34.5% on 1960-2007), and the 3-session and -3%
+  versions are no better than live. Fails the both-halves bar.
+- Quicker in and slower out (+1% / -3%): worse everywhere.
+No change.
