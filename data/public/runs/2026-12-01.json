@@ -1,0 +1,160 @@
+{
+ "date": "2026-12-01",
+ "time": "15:51",
+ "trend_on": false,
+ "gap200": 0.01078431389198875,
+ "spy_sma200_adj": 731.5804072509766,
+ "picks": [
+  "BOXX",
+  "BOXX"
+ ],
+ "rotation_asof": "2026-11-30",
+ "momentum": [
+  [
+   "VNQ",
+   0.011715586868003225
+  ],
+  [
+   "DBC",
+   -0.0037312993456913857
+  ],
+  [
+   "VTI",
+   -0.025520734886735674
+  ],
+  [
+   "EFA",
+   -0.026533899920738735
+  ],
+  [
+   "TLT",
+   -0.02678551827186748
+  ],
+  [
+   "EEM",
+   -0.12433503688354841
+  ],
+  [
+   "GLD",
+   -0.2037063727832833
+  ]
+ ],
+ "hurdle": 0.02070504667357942,
+ "target": {
+  "SSO": 0.0,
+  "IEF": 0.0,
+  "VTI": 0.0,
+  "EFA": 0.0,
+  "EEM": 0.0,
+  "TLT": 0.0,
+  "GLD": 0.0,
+  "DBC": 0.0,
+  "VNQ": 0.0,
+  "BOXX": 1.0
+ },
+ "ief_mom": -0.011855713700850035,
+ "ief_ok": false,
+ "fallback": "BOXX",
+ "trend_holding": "BOXX",
+ "vix": 19.35,
+ "sso_scale": 0.5,
+ "spy_vol": 0.3513134443074868,
+ "vix_panic": false,
+ "panic_leg": false,
+ "vix_note": null,
+ "enabled": true,
+ "values": {
+  "SSO": 0.0,
+  "IEF": 0.0,
+  "VTI": 16568.128005,
+  "EFA": 0.0,
+  "EEM": 0.0,
+  "TLT": 0.0,
+  "GLD": 0.0,
+  "DBC": 16619.118075000002,
+  "VNQ": 0.0,
+  "BOXX": 32379.62623008
+ },
+ "cash": 2.69,
+ "total": 65569.56231008,
+ "held": {
+  "SSO": 0.0,
+  "IEF": 0.0,
+  "VTI": 0.2526801677682235,
+  "EFA": 0.0,
+  "EEM": 0.0,
+  "TLT": 0.0,
+  "GLD": 0.0,
+  "DBC": 0.25345781624113645,
+  "VNQ": 0.0,
+  "BOXX": 0.4938209908578616
+ },
+ "drift": 1.0123169931514984,
+ "decision": true,
+ "why": "non-target held: ['VTI', 'DBC']",
+ "orders": [
+  {
+   "side": "SELL",
+   "symbol": "VTI",
+   "quantity": 45.4357,
+   "limit": 364.64,
+   "dollars": 16567.673648,
+   "tax_lots": [
+    {
+     "tax_lot_id": "VTI;2026-11-23;355.42500000;35.43570-OS0000000000IyJ0tT",
+     "quantity": "35.4357",
+     "unit_cost": 355.42,
+     "open_date": "2026-11-23"
+    },
+    {
+     "tax_lot_id": "VTI;2026-11-20;340.81000000;10.00000-OS0000000000IxurtK",
+     "quantity": "10",
+     "unit_cost": 340.81,
+     "open_date": "2026-11-20"
+    }
+   ],
+   "lots_note": null
+  },
+  {
+   "side": "SELL",
+   "symbol": "DBC",
+   "quantity": 555.359,
+   "limit": 29.92,
+   "dollars": 16616.34128,
+   "tax_lots": [
+    {
+     "tax_lot_id": "DBC;2026-11-20;29.36000000;124.00000-OS0000000000Ixurp4",
+     "quantity": "124",
+     "unit_cost": 29.36,
+     "open_date": "2026-11-20"
+    },
+    {
+     "tax_lot_id": "DBC;2026-11-20;29.36000000;3.00000-OS0000000000Ixurp1",
+     "quantity": "3",
+     "unit_cost": 29.36,
+     "open_date": "2026-11-20"
+    },
+    {
+     "tax_lot_id": "DBC;2026-11-23;29.08500000;329.00000-OS0000000000IyJ0tR",
+     "quantity": "329",
+     "unit_cost": 29.09,
+     "open_date": "2026-11-23"
+    },
+    {
+     "tax_lot_id": "DBC;2026-11-23;29.08500000;99.35900-OS0000000000IyJ0tQ",
+     "quantity": "99.359",
+     "unit_cost": 29.09,
+     "open_date": "2026-11-23"
+    }
+   ],
+   "lots_note": null
+  },
+  {
+   "side": "BUY",
+   "symbol": "BOXX",
+   "quantity": 278.2168,
+   "limit": 119.28,
+   "dollars": 33185.699904
+  }
+ ]
+}
