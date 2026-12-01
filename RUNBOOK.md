@@ -194,7 +194,9 @@ carry on.
   11. Footer: prepend today's line to the daily log; "State run lengths ... through <today>"; the NAV index sentence; the
       "QQQ price return ... 2026 to <today>" and "live since 31 Aug: <x> to <today>" figures.
   **On a day with any sell:** the Realized column (below) and the "Realized P&L, last 3 months" table (Robinhood monthly buckets,
-  `get_realized_pnl` span `all`, equity: the last three buckets, a last-3-months total and the all-time total).
+  `get_realized_pnl` span `all`, equity: the last three buckets, a last-3-months total and the all-time total). The last column is
+  **% of account** (owner 2026-12-01), not Robinhood's rate: realized ÷ the average of the recorded `total_value`s over that month
+  (the 3-month row over the three months), shown with the average; the all-time row is realized ÷ net deposits (`data/transfers.csv`).
   **On a state change:** move `class="live-state"` in the six-states table to the new state's row.
   **On a design or instrument change (owner decisions only):** the as-of design text, the six-states table rows, "Live design, at a
   glance", the research notes. Never from a run.
