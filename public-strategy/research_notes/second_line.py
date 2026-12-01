@@ -17,7 +17,7 @@ def line(N):
     return out
 class S(B.Live):
     def __init__(s, rule=None, **k):
-        super().__init__(**k); s.mode = rule[:-3] if rule else None; s.a = line(200); s.b = line(int(rule[-3:])) if rule else s.a; s.m = 1.0
+        super().__init__(**k); s.mode = rule.rstrip('0123456789') if rule else None; s.a = line(200); s.b = line(int(rule[len(s.mode):])) if rule else s.a; s.m = 1.0
     def step(s, i):
         tr = False; a, b = s.a[i], s.b[i]
         if a is not None:
@@ -35,7 +35,7 @@ class S(B.Live):
             th = 0.5 if s.rot_kind != 'none' else 1.0; t['SSO'] *= s.m
             if s.iefok: t['IEF'] = t.get('IEF', 0) + th * (1 - s.m)
         return t
-RULES = tuple(f"{m}{n}" for n in ('100', '150', '300') for m in ('split', 'and', 'or'))
+RULES = tuple(f"{m}{n}" for n in os.environ.get('LINES', '100,150,300').split(',') for m in ('split', 'and', 'or'))   # LINES=10,15,20,30,50: owner's second run, same day
 def table(extra, start, end, halves):
     print(f"{'':9s}| before tax: CAGR Sharpe MaxDD worst yr | after tax | " + ' | '.join(f"{a[:4]}-{b[:4]} pre/after" for a, b in halves) + " | trade days/yr")
     for nm, k in [('live', {})] + [(r, dict(rule=r)) for r in RULES]:

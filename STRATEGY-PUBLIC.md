@@ -529,3 +529,14 @@ trend half alone 14.1% / 0.78 / -34.5%, 11.2% (1960-2007).
   0.3 points ahead after tax in both periods but loses 2007-2015 (11.2% against 12.6%) and deepens the 1960-2007
   drawdown to -40.8%. Noise.
 No version is ahead in both periods and both halves. No change.
+
+## Short second lines: 10, 15, 20, 30, 50 days (tested 2026-12-01): rejected
+
+Owner: "try 10, 15, 20, 30, 50". Same script (`LINES=10,15,20,30,50`), output `research_notes/second_line_short.txt`;
+same three uses, 2% band on each line. Live: 13.1% / 0.84 / -19.6%, 9.0% after tax; 14.1% / 0.78 / -34.5%, 11.2%.
+- **SSO only above both:** 10.0% to 11.0%, 6.0% to 6.7% after tax; 1960-2007 6.8% to 8.4%, 4.0% to 5.6%, drawdowns to
+  -55%. A short line is below its band a third of the time in a rising market, so the strategy keeps selling dips.
+- **Half on each line:** 11.3% to 11.8%, 7.4% to 7.9%; 9.7% to 10.9%, 7.5% to 8.4%; 21 to 25 trade days a year.
+- **SSO above either:** 12.5% to 12.9%, 8.7% to 9.0%; 11.8% to 13.0%, 9.6% to 10.6%, drawdowns -43% to -57% on
+  1960-2007 (it buys back into falling markets on every bounce). Nearest to live, never ahead of it.
+All fifteen are behind live in both periods, before and after tax. No change.
