@@ -465,3 +465,21 @@ Dividends count as gain in the value line; they are not in the realized-gain tab
 noise. Above 50% the 2008-09 drawdown grows quickly (-22.8% at 75%, -28.1% at 100%). 2008 itself: about +15% at 25%,
 +12% at 50%. While the leg is on the strategy holds SSO 12.5%, BOXX 12.5% + the 25% fallback. Live: no trade is forced;
 the larger SSO position is bought at the next trade day (the 6-point gap is inside the 20% drift band).
+
+## Take-profit trigger on SSO (tested 2026-12-01): rejected
+
+Owner: "look into any take profit trigger will be fit". `research_notes/take_profit.py`, `take_profit.txt`; live rules
+otherwise, what is sold sits in cash. Live: 13.1% / 0.84 / -19.6%, 9.0% after tax (Jul 2007 - 19 Nov 2026); trend half
+alone 14.1% / 0.78 / -34.5%, 11.2% (1960 - Jun 2007). Ten versions, named before running:
+- **Fixed gain from entry** (half the SSO at +20 / +30 / +50%, all of it at +30%, or a quarter at each +20%): 10.6% to
+  12.1%, 6.2% to 8.1% after tax; 1960-2007 10.8% to 13.4%, 7.0% to 10.1%. Drawdown 2 points shallower (-17.5%), Sharpe
+  0.85 to 0.90, but 1 to 2.5 points of return a year lost in every period: trends that reach +30% mostly keep going,
+  and the trigger leaves the strategy trimmed on 37% to 74% of trend-on days.
+- **Stretch above the 200-day** (half SSO above +10% / +15%): +10% costs 0.2 to 1.1 points. +15% is level on 2007-2026
+  (13.1%, 8.9% after tax; 12.3% in 2007-2015 against 12.6%) and ahead on 1960-2007 (15.0% against 14.1%, 11.5% against
+  11.2% after tax), all of it from 1984-2007; it acts on 6% to 11% of trend-on days. Fails the both-halves bar; noise.
+- **RSI above 75** (half until under 55): 13.4%, 9.0% after tax on 2007-2026, but 12.3% against 14.1% on 1960-2007.
+- **Trailing stop** (all out 10 / 15% below SSO's high since entry): 9.9% and 11.8%, drawdown deeper (-23% to -24%);
+  it sells the dips the trend rule rides through and buys back higher.
+No version is ahead after tax in both periods. No change: the trend exit, the vol target and the 20% drift reset stay
+the only ways SSO is sold.
