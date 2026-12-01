@@ -483,3 +483,16 @@ alone 14.1% / 0.78 / -34.5%, 11.2% (1960 - Jun 2007). Ten versions, named before
   it sells the dips the trend rule rides through and buys back higher.
 No version is ahead after tax in both periods. No change: the trend exit, the vol target and the 20% drift reset stay
 the only ways SSO is sold.
+
+## SSO holdings one by one, in groups (studied 2026-12-01): descriptive, no rule change
+
+Owner: "study each period and analyze the +/- in different groups". `research_notes/hold_periods.py`, `.txt`. 16 SSO
+holdings Jul 2007 - 19 Nov 2026; "points" = what the SSO position added to the whole strategy's value.
+- 9 winners added +162 points (median 374 days), 7 losers cost -20 (median 28 days); no loser cost more than 4.6.
+- By length: under 90 days 0 of 6 won (-20 points); 90 days to a year 4 of 5 (+32); over a year 5 of 5 (+131).
+  1960-2007: 0 of 8, 4 of 6, 15 of 15. Three holdings (2012-15, 2016-18, 2020-22) made 71% of the total.
+- Every winner gave back 14% to 23% of SSO's price from its best level before the trend exit sold it.
+- Re-entries within 21 sessions of an exit won 2 of 6 (1 of 4 on 1960-2007); after 21-125 sessions off, 6 of 8 (11 of
+  15). Not actionable: a size cut after re-entry (rec20/rec60) and wider bands are already logged as rejected, because
+  the quick re-entries that work (Nov 2023: +23 points) pay for the ones that do not.
+- VIX at entry does not separate winners from losers. After the exit SPY was lower 63 sessions on in 5 of 15 cases.

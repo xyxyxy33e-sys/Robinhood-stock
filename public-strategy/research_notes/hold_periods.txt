@@ -1,0 +1,46 @@
+A. Each SSO holding, Jul 2007 - 19 Nov 2026 (* = still held on 19 Nov 2026)
+  entry       exit         days | SSO price | strategy pts | avg size | best gain | given back | deepest dip | off before | VIX in | SPY 63 sessions after exit
+  2007-08-24  2007-11-12     80 |      -6%  |        -2.3  |     87%  |     +11%  |      -16%  |       -16%  |         7  |  20.7  | -5%
+  2007-12-06  2007-12-17     11 |      -8%  |        -2.0  |     50%  |      +1%  |       -9%  |        -9%  |        17  |  21.0  | -10%
+  2009-06-01  2010-05-20    353 |     +29%  |       +13.2  |     82%  |     +66%  |      -23%  |       -23%  |       365  |  30.0  | +1%
+  2010-09-20  2011-08-04    318 |     +11%  |        +7.2  |     97%  |     +43%  |      -22%  |       -22%  |        84  |  21.5  | +4%
+  2012-01-03  2015-08-21   1326 |    +151%  |       +45.1  |     97%  |    +193%  |      -14%  |       -19%  |       104  |  23.0  | +6%
+  2015-10-28  2016-01-06     70 |      -9%  |        -4.4  |     92%  |      +2%  |      -11%  |       -11%  |        47  |  14.3  | +3%
+  2016-03-18  2018-10-24    950 |     +69%  |       +27.0  |     95%  |    +106%  |      -18%  |       -20%  |        50  |  14.0  | -0%
+  2018-11-07  2018-11-20     13 |     -12%  |        -4.6  |     75%  |      +0%  |      -12%  |       -12%  |        10  |  16.4  | +6%
+  2019-02-19  2020-02-28    374 |     +12%  |        +7.7  |     94%  |     +47%  |      -23%  |       -23%  |        59  |  14.9  | +3%
+  2020-03-02  2020-03-09      7 |     -22%  |        -2.5  |     35%  |      +2%  |      -24%  |       -24%  |         1  |  33.4  | +19%
+  2020-05-27  2022-02-22    636 |     +97%  |       +28.2  |     86%  |    +146%  |      -20%  |       -20%  |        55  |  27.6  | -7%
+  2022-03-25  2022-04-22     28 |     -12%  |        -4.5  |     68%  |      +4%  |      -15%  |       -15%  |        23  |  20.8  | -7%
+  2023-01-23  2023-10-27    277 |      +1%  |        -0.1  |     95%  |     +27%  |      -21%  |       -21%  |       188  |  19.8  | +20%
+  2023-11-02  2025-03-11    495 |     +54%  |       +22.7  |     95%  |     +88%  |      -18%  |       -18%  |         4  |  15.7  | +9%
+  2025-05-12  2026-03-27    319 |     +14%  |        +6.2  |     96%  |     +38%  |      -18%  |       -18%  |        43  |  18.4  | +17%
+  2026-04-08  2026-11-19*   225 |      +8%  |        +5.0  |     92%  |     +30%  |      -17%  |       -17%  |         7  |  21.0  | 
+
+  group                             |  n  | wins      | length         | strategy points
+  all                               |  16 | wins  9 ( 56%) | median   298 d | pts total  +141.8 | avg   +8.9 | worst  -4.6 | best  +45.1
+  winners                           |   9 | wins  9 (100%) | median   374 d | pts total  +162.3 | avg  +18.0 | worst  +5.0 | best  +45.1
+  losers                            |   7 | wins  0 (  0%) | median    28 d | pts total   -20.5 | avg   -2.9 | worst  -4.6 | best   -0.1
+  under 90 days                     |   6 | wins  0 (  0%) | median    20 d | pts total   -20.4 | avg   -3.4 | worst  -4.6 | best   -2.0
+  90 days to 1 year                 |   5 | wins  4 ( 80%) | median   318 d | pts total   +31.5 | avg   +6.3 | worst  -0.1 | best  +13.2
+  over 1 year                       |   5 | wins  5 (100%) | median   636 d | pts total  +130.7 | avg  +26.1 | worst  +7.7 | best  +45.1
+  entry after trend off < 21 sessions|   6 | wins  2 ( 33%) | median    46 d | pts total   +16.3 | avg   +2.7 | worst  -4.6 | best  +22.7
+  entry after off 21-125 sessions   |   8 | wins  6 ( 75%) | median   346 d | pts total  +112.5 | avg  +14.1 | worst  -4.5 | best  +45.1
+  entry after off > 125 sessions    |   2 | wins  1 ( 50%) | median   315 d | pts total   +13.1 | avg   +6.5 | worst  -0.1 | best  +13.2
+  VIX at entry under 18             |   5 | wins  3 ( 60%) | median   374 d | pts total   +48.4 | avg   +9.7 | worst  -4.6 | best  +27.0
+  VIX at entry 18-25                |   8 | wins  4 ( 50%) | median   251 d | pts total   +54.6 | avg   +6.8 | worst  -4.5 | best  +45.1
+  VIX at entry over 25              |   3 | wins  2 ( 67%) | median   353 d | pts total   +38.8 | avg  +12.9 | worst  -2.5 | best  +28.2
+  exits: SPY lower 63 sessions later after 5 of 15; average SPY move after the exit +4.0%; after losing holds +3.9%, after winning holds +4.0%
+
+B. The same groups on 1960 - Jun 2007 (built 2x S&P; points as if the trend half were 50% of a strategy)
+  group                             |  n  | wins      | length         | strategy points
+  all                               |  29 | wins 19 ( 66%) | median   387 d | pts total  +325.5 | avg  +11.2 | worst  -6.6 | best  +67.5
+  winners                           |  19 | wins 19 (100%) | median   479 d | pts total  +371.3 | avg  +19.5 | worst  +0.1 | best  +67.5
+  losers                            |  10 | wins  0 (  0%) | median    44 d | pts total   -45.9 | avg   -4.6 | worst  -6.6 | best   -1.6
+  under 90 days                     |   8 | wins  0 (  0%) | median    40 d | pts total   -38.7 | avg   -4.8 | worst  -6.6 | best   -3.5
+  90 days to 1 year                 |   6 | wins  4 ( 67%) | median   294 d | pts total    +7.6 | avg   +1.3 | worst  -5.6 | best  +10.1
+  over 1 year                       |  15 | wins 15 (100%) | median   533 d | pts total  +356.5 | avg  +23.8 | worst  +2.2 | best  +67.5
+  entry after trend off < 21 sessions|   4 | wins  1 ( 25%) | median    88 d | pts total   -14.5 | avg   -3.6 | worst  -5.6 | best   +0.4
+  entry after off 21-125 sessions   |  15 | wins 11 ( 73%) | median   410 d | pts total  +224.2 | avg  +14.9 | worst  -6.6 | best  +67.5
+  entry after off > 125 sessions    |  10 | wins  7 ( 70%) | median   436 d | pts total  +115.7 | avg  +11.6 | worst  -5.4 | best  +30.9
+  exits: SPY lower 63 sessions later after 13 of 28; average SPY move after the exit +1.5%; after losing holds -2.3%, after winning holds +3.6%
