@@ -139,7 +139,8 @@ carry on.
   - drawdown
   - **tax-year capital gains** (owner 2026-11-11: this account is taxable and the owner offsets it with
     tax-loss harvesting elsewhere, so the aim is to keep its net gain low and visible). One small table for the
-    calendar tax year to date: realized gain/loss from `get_realized_pnl` span `ytd`; the wash-sale-deferred part
+    calendar tax year to date: realized gain/loss from `get_realized_pnl` span `ytd`, once with `asset_classes=['equity']` and once with
+    `['option']` (this account had $2,181 of option losses in Jul–Aug 2026, before the strategy; owner 2026-12-01), shown as two rows; the wash-sale-deferred part
     (from the `wash_sale.flag_wash_sales` line above) and so the estimated reportable net; short- vs long-term
     where `get_equity_tax_lots` / the trade history shows the term; unrealized gain/loss on open lots
     (`get_equity_tax_lots` per held symbol against Friday's close), noting any deferred loss sitting in a lot's
