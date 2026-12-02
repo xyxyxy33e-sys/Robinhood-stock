@@ -232,6 +232,46 @@ def deposit(amount, note=''):
     print('LEDGER:', json.dumps(led)); print(f"TOTAL PUT IN: ${cfg['max_capital']:,.2f}")
 
 
+AUTOPILOT_CASH, SWEEP_MAX = 100.0, 500.0     # owner 2026-12-02: keep $100 of account cash for the autopilot, add the rest
+SWEPT = os.path.join(os.path.dirname(LEDGER), 'deposits.csv')
+
+
+def sweep_deposits(inp):
+    """Owner 2026-12-02 ("keep 100 for autopilot, then keep tracking the future deposit"; chose "add all above $100"):
+    small deposits that land in the account (the autopilot's dividends arrive as unlabelled DEPOSIT rows) are added
+    to the strategy. inp["deposits"] = the account's DEPOSIT rows from get_history ([{"id","amount","date"}]). Each
+    new one of at most SWEEP_MAX is added through deposit() (ledger cash, flows.csv, total put in), but never more
+    than the account's cash above AUTOPILOT_CASH and the strategy's own cash. A larger deposit is only reported: the
+    owner decides. A deposit already credited as a strategy dividend is skipped. Called by `signal` only, when live."""
+    cfg = json.load(open(CONFIG))
+    if not cfg.get('enabled') or not inp.get('deposits'):
+        return 0.0
+    seen = {r['id'] for r in csv.DictReader(open(SWEPT))} if os.path.exists(SWEPT) else set()
+    seen |= {r['id'] for r in csv.DictReader(open(DIVS))} if os.path.exists(DIVS) else set()
+    new = [d for d in inp['deposits'] if d['id'] not in seen and float(d['amount']) > 0]
+    if not new:
+        return 0.0
+    big = [d for d in new if float(d['amount']) > SWEEP_MAX]; small = [d for d in new if float(d['amount']) <= SWEEP_MAX]
+    for d in big:
+        print(f"DEPOSIT NOT ADDED: ${float(d['amount']):,.2f} on {str(d.get('date', ''))[:10]} is above ${SWEEP_MAX:,.0f}; ask the owner (public_run.py deposit).")
+    room = round(float(inp.get('cash', 0.0)) - AUTOPILOT_CASH - load_ledger(cfg)['cash'], 2)
+    want = round(sum(float(d['amount']) for d in small), 2); amt = max(0.0, min(want, room))
+    fresh = not os.path.exists(SWEPT)
+    with open(SWEPT, 'a', newline='') as fh:
+        w = csv.writer(fh)
+        if fresh:
+            w.writerow(['id', 'date', 'amount', 'added_to_strategy'])
+        for d in new:
+            share = 0.0 if d in big or want <= 0 else float(d['amount']) * amt / want
+            w.writerow([d['id'], str(d.get('date', ''))[:10], f"{float(d['amount']):.2f}", f'{share:.2f}'])
+    if amt >= 0.01:
+        print(f"DEPOSITS: {len(small)} new, ${want:,.2f}; ${amt:,.2f} added to the strategy" + ('' if amt == want else f" (the account has only ${max(room, 0):,.2f} above the autopilot's ${AUTOPILOT_CASH:,.0f})"))
+        deposit(amt, f"account deposits swept {inp['date']} (owner 2026-12-02: keep $100 for the autopilot)")
+    elif small:
+        print(f"DEPOSITS: {len(small)} new, ${want:,.2f}; none added (account cash is not above the autopilot's ${AUTOPILOT_CASH:,.0f})")
+    return amt
+
+
 def dividend_watch(today, days=12):
     """Owner 2026-12-02 ("keep tracking the dividend"): Public books some payouts as plain DEPOSIT rows with no ticker
     (the autopilot's show up that way), so a DIVIDEND row cannot be relied on alone. For every fund the strategy holds,
@@ -524,6 +564,8 @@ def compute(inp, need_account=True):
     # The strategy therefore counts only what its own ledger says it bought, never the account's whole position.
     led = load_ledger(cfg)
     pos = {s: float(led['positions'].get(s, 0.0)) for s in UNIVERSE}
+    if 'cash' in inp and float(led['cash']) > float(inp['cash']) + 0.01:
+        raise Guard(f"the strategy's cash ${led['cash']:,.2f} is more than the account's cash ${float(inp['cash']):,.2f} (never margin)")
     short = [f"{s}: ledger {pos[s]:g}, account {acct.get(s, 0.0):g}" for s in UNIVERSE if pos[s] > acct.get(s, 0.0) + 1e-6]
     if short:
         raise Guard(f'account holds fewer shares than the strategy ledger ({"; ".join(short)})')
@@ -682,6 +724,7 @@ def main(argv):
         print(f"MARKET CLOSED: SPY last trade {q['SPY']['last_trade_date']} != {inp['date']}. No action."); return 3
     if argv[1] == 'signal':
         credit_dividends(inp)
+        sweep_deposits(inp)
         for line in dividend_watch(inp['date']):
             print('DIVIDEND WATCH:', line)
     try:

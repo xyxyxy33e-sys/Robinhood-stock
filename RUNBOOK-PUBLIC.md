@@ -26,6 +26,14 @@ individual stocks plus some BOXX, owner 2026-11-20): it trades on its own. The s
   (`data/public/dividends.csv`; commit it and the ledger even when nothing trades). The cash is spent when a regular
   trade is due. Only if idle cash passes 1% of the strategy does `signal` print a buy on its own. The brief never credits.
 
+**Deposit sweep (owner 2026-12-02: "keep 100 for autopilot", add all above it).** Add to the 15:50 input
+`"deposits": [{"id","amount": netAmount,"date": timestamp}]` for every `get_history` row with subType `DEPOSIT` since
+the last run. `signal` adds each new one of $500 or less to the strategy (ledger cash, `flows.csv`, total put in;
+logged in `data/public/deposits.csv`), never more than the account's cash above $100 and the strategy's own cash, and
+prints a `DEPOSITS:` line. A deposit above $500 prints `DEPOSIT NOT ADDED`: ask the owner. Commit `deposits.csv`,
+`flows.csv`, `ledger.json` and `config.json` when a line was printed. The cash is invested at the next strategy trade
+(or when idle cash passes 1%). `signal` raises a guard if the strategy's cash ever exceeds the account's cash.
+
 **Dividend watch (owner 2026-12-02).** Public books some payouts as plain `DEPOSIT` rows with no ticker. `signal`
 prints a `DIVIDEND WATCH:` line for each payout due on a fund the strategy holds (ex-date in the last 12 days or
 ahead) with the dollars to expect. If no `DIVIDEND` row arrives but an unlabelled deposit of about that amount does

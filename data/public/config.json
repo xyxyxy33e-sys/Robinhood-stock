@@ -1,1 +1,5 @@
-{"enabled": true, "max_capital": 64426.67, "note": "LIVE since 2026-11-20. enabled=false would make it a dry run. max_capital = total cash the owner has put into the strategy: $15,000 on 2026-11-20 plus $49,426.67 on 2026-11-23 (data/public/flows.csv; owner: apply all buying power, taken as the account's cash, never margin). The rest of the account is the owner's autopilot basket."}
+{
+ "enabled": true,
+ "max_capital": 64776.8,
+ "note": "LIVE since 2026-11-20. enabled=false would make it a dry run. max_capital = total cash put into the strategy (data/public/flows.csv): $15,000 on 2026-11-20, $49,426.67 on 2026-11-23, and from 2026-12-02 the account's cash above the $100 kept for the autopilot (small deposits are swept in by each 15:50 run). Cash only, never margin. The rest of the account is the owner's autopilot basket."
+}
