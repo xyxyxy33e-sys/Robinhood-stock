@@ -19,8 +19,16 @@ def signal(rule):
         elif rule.startswith('cool'): cool = int(rule[4:])
         elif rule.startswith('xconf'): xconf = int(rule[5:])
         elif rule.startswith('in'): i_ = int(rule[2]) / 100; o_ = int(rule[-1]) / 100
+    prev = None
     for i in range(B.n):
         if np.isnan(g[i]): continue
+        if rule == 'contrarian':       # 2026-12-02: hold SSO while more than 2% UNDER the average, sell once more than 2% OVER
+            on = (g[i] < -.02) if on is None else ((g[i] < .02) if on else (g[i] < -.02)); out[i] = on; continue
+        if rule == 'early':            # 2026-12-02: buy when SPY climbs back above -2%, sell when it drops back below +2% (crossings)
+            if on is None: on = g[i] > .02
+            elif prev is not None and not on and prev <= -.02 < g[i]: on = True
+            elif prev is not None and on and prev >= .02 > g[i]: on = False
+            prev = g[i]; out[i] = on; continue
         up = up + 1 if g[i] > i_ else 0; dn = dn + 1 if g[i] < -o_ else 0
         if on is None: on = g[i] > i_
         elif on and dn >= xconf: on = False; lastexit = i
@@ -36,7 +44,7 @@ class S(B.Live):
         try: tr = super().step(i) or tr
         finally: B.sma[i] = hold
         return tr
-RULES = ('conf3', 'conf5', 'conf10', 'cool21', 'cool42', 'xconf3', 'xconf5', 'in3out2', 'in4out2', 'in2out3', 'in2out4', 'in1out3')
+RULES = tuple(os.environ['RULES'].split(',')) if os.environ.get('RULES') else ('conf3', 'conf5', 'conf10', 'cool21', 'cool42', 'xconf3', 'xconf5', 'in3out2', 'in4out2', 'in2out3', 'in2out4', 'in1out3')
 def table(extra, start, end, halves):
     print(f"{'':9s}| before tax: CAGR Sharpe MaxDD worst yr | after tax | " + ' | '.join(f"{a[:4]}-{b[:4]} pre/after" for a, b in halves) + " | trend switches/yr")
     for nm, k in [('live', {})] + [(r, dict(rule=r)) for r in RULES]:

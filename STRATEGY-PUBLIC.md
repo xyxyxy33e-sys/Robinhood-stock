@@ -606,3 +606,16 @@ both halves).
   +1.6%). December was +1.5% in 1960-2006 and +0.6% since.
 - The seven funds' averages are a point or two a month against monthly swings of 4 to 8 points, and the other six funds
   have no history before 2007 to check against. Not tested as a rule; nothing here justifies one.
+
+## Buying 2% under the average and selling 2% over (tested 2026-12-02): rejected
+
+Owner: "should we buy at 2% under and sell at 2% over?". `research_notes/entry_exit_rules.py` with
+`RULES=contrarian,early`, output `reversed_band.txt`. Live: 13.1% / 0.84 / -19.6%, 9.0% after tax; 14.1% / 0.78 /
+-34.5%, 11.2% (1960-2007).
+- **Contrarian** (hold SSO while SPY is more than 2% under the average, sell once it is more than 2% over): 6.8% / 0.65 /
+  -27.3%, 3.7% after tax; 1960-2007 2.2% / 0.22 / -62.1%. It holds 2x through every bear market (below the average is
+  where the large falls happen) and is in cash through every long rise.
+- **Early** (buy when SPY climbs back above -2%, sell when it drops back below +2%): 7.3%, 4.2% after tax; 4.5% /
+  -63.6%. With the sell level above the buy level a position bought on a bounce that fails never reaches its exit, and
+  one sold on a dip that recovers is never bought back.
+The band has to be buy-above, sell-below: the gap between the two levels is what stops the rule flipping on noise.
