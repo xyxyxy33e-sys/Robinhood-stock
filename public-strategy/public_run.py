@@ -698,7 +698,7 @@ def main(argv):
     if out['orders'] and not out['enabled']:
         print("DRY RUN: data/public/config.json has enabled=false. Do NOT place these orders.")
     if argv[1] == 'brief':
-        spyq = q['SPY']; chg = f" {float(spyq['last']) / float(spyq['close']) - 1:+.1%}" if spyq.get('close') else ''
+        spyq = q['SPY']; chg = f" {float(spyq['last']) / float(spyq['close']) - 1:+.1%} today" if spyq.get('close') else ''     # since the previous close, labelled (owner 2026-12-02)
         sl = since_last(out['date'], out['total']) if 'total' in out else None
         if 'total' in out:                 # for the chat summary, not the push (owner 2026-11-24)
             put = float(cfg.get('max_capital') or 0)
