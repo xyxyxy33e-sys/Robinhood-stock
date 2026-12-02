@@ -26,6 +26,12 @@ individual stocks plus some BOXX, owner 2026-11-20): it trades on its own. The s
   (`data/public/dividends.csv`; commit it and the ledger even when nothing trades). The cash is spent when a regular
   trade is due. Only if idle cash passes 1% of the strategy does `signal` print a buy on its own. The brief never credits.
 
+**Dividend watch (owner 2026-12-02).** Public books some payouts as plain `DEPOSIT` rows with no ticker. `signal`
+prints a `DIVIDEND WATCH:` line for each payout due on a fund the strategy holds (ex-date in the last 12 days or
+ahead) with the dollars to expect. If no `DIVIDEND` row arrives but an unlabelled deposit of about that amount does
+(within a few cents of the strategy's share plus the autopilot's), pass it in `"dividends"` with the deposit's id and
+that fund's ticker and say so in the summary. Never credit an unlabelled deposit that matches no watch line.
+
 ## 2. Morning brief — about 10:00, Mon–Fri (read-only)
 `python3 public-strategy/public_run.py brief /tmp/public_<today>.json`, then ONE push with its `PUSH:` line, as printed.
 The chat summary (not the push) gives the printed `BALANCE:` line: the strategy's value, its percentage change since

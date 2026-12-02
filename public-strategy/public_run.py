@@ -232,6 +232,25 @@ def deposit(amount, note=''):
     print('LEDGER:', json.dumps(led)); print(f"TOTAL PUT IN: ${cfg['max_capital']:,.2f}")
 
 
+def dividend_watch(today, days=12):
+    """Owner 2026-12-02 ("keep tracking the dividend"): Public books some payouts as plain DEPOSIT rows with no ticker
+    (the autopilot's show up that way), so a DIVIDEND row cannot be relied on alone. For every fund the strategy holds,
+    list the payouts whose ex-date fell in the last `days` days or is still ahead, with the dollars to expect, so an
+    unlabelled deposit of about that size can be matched and passed in "dividends" under the fund's ticker."""
+    led = load_ledger(json.load(open(CONFIG))); out = []; t0 = dt.date.fromisoformat(today)
+    for s, sh in led['positions'].items():
+        try:
+            u = f"https://query2.finance.yahoo.com/v8/finance/chart/{s}?range=3mo&interval=1d&events=div"
+            r = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30).read())['chart']['result'][0]
+        except Exception:
+            out.append(f"{s}: payout calendar unavailable"); continue
+        for v in ((r.get('events') or {}).get('dividends') or {}).values():
+            ex = dt.datetime.utcfromtimestamp(v['date'] + (r['meta'].get('gmtoffset', 0) or 0)).date()
+            if (t0 - ex).days <= days:
+                out.append(f"{s} ex-date {ex.isoformat()} ${v['amount']:.4f} a share x {sh:g} = about ${v['amount'] * sh:,.2f}")
+    return out
+
+
 def credit_dividends(inp):
     """Owner 2026-11-24: dividends are reinvested on the next strategy trading day. inp["dividends"] = the account's DIVIDEND
     rows from get_history ([{"id","symbol","amount","date"}]). Each new one on a strategy ETF is added to the
@@ -663,6 +682,8 @@ def main(argv):
         print(f"MARKET CLOSED: SPY last trade {q['SPY']['last_trade_date']} != {inp['date']}. No action."); return 3
     if argv[1] == 'signal':
         credit_dividends(inp)
+        for line in dividend_watch(inp['date']):
+            print('DIVIDEND WATCH:', line)
     try:
         out, cfg = compute(inp)
     except Guard as e:
