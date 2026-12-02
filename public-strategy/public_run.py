@@ -345,7 +345,7 @@ NAMES = {'SSO': '2x S&P 500', 'IEF': '7-10 year Treasuries', 'VTI': 'US total ma
 
 
 def dash_files(inp, outdir):
-    """public_run.py dash <input.json> <outdir>: status.csv, holdings.csv and tax.csv for the dashboard."""
+    """public_run.py dash <input.json> <outdir>: status, holdings, tax, value and spy CSVs for the dashboard."""
     if (inp.get('time') or '') >= '16:00':      # a refresh after the close shows closing prices, not after-hours ones
         session_closes(inp)
     out, cfg = compute(inp)
@@ -371,6 +371,18 @@ def dash_files(inp, outdir):
         r += [f'{c:.2f}', f'{v:.2f}', f'{v - c:.2f}', f'{(v / c - 1) * 100:.2f}' if c > 0 else '']
     w('tax.csv', tax)
     w('value.csv', value_rows(out['date'], out['total'], float(inp['quotes']['SPY']['last']), str(inp.get('time', '')) >= '16:00'))
+    w('spy.csv', spy_rows(out['date'], inp['quotes']['SPY']['last']))
+
+
+def spy_rows(today, last, sessions=252):
+    """SPY against its 200-day average for the dashboard chart (owner 2026-12-01): the last year of sessions, on the
+    dividend-adjusted scale the trend rule uses, with the rule's state on each day (2% band replayed from the start)."""
+    spy = adj_series('SPY', today, last); ds = [d for d in sorted(spy) if d <= today]; on = None; rows = []
+    for i in range(199, len(ds)):
+        sma = sum(spy[x] for x in ds[i - 199:i + 1]) / 200; gap = spy[ds[i]] / sma - 1
+        on = (gap > HYST) if on is None else ((gap > -HYST) if on else (gap > HYST))
+        rows.append([ds[i], f'{spy[ds[i]]:.2f}', f'{sma:.2f}', f'{gap * 100:.2f}', 'On' if on else 'Off'])
+    return [['date', 'spy', 'sma200', 'gap_pct', 'trend']] + rows[-sessions:]
 
 
 def since_last(today, total):
