@@ -619,3 +619,16 @@ Owner: "should we buy at 2% under and sell at 2% over?". `research_notes/entry_e
   -63.6%. With the sell level above the buy level a position bought on a bounce that fails never reaches its exit, and
   one sold on a dip that recovers is never bought back.
 The band has to be buy-above, sell-below: the gap between the two levels is what stops the rule flipping on noise.
+
+## 3% band re-tested under today's rules (2026-12-02): no change
+
+Owner: "test a 3% band". `research_notes/band3.py`, `.txt` (panic leg 50%, vol-target buffer; first logged 2026-11-20).
+| Band | 2007-2026 | after tax | 2007-15 / 2016-26 | 1960-2007 | after tax | 1960-83 / 1984-2007 | switches a year |
+|---|---|---|---|---|---|---|---|
+| 2% (live) | 13.1% / 0.84 / -19.6% | 9.0% | 12.6 / 13.6 | 14.1% / 0.78 / -34.5% | 11.2% | 10.0 / 18.4 | 1.7, 1.2 |
+| 2.5% | 13.3% / 0.85 / -17.5% | 9.3% | 12.1 / 14.3 | 13.9% / 0.77 / -36.9% | 11.0% | 10.1 / 18.0 | 1.2, 1.1 |
+| 3% | 13.1% / 0.84 / -19.6% | 9.1% | 12.5 / 13.7 | 13.4% / 0.75 / -34.6% | 10.7% | 8.7 / 18.5 | 1.1, 1.0 |
+| 4% | 13.6% / 0.87 / -17.5% | 9.6% | 12.5 / 14.5 | 14.8% / 0.81 / -29.1% | 11.8% | 9.8 / 20.3 | 0.8, 0.7 |
+3% is level with 2% on 2007-2026 and 0.7 points behind on 1960-2007 (1.3 behind in 1960-1983). 4% is ahead in both
+periods and behind by 0.1 to 0.2 points in the first half of each; the order 4% > 2% > 2.5% > 3% on the long history is
+not a curve, so the differences are noise. What is solid is fewer switches as the band widens. No change.
