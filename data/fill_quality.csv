@@ -130,3 +130,4 @@ date,symbol,side,quantity,fill_price,ref_price,ref_kind,slippage_bps,notional,no
 2026-11-30,QQQ,sell,0.513958,660.655,658.0,signal_session_close,-40.35,339.55,,0
 2026-11-30,BOXX,buy,2766.0,119.285,119.29,signal_session_close,-0.42,329942.31,,0
 2026-11-30,BOXX,buy,0.159782,119.2875,119.29,signal_session_close,-0.21,19.06,,0
+2026-12-04,BOXX,buy,208.398558,119.33,119.32,signal_session_close,0.84,24868.2,,0
