@@ -1,0 +1,15 @@
+{"date": "2026-12-04", "time": "15:50 ET",
+ "quotes": {
+  "QQQ": {"last": 655.59, "bid": 655.57, "ask": 655.62, "close": 672.16, "close_date": "2026-12-03", "last_trade_date": "2026-12-04"},
+  "QQEW": {"last": 144.91, "bid": 144.90, "ask": 144.98, "close": 147.417, "close_date": "2026-12-03", "last_trade_date": "2026-12-04"},
+  "SPY": {"last": 729.005, "bid": 728.87, "ask": 728.91, "close": 739.18, "close_date": "2026-12-03", "last_trade_date": "2026-12-04"},
+  "TQQQ": {"last": 49.63, "bid": 49.63, "ask": 49.64, "close": 53.67, "close_date": "2026-12-03", "last_trade_date": "2026-12-04"},
+  "QLD": {"last": 72.6323, "bid": 72.63, "ask": 72.64, "close": 76.45, "close_date": "2026-12-03", "last_trade_date": "2026-12-04"},
+  "XLU": {"last": 44.38, "bid": 44.37, "ask": 44.38, "close": 44.65, "close_date": "2026-12-03", "last_trade_date": "2026-12-04"},
+  "BOXX": {"last": 119.3299, "bid": 119.32, "ask": 119.33, "close": 119.31, "close_date": "2026-12-03", "last_trade_date": "2026-12-04"},
+  "VIXY": {"last": 19.43, "bid": 19.41, "ask": 19.44, "close": 18.29, "close_date": "2026-12-03", "last_trade_date": "2026-12-04"}
+ },
+ "vix": 21.68,
+ "qqq_high": 663.90,
+ "positions": {"BOXX": 5475.978268},
+ "idle_cash": 24868.2, "total_value": 678316.1391226132}
