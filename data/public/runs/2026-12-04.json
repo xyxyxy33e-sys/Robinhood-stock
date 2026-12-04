@@ -1,0 +1,96 @@
+{
+ "date": "2026-12-04",
+ "time": "15:51",
+ "trend_on": false,
+ "gap200": -0.0049071797288989805,
+ "spy_sma200_adj": 732.4241368774414,
+ "picks": [
+  "BOXX",
+  "BOXX"
+ ],
+ "rotation_asof": "2026-11-30",
+ "momentum": [
+  [
+   "VNQ",
+   0.011715586868003225
+  ],
+  [
+   "DBC",
+   -0.0037312993456913857
+  ],
+  [
+   "VTI",
+   -0.025520734886735674
+  ],
+  [
+   "EFA",
+   -0.026533899920738735
+  ],
+  [
+   "TLT",
+   -0.02678551827186748
+  ],
+  [
+   "EEM",
+   -0.12433503688354841
+  ],
+  [
+   "GLD",
+   -0.2037063727832833
+  ]
+ ],
+ "hurdle": 0.02070504667357942,
+ "target": {
+  "SSO": 0.0,
+  "IEF": 0.0,
+  "VTI": 0.0,
+  "EFA": 0.0,
+  "EEM": 0.0,
+  "TLT": 0.0,
+  "GLD": 0.0,
+  "DBC": 0.0,
+  "VNQ": 0.0,
+  "BOXX": 1.0
+ },
+ "ief_mom": -0.011855713700850035,
+ "ief_ok": false,
+ "fallback": "BOXX",
+ "trend_holding": "BOXX",
+ "vix": 21.68,
+ "sso_scale": 0.5,
+ "spy_vol": 0.3371138553820844,
+ "vix_panic": false,
+ "panic_leg": false,
+ "vix_note": null,
+ "enabled": true,
+ "values": {
+  "SSO": 0.0,
+  "IEF": 0.0,
+  "VTI": 0.0,
+  "EFA": 0.0,
+  "EEM": 0.0,
+  "TLT": 0.0,
+  "GLD": 0.0,
+  "DBC": 0.0,
+  "VNQ": 0.0,
+  "BOXX": 65592.80597838
+ },
+ "cash": 354.28,
+ "total": 65947.08597838,
+ "held": {
+  "SSO": 0.0,
+  "IEF": 0.0,
+  "VTI": 0.0,
+  "EFA": 0.0,
+  "EEM": 0.0,
+  "TLT": 0.0,
+  "GLD": 0.0,
+  "DBC": 0.0,
+  "VNQ": 0.0,
+  "BOXX": 0.9946278141824774
+ },
+ "drift": 0.0053721858175226345,
+ "decision": false,
+ "why": "holdings match the targets (drift 0.5%)",
+ "orders": []
+}
