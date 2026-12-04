@@ -232,6 +232,7 @@ and `fill_quality.py`, which now measures it.**
 
 | Date | Change | Evidence |
 |---|---|---|
+| 2026-12-04 | **Margin-funded deposits section removed** (operations/docs only): the loan closed 2026-10-19 and draws have been off since 2026-10-16; the section's text stays in git history, the change-log rows below and `data/margin_loan.json` (status `closed`) keep the record; `margin_funding.py` stays inert with draws off | **owner decision** ("remove the margin section" — "won't happen") |
 | 2026-11-30 | **Operations: `live_run.py preflight` and `fit-buys`** (RUNBOOK 1.0 and 1.4); no design change | owner request ("do all of them") after two near-misses: on 2026-11-27 the regular 15:50 run, firing after the 13:00 early close, would have overwritten the 12:50 run's input file (preflight now exits 3 before anything is written; next early close 2026-12-24); on 2026-11-30 a QQQ sale re-placed 0.15% under its limit left $472 less cash than the printed BOXX buy needed (fit-buys resizes the buys to the buying power after the sells); `consistency_check.check_preflight_and_fit_buys` |
 | 2026-11-21 | **Deep-E entry/exit band −6% / −4%** (live from the 2026-11-23 session): the deep-E leg enters on an effective-E day with QQQ's 200-day gap at or below −6% and, once on, stays on (any state, with the hold through F) while the gap is at or below −4%; before that session both lines are −5% (`DEEP_E_ENTRY_GAP200`, `DEEP_E_EXIT_GAP200`, `DEEP_E_BAND_FROM_SESSION`, `deep_e_lines`) | **owner decision** ("Switch to -6/-4"); `harness_live`, hold-through-F design, data to 2026-11-20: real 51.3% / 2.093 / −16.5% → 51.0% / 2.088 / −16.8%, proxy 34.3% / 1.484 / −22.1% → 34.2% / 1.481 / −22.1%; round trips real 19 → 10, proxy 34 → 18 (≤3-session spells 12 → 5 / 22 → 7) with the same days held. Adopted to halve ~half-book round trips and wash-sale chances in a taxable account, which the 2bp cost model does not capture — not for return; exits above −4% lose and −1%/0% double the proxy drawdown (`research_notes/deep_e_hold_2026_11/`) |
 | 2026-11-21 | **Deep-E held through F** (live from the 2026-11-23 session): the deep-E QQQ leg still enters only on an effective-E day with QQQ ≥5% under its 200-day, but once on it stays on in any state while the 200-day gap stays at or below −5%; it leaves only when the gap recovers above −5% (the turn from E to F no longer sells it) (`DEEP_E_HOLD_THROUGH_F`, `DEEP_E_HOLD_FROM_SESSION`, `deep_e_series`; `live_run.reading()['deep_e']`; `harness_live` follows it) | **owner decision** ("Go with option 1"); `harness_live`, live design, data to 2026-11-20: real 50.9% / 2.09 / −16.5% → 51.3% / 2.09 / −16.5%, proxy 34.1% / 1.48 / −22.1% → 34.3% / 1.48 / −22.1%; years that differ 2003 +2.0, 2006 +1.7, 2008 −0.1, 2016 +0.7, 2022 +0.7, 2025 +1.4; binds on a handful of spells only. Rejected: entering in F too (proxy max DD −38.5%; 2001 −24.5, 2002 −16.3, 2008 −11.3 pts) and holding until the state leaves E/F (real 49.8% / 2.02 / −18.3%, 2020 −14.7 pts) (`research_notes/deep_e_hold_2026_11/`) |
@@ -1285,90 +1286,6 @@ do the split-adjusted backtests it is compared with, so it understates total
 return by roughly the two legs' yield (under 1%/yr). DRIP stays on in the
 owner's buy-and-hold accounts (the Roth IRA's VGT; VTI/VXUS in the
 individual account), which the agent does not trade.
-
-## Margin-funded deposits (2026-10-13) — the funding policy's money source
-
-The funding policy (below) still decides WHEN and HOW MUCH. Since 2026-10-13
-the owner funds those events with a **margin loan** in the individual account
-ending 6826 instead of outside cash, with a fixed repay plan
-(`paper-track/margin_funding.py`, ledger `data/margin_loan.json`):
-
-- **Draw.** At each funding event the record/signal run prints
-  `MARGIN DRAW: borrow $X in account 6826 and transfer it to Agentic; then buy …`.
-  The draw is a basket of **whole shares** of the target legs (by target weight)
-  priced at the after-hours buy limit (close + 0.3%), and $X is its cost rounded
-  up to a whole dollar (owner: "borrow a whole number or calculate based on full
-  share so can be bought after hours"), so it can be bought with extended-hours
-  limits as soon as the transfer lands (`live_run.py draw-orders`); whatever is
-  not filled by the next 15:50 run goes to the idle-cash sweep. Draws during an
-  open loan stack on it.
-- **Cap.** The loan outstanding never exceeds min(**10%** of the Agentic
-  account, **25%** of the 6826 marginable collateral). It was 4% / 25% from
-  2026-10-13; on 2026-10-16 the owner raised the account cap (5%, then 10% with
-  a 20% collateral limit, then "Do 10% and 25%"). Collateral on 2026-10-13:
-  VTI + VXUS ≈ $139k (crypto is not marginable), so the collateral limit binds:
-  ≈ $34.8k, about 7.4% of the 16 Oct account of $473k (the 10% account limit,
-  $47.3k, binds only if the collateral rises above ~$189k or the account falls
-  below ~$348k). At a 30% maintenance requirement a margin call would need the
-  collateral to fall ~64% at a $34.8k loan (vs ~48% at $51k and ~6% at the
-  full $98k available; VTI fell 55% in 2008–09) — the draws happen when
-  markets are already down. Because the collateral limit moves with VTI/VXUS,
-  a fall there blocks new draws; it never forces a repay. Netting backtest by cap (real 2015–26 / proxy 2000–26, vs not
-  borrowing): 4% +0.200 / +0.138, **5% +0.257 / +0.169**, 6% +0.294 / +0.209
-  pp/yr; interest and transfers rise with it (real interest $12.2k → $14.7k,
-  transfers 13.0 → 13.9 a year at 5%).
-- **Repay.** The whole loan plus interest, at the first of **recovery** (the
-  strategy NAV index back to the 252-day high it had before the loan's first
-  draw) or **252 sessions** after the first draw. On that day the trade run
-  sells enough to hold the amount as cash (`MARGIN REPAY DUE` push); the owner
-  transfers it to 6826; the loan closes when the cash has left the account.
-  No forced repay on an E/F state.
-- **Netting: no BOXX while a loan is drawn (2026-10-16).** Owner: "the main
-  idea is to avoid paying interest for margin, so when there is a margin, we
-  shouldn't be holding any portion in boxx"; "if it's under the margin amount,
-  just leave it as buying power, give me a notification, I will transfer it".
-  The targets are computed on the **imaginary account** (account + principal
-  already netted), so the risky legs hold the same dollars as with the loan
-  drawn. The BOXX leg pays the loan down first: netted = min(BOXX dollars,
-  principal); only the BOXX above the whole loan is bought. Cash to net is kept
-  back as buying power from the first session and, after **2 sessions in a
-  row**, the trade run pushes `MARGIN REPAY: transfer $X from Agentic to
-  account 6826 …`; the netting is booked once the cash has left. When the BOXX
-  leg shrinks below what was netted (the strategy moving out of BOXX), it
-  pushes `MARGIN DRAW (re-borrow): …` for **the amount netted earlier**, cap or
-  not (owner: "when position shifts out of the boxx, let me know I will
-  transfer in the previous amount back to the account"; again after 2
-  sessions); until that lands the risky legs are scaled to the cash on hand. A move under max($1,000, 1% of the account)
-  is ignored unless it nets or restores the whole loan. Only BOXX nets — VIXM
-  is the hedge. The recovery / 252-session repay covers what is still drawn;
-  if netting already paid it all, the loan closes. Interest stops on each
-  netted dollar from the transfer date.
-  Backtest (same harness, cap 4%, recovery/12m, 5.25%, scratch
-  `margin_net_sim.py`): **+0.134 → +0.200 pp/yr real 2015–26, +0.067 → +0.138
-  proxy 2000–26**; interest $28.9k → $12.2k (real, $500k start); owner
-  transfers 9.4 → 13.0 a year. Band 0.25–2% and 1–5 confirm sessions all land
-  within 0.004 pp/yr; 1% / 2 sessions has the fewest transfers for the gain.
-  Risky dollars are identical, so drawdowns are unchanged. The harness runs the
-  older rows (BOXX ~30% of days on average) and has no VIXM leg, so the live
-  gain is likely smaller.
-- **Draws OFF (2026-10-16).** Owner: "No more margin transfer then". A
-  transfer out of 6826 during its bonus hold period moves part of the bonus
-  with it ($572 on a $1,000 test). `margin_funding.DRAWS_ENABLED = False`: the
-  funding policy still prints its triggers, but there are no new draws and no
-  netting re-borrows. The existing $19,700 loan keeps its repay plan, and the
-  money goes INTO 6826: netting repays it from any BOXX leg (what is netted
-  stays repaid), and the recovery / 252-session rule repays the rest. The 16 Oct
-  −15% catch-up draw ($7,459) was cancelled before any transfer.
-- **The runner never moves money**; it only sizes, reports and holds cash.
-
-Backtest (funding_pct_backtest harness, 5.25%, cap 4%, vs not borrowing; real
-2015–2026 / proxy 2000–2026): recovery-or-12-months **+0.14 / +0.07 pp/yr**;
-recovery-or-6-months-or-E/F +0.01 / −0.08 (the tight exits sell into the
-lows of late 2018, March 2020 and 2022); recovery only +0.38 / +0.25 but loans
-stayed open ~1.5 years (2018, 2022) and ~3 years (2000–03). The proxy runs the
-older A 50/50 row, so these are relative figures. The gain is small either way:
-borrowing adds a few tenths of a point a year, not the funding policy's
-outside-cash effect.
 
 ## Funding policy (owner, 2026-09-07; amount formula ADOPTED 2026-09-16) — reporting duty only
 

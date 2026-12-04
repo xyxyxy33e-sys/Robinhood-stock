@@ -22,16 +22,7 @@ Account `576391551` only. Everything below is US/Eastern.
    so; the post-close run's push carries it.
 5. Time matters more than prose. In the trade window do nothing but steps 1.1–1.5.
 6. Commit only `data/` files the run wrote, one line per commit.
-7. Margin loan (`data/margin_loan.json`, STRATEGY.md "Margin-funded deposits"): `live_run.py` sizes draws,
-   flags the repay and holds the repay cash out of the strategy. Never edit the ledger from a run except
-   by running `live_run.py`; never sweep or reinvest held repay cash.
-   **Netting (2026-10-16):** while a loan is drawn the strategy holds no BOXX up to the loan amount;
-   `live_run.py signal` keeps that cash back (orders already reflect it, the `netted:` line shows the
-   weights) and, after 2 sessions, prints `MARGIN REPAY: transfer $X …` or `MARGIN DRAW (re-borrow): …`.
-   Trade the printed orders as usual; never buy BOXX with cash the run is keeping back.
-   **Draws are OFF (owner 2026-10-16, 6826 bonus hold):** no `MARGIN DRAW` lines are printed; funding
-   triggers are still reported. The existing loan still repays (`MARGIN REPAY`, `MARGIN REPAY DUE`).
-8. **Pre-committed rules (owner 2026-11-19; STRATEGY.md "Pre-committed rules").**
+7. **Pre-committed rules (owner 2026-11-19; STRATEGY.md "Pre-committed rules").**
    - **Risk brake (automatic).** `live_run.py` halves every non-BOXX leg once the strategy NAV is 40% below its
      peak, and goes back to full size once the full-size strategy is within 20% of the peak (state in
      `data/risk_brake.json`). It prints `RISK BRAKE ON/OFF` and a push; trade the printed orders as usual.
@@ -179,7 +170,6 @@ carry on.
 - Derived figures (moving averages, state lines, positions table): `python3 paper-track/dashboard_figures.py <today> SYM=qty@avg_cost ...`.
   Copy the saved page into the scratchpad and change it with the Edit tool (pre-approved), then publish with the Artifact tool.
   No inline `python3 -` scripts: they are not pre-approved and stop an unattended run at a permission prompt.
-- Account value is NET of the margin loan (the `NET` line `live_run.py record` prints: value minus loan + interest), with the gross value beside it.
 - **Daily checklist** (owner 2026-11-20, after a full review; every item, every trading day, whether or not the run traded):
   1. As-of line: weekday + date, state and day count, the legs on, the weights; "next trade run" date; "unattended runs completed ... <today>".
   2. Account value card: value, time, NAV index and day return, drawdown, QQQ day move, what traded.
@@ -222,11 +212,6 @@ carry on.
 - **Lead with whatever needs the owner:**
   - a guard trip, or a missed or fallback run, naming any legs that wait for the open
   - ~~a funding trigger~~ — removed 2026-10-19 (owner); `live_run.py` no longer prints one
-  - a `MARGIN DRAW`, `MARGIN DRAW (re-borrow)`, `MARGIN REPAY` or `MARGIN REPAY DUE` line, quoted exactly
-    (the owner moves the money; the run never does). `live_run.py record` repeats the trade run's margin
-    lines as `PUSH:` so the post-close push carries them.
-    When the owner says a draw's transfer has landed, run `live_run.py draw-orders` and place the printed
-    whole-share limits (extended hours after 16:00, regular hours otherwise).
   - a regime shift
   - a REVERT or AFFIRM verdict
   - missing records
@@ -236,7 +221,6 @@ carry on.
 - **Long-term line.** `data/longterm_watch.json` holds VTI and VXUS entries in the owner's account ending 6826, which is READ-ONLY.
   - Add `LT: VTI ±a%, VXUS ±b% vs entry`.
   - When a level not yet in `reached` closes at or below, lead with `BUY-MORE LEVEL …`, append it to `reached`, and commit.
-- While a margin loan is open, `$X` is the NET value (gross minus loan + interest) and the line adds `· margin $L`.
 - If a re-fire finds today's push already sent, send nothing.
 
 2.7 **Commit** the run's `data/` files: `<today>: <eff state>, <traded|no trade>, NAV ±x%`.
