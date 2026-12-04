@@ -19,3 +19,4 @@ date,amount,direction,source,note
 2026-10-19,3500.00,in,app,Transfer to MCP from individual
 2026-10-23,1500.00,in,app,Transfer to MCP from individual
 2026-10-23,500.00,in,app,Transfer to MCP from individual
+2026-12-03,20000.00,in,owner,"Transfer to MCP (owner: deposited 20000); cash seen 2026-12-03 evening $20,982.68 incl. $982.68 already idle; the 15:50 cash sweep puts it in BOXX (state E)"
