@@ -1,0 +1,7 @@
+{"date": "2026-12-07",
+ "closes": {"QQQ": 644.08, "QQEW": 142.775, "SPMO": 125.64, "SPY": 721.10, "TQQQ": 46.98, "QLD": 70.0761, "XLU": 44.175, "BOXX": 119.3301, "VIXY": 20.635},
+ "fills": [{"symbol": "BOXX", "side": "sell", "quantity": 2842, "price": 119.33},
+           {"symbol": "BOXX", "side": "sell", "quantity": 0.19307, "price": 119.3328},
+           {"symbol": "QQQ", "side": "buy", "quantity": 525, "price": 644.0377},
+           {"symbol": "QQQ", "side": "buy", "quantity": 1.601104, "price": 644.0181}],
+ "session_lag": 0, "total_value": 678514.73993986}
