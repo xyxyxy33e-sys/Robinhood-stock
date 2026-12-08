@@ -736,3 +736,88 @@ off, panic leg).
   -11.5, 2022 -18.8, 2026 -8.0 so far). It still trails SPY in 2019 and 2023 and loses to live in 2008, 2011, 2020, 2025.
 - One signal instead of two: everything rides on the 200-day rule, with no second source of return when it whipsaws.
 Passes the both-halves bar as a risk choice. Not adopted: the owner decides the risk level.
+
+## Four follow-ups (2026-12-08, owner: "Do all"): no rule change; dropping VNQ stays the one live candidate
+
+Data to 8 Dec 2026. Live: 13.0% / 0.84 / -19.6%, 9.1% after tax (2007-15 12.6 / 8.7, 2016-26 13.4 / 9.5).
+
+**1. Rotation that does not double up on US stock** (`research_notes/rot_overlap.py`, `.txt`; six universes named first).
+
+| | CAGR | Sharpe | Max DD | After tax | 2007-15 pre / after | 2016-26 pre / after | Months < -5% | Corr. with SSO |
+|---|---|---|---|---|---|---|---|---|
+| Live (7 funds) | 13.0% | 0.84 | -19.6% | 9.1% | 12.6 / 8.7 | 13.4 / 9.5 | 20 | 0.57 |
+| Without VTI | 13.4% | 0.87 | -17.6% | 9.7% | 12.2 / 8.6 | 14.4 / 10.6 | 18 | 0.50 |
+| Without VNQ | 13.7% | 0.89 | -18.6% | 10.0% | 12.2 / 8.8 | 15.1 / 11.0 | 18 | 0.57 |
+| Without VTI and VNQ | 13.4% | 0.90 | -17.6% | 9.9% | 11.0 / 8.0 | 15.4 / 11.5 | 15 | 0.42 |
+| No US stock while the trend is on | 13.1% | 0.87 | -20.4% | 9.7% | 10.5 / 7.6 | 15.3 / 11.4 | 15 | 0.43 |
+| TLT GLD DBC only while on | 12.4% | 0.95 | -19.0% | 9.4% | 10.7 / 7.8 | 13.9 / 10.6 | 12 | 0.06 |
+| TLT GLD DBC only, always | 12.3% | 0.96 | -19.5% | 9.4% | 10.9 / 8.0 | 13.6 / 10.5 | 12 | 0.04 |
+
+Removing stock funds does what it should to risk (fewer bad months, higher Sharpe, correlation with SSO from 0.57 to
+0.04) but every version is behind before tax in 2007-2015 by 0.4 to 2.1 points; the gains are all 2016-2026. Without
+VNQ is the nearest: ahead after tax in both halves (8.8 against 8.7, 11.0 against 9.5), 0.4 behind before tax in the
+first. Same verdict as the VNQ study: a candidate, not proven. Fails the both-halves bar as tested.
+
+**2. How large a difference is more than noise** (`noise_band.py`, `.txt`; paired block bootstrap, 63-session blocks,
+4000 draws, before tax, annual log return against live).
+
+| Variant | Difference | Standard error | 90% interval | Ahead in |
+|---|---|---|---|---|
+| 1% band | -0.75 | 0.68 | -1.9 to +0.4 | 13% |
+| 3% band | -0.01 | 0.42 | -0.7 to +0.7 | 47% |
+| 4% band | +0.45 | 0.57 | -0.5 to +1.4 | 77% |
+| No vol target | +0.16 | 0.82 | -1.3 to +1.4 | 61% |
+| No panic leg | -0.61 | 0.57 | -1.5 to +0.4 | 14% |
+| Rotation without VTI | +0.35 | 0.48 | -0.4 to +1.2 | 78% |
+| Rotation without VNQ | +0.66 | 0.47 | -0.1 to +1.4 | 92% |
+| Rotation TLT GLD DBC only | -0.58 | 1.10 | -2.4 to +1.2 | 30% |
+| 75 trend / 25 rotation | +0.84 | 1.07 | -1.0 to +2.6 | 79% |
+| Trend on the whole account | +1.42 | 2.15 | -2.2 to +5.0 | 76% |
+| Unlevered trend + rotation | -2.85 | 1.06 | -4.6 to -1.1 | 1% |
+| Live minus SPY held | +2.36 | 2.63 | -1.8 to +6.8 | 82% |
+
+Placebo, the average's window from 180 to 220 sessions: 12.6% to 13.4%, standard deviation 0.32 points. **Yardstick:
+for a small rule change the standard error is about 0.5 points a year on these 19 years, so under about 1 point is
+noise and nothing logged so far clears it except leverage itself (unlevered: -2.9, 1% of draws ahead).** The live
+rules' own lead over SPY, +2.4 points, is not statistically established on this window either (82%); the case for
+them rests on the drawdown (-20% against -55%) and on 1960-2007, not on the 2007-2026 return.
+
+**3. The trend rule unchanged on other markets** (`other_markets.py`, `.txt`; 13 indexes, local currency, Yahoo
+closes, assumed dividends, US T-bill as cash everywhere, 2x built, before tax).
+
+| Market (from) | Index held: CAGR / Sharpe / DD | 1x when on: CAGR / Sharpe / DD | Live rule 2x: CAGR / Sharpe / DD |
+|---|---|---|---|
+| S&P 500 (1929) | 9.2 / 0.56 / -85 | 10.0 / 0.82 / -51 | 13.2 / 0.72 / -60 |
+| Nasdaq Comp (1972) | 11.2 / 0.62 / -77 | 11.8 / 0.89 / -56 | 16.0 / 0.81 / -43 |
+| Russell 2000 (1988) | 9.5 / 0.53 / -59 | 6.5 / 0.52 / -38 | 6.5 / 0.40 / -47 |
+| NYSE Comp (1971) | 9.7 / 0.65 / -58 | 8.8 / 0.82 / -27 | 10.2 / 0.59 / -56 |
+| Canada TSX (1980) | 9.0 / 0.64 / -49 | 9.2 / 0.91 / -27 | 12.0 / 0.71 / -40 |
+| UK FTSE 100 (1985) | 9.1 / 0.60 / -47 | 6.8 / 0.63 / -26 | 7.6 / 0.45 / -50 |
+| Germany DAX (1989) | 8.0 / 0.47 / -73 | 9.0 / 0.67 / -27 | 9.9 / 0.53 / -42 |
+| France CAC (1991) | 7.6 / 0.45 / -63 | 6.4 / 0.53 / -30 | 5.9 / 0.37 / -49 |
+| Japan Nikkei (1971) | 7.9 / 0.47 / -76 | 7.1 / 0.57 / -44 | 7.5 / 0.45 / -61 |
+| Hong Kong (1988) | 9.2 / 0.48 / -64 | 7.4 / 0.52 / -48 | 10.1 / 0.53 / -64 |
+| Australia (1993) | 9.0 / 0.64 / -51 | 6.8 / 0.67 / -23 | 8.9 / 0.53 / -40 |
+| Korea KOSPI (1998) | 10.7 / 0.51 / -55 | 11.5 / 0.67 / -39 | 11.4 / 0.59 / -61 |
+| Brazil Bovespa (1994) | 19.3 / 0.71 / -64 | 12.9 / 0.67 / -60 | 13.1 / 0.61 / -76 |
+
+The signal's risk effect is general: unlevered, it cuts the worst drop in all 13 markets and raises Sharpe in 11.
+Its return effect is not: unlevered it returns more than the index in 5 of 13, and the levered live rule in 7 of 13,
+losing on the Russell 2000, FTSE, CAC, Nikkei, Australia and Brazil. The large return edge is a US large-cap result
+(S&P, Nasdaq) plus Canada and Germany; on choppier, lower-trend markets 2x whipsaw costs more than leverage earns.
+Reason to expect less from the rule on the S&P than its backtest shows, and no reason to change it.
+
+**4. Tax handling** (`tax_handling.py`, `.txt`; after tax).
+
+| | After tax | 2007-15 | 2016-26 | Events |
+|---|---|---|---|---|
+| Live | 9.10% | 8.70 | 9.47 | |
+| Year-end loss harvest into a similar fund | 9.07% | 8.70 | 9.45 | 18 harvests |
+| Harvest at any month-end when 5% under cost | 8.85% | 8.54 | 9.15 | 11 |
+| Keep a rotation fund 300-365 days old with a gain until long-term | 9.18% | 8.46 | 9.81 | 4 delays |
+| Year-end harvest + long-term wait | 9.15% | 8.45 | 9.79 | |
+
+Harvesting adds nothing: losses are realized soon anyway by the next signal and carry forward, while the swap costs
+10bp and restarts the holding period. The long-term wait fired four times in 19 years and its halves point opposite
+ways. Lot choice is already handled live (highest cost first). The tax drag is the short-term gains on SSO and
+rotation exits, which only fewer switches can reduce. No change.

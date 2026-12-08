@@ -1,0 +1,17 @@
+market          from       | index held        | 1x when on, cash off | live rule (2x, vol target) | 2x held            | rule ahead of index? | on-days  switches/yr
+                           | CAGR Sharpe MaxDD  | CAGR Sharpe MaxDD    | CAGR Sharpe MaxDD          | CAGR  MaxDD        | 1x rule / 2x rule    |
+S&P 500 1960-   1929-01-15 |   9.2  0.56  -85.0 |  10.0  0.82  -51.4   |  13.2  0.72  -59.8         |   9.7  -98.8       | yes / yes            |  71%      1.5
+Nasdaq Comp     1972-02-15 |  11.2  0.62  -77.4 |  11.8  0.89  -56.1   |  16.0  0.81  -43.4         |  12.5  -97.7       | yes / yes            |  71%      1.9
+Russell 2000    1988-09-20 |   9.5  0.53  -58.9 |   6.5  0.52  -37.5   |   6.5  0.40  -46.9         |  10.3  -88.0       | no  / no             |  70%      2.4
+NYSE Comp       1971-01-12 |   9.7  0.65  -57.6 |   8.8  0.82  -27.2   |  10.2  0.59  -55.8         |  11.0  -86.1       | no  / yes            |  75%      1.7
+Canada TSX      1980-07-15 |   9.0  0.64  -48.9 |   9.2  0.91  -26.5   |  12.0  0.71  -40.1         |  10.5  -78.0       | yes / yes            |  73%      1.6
+UK FTSE 100     1985-01-11 |   9.1  0.60  -47.2 |   6.8  0.63  -26.3   |   7.6  0.45  -49.6         |  10.9  -79.4       | no  / no             |  76%      2.0
+Germany DAX     1989-01-12 |   8.0  0.47  -72.7 |   9.0  0.67  -27.4   |   9.9  0.53  -42.2         |   7.2  -95.2       | yes / yes            |  71%      1.8
+France CAC      1991-03-18 |   7.6  0.45  -62.5 |   6.4  0.53  -30.2   |   5.9  0.37  -48.9         |   6.9  -90.6       | no  / no             |  68%      2.2
+Japan Nikkei    1971-01-25 |   7.9  0.47  -76.2 |   7.1  0.57  -43.9   |   7.5  0.45  -60.5         |   5.7  -99.3       | no  / no             |  65%      2.3
+Hong Kong HSI   1988-01-21 |   9.2  0.48  -64.2 |   7.4  0.52  -47.5   |  10.1  0.53  -63.8         |   7.9  -90.1       | no  / yes            |  65%      2.5
+Australia       1993-11-29 |   9.0  0.64  -51.4 |   6.8  0.67  -22.8   |   8.9  0.53  -39.6         |  12.3  -80.0       | no  / no             |  76%      1.6
+Korea KOSPI     1998-01-12 |  10.7  0.51  -54.6 |  11.5  0.67  -38.5   |  11.4  0.59  -60.8         |  10.4  -86.4       | yes / yes            |  62%      2.0
+Brazil Bovespa  1994-05-16 |  19.3  0.71  -63.8 |  12.9  0.67  -59.8   |  13.1  0.61  -76.1         |  24.3  -92.0       | no  / no             |  70%      3.0
+
+13 markets: unlevered rule returns more than the index in 5, the live rule in 7; see the table for Sharpe and drawdown

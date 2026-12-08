@@ -1,0 +1,20 @@
+Jul 2007 - 2026-12-08, 4890 sessions; difference in annual log return against the live rules, points
+variant                           | diff  | s.e. | 90% interval   | ahead in
+1% band                           | -0.75 | 0.68 | -1.92 to +0.35 |  13%
+3% band                           | -0.01 | 0.42 | -0.67 to +0.72 |  47%
+4% band                           | +0.45 | 0.57 | -0.48 to +1.41 |  77%
+no vol target                     | +0.16 | 0.82 | -1.27 to +1.44 |  61%
+no panic leg                      | -0.61 | 0.57 | -1.51 to +0.39 |  14%
+rotation without VTI              | +0.35 | 0.48 | -0.40 to +1.16 |  78%
+rotation without VNQ              | +0.66 | 0.47 | -0.13 to +1.42 |  92%
+rotation TLT GLD DBC only         | -0.58 | 1.10 | -2.37 to +1.24 |  30%
+75 trend / 25 rotation            | +0.84 | 1.07 | -0.95 to +2.60 |  79%
+trend on the whole account        | +1.42 | 2.15 | -2.15 to +4.95 |  76%
+unlevered trend (VTI) + rotation  | -2.85 | 1.06 | -4.60 to -1.09 |   1%
+
+live rules minus SPY held         | +2.36 | 2.63 | -1.75 to +6.79 |  82%
+live rules, annual log return     | 12.22 | 3.01 | +7.16 to +17.25 |
+
+placebo: the average's window, everything else live (CAGR %, difference from 200)
+180:13.1(+0.1)  185:13.4(+0.4)  190:13.3(+0.3)  195:13.3(+0.3)  200:13.0(+0.0)  205:12.8(-0.2)  210:12.9(-0.1)  215:12.6(-0.4)  220:12.6(-0.4)
+range 12.6 to 13.4, standard deviation 0.32 points
