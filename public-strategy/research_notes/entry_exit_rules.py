@@ -7,6 +7,12 @@ logged. Named before running; live rules otherwise (in above +2%, out below -2%,
   in3out2 / in4out2        harder to get in: buy above +3% / +4%, sell below -2%
   in2out3 / in2out4        slower to get out: buy above +2%, sell below -3% / -4%
   in1out3                  quicker in, slower out
+2026-12-08, owner: "test a faster re-entry after the trend is off" (RULES=in1out2,in0out2,half0,reb10,reb15,reb20):
+  in1out2 / in0out2        buy back above +1% / above the average itself; sell below -2% as now
+  half0                    half the SSO once SPY is back above the average, the full amount above +2%; sell below -2%
+  reb10 / reb15 / reb20    while off, also buy back once SPY closes 10/15/20% above its lowest close since the exit;
+                           such a position is sold if SPY closes below that low, and follows the normal rule once SPY
+                           is back within 2% of the average
 Part B: the trend half alone on 1960 - Jun 2007 (built 2x S&P)."""
 import os, sys, json, datetime as dt
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -29,6 +35,19 @@ def signal(rule):
             elif prev is not None and not on and prev <= -.02 < g[i]: on = True
             elif prev is not None and on and prev >= .02 > g[i]: on = False
             prev = g[i]; out[i] = on; continue
+        if rule and rule.startswith('reb'):
+            th = int(rule[3:]) / 100; p = B.X['SPY'][i]
+            if on is None: on = g[i] > .02; low = p; early = False
+            elif on and early:
+                if g[i] > -.02: early = False
+                elif p < low: on = False; low = p
+            elif on:
+                if g[i] < -.02: on = False; low = p
+            else:
+                low = min(low, p)
+                if g[i] > .02: on = True
+                elif p >= low * (1 + th): on = True; early = g[i] <= -.02
+            out[i] = on; continue
         up = up + 1 if g[i] > i_ else 0; dn = dn + 1 if g[i] < -o_ else 0
         if on is None: on = g[i] > i_
         elif on and dn >= xconf: on = False; lastexit = i
@@ -36,13 +55,23 @@ def signal(rule):
         out[i] = on
     return out
 class S(B.Live):
-    def __init__(s, rule=None, **k): super().__init__(**k); s.sig = signal(rule)
+    def __init__(s, rule=None, **k):
+        super().__init__(**k); s.half0 = rule == 'half0'; s.sig = signal('in0out2' if s.half0 else rule); s.hf = 1.0
+    def target(s):
+        t = super().target()
+        if s.on and s.hf != 1.0 and 'SSO' in t: t['SSO'] *= s.hf
+        return t
     def step(s, i):
         tr = False; new = s.sig[i]
         if new is not None and new != s.on: s.on = new; tr = True
         hold = B.sma[i]; B.sma[i] = np.nan           # the parent must not recompute the trend state
         try: tr = super().step(i) or tr
         finally: B.sma[i] = hold
+        if s.half0 and s.on:
+            g = B.X['SPY'][i] / B.sma[i] - 1; hf = 1.0 if (g > .02 or (s.hf == 1.0 and not tr)) else .5
+            if tr and g <= .02: hf = .5
+            if hf != s.hf: s.hf = hf; tr = True
+        elif s.half0: s.hf = .5
         return tr
 RULES = tuple(os.environ['RULES'].split(',')) if os.environ.get('RULES') else ('conf3', 'conf5', 'conf10', 'cool21', 'cool42', 'xconf3', 'xconf5', 'in3out2', 'in4out2', 'in2out3', 'in2out4', 'in1out3')
 def table(extra, start, end, halves):
@@ -51,10 +80,10 @@ def table(extra, start, end, halves):
         mk = lambda: S(band=.02, **{**dict(panic=.5), **extra, **k})
         a = B.sim(mk, start=start, end=end); t = B.sim(mk, start=start, end=end, tax=True); sa, st = B.stats(a[0], a[1]), B.stats(t[0], t[1])
         h = [B.stats(*B.sim(mk, start=x, end=y, tax=tx)[:2])[0] for x, y in halves for tx in (False, True)]
-        sg = signal(k.get('rule')); idx = [i for i in range(1, B.n) if start <= B.dates[i] <= end and sg[i] is not None and sg[i - 1] is not None]
+        sg = signal('in0out2' if k.get('rule') == 'half0' else k.get('rule')); idx = [i for i in range(1, B.n) if start <= B.dates[i] <= end and sg[i] is not None and sg[i - 1] is not None]
         sw = sum(sg[i] != sg[i - 1] for i in idx) / (len(idx) / 252)
         print(f"{nm:9s}| {sa[0]:5.1f} {sa[1]:5.2f} {sa[2]:6.1f} {sa[3]:6.1f}            | {st[0]:5.1f}     | " + ' | '.join(f"{h[2*j]:5.1f} / {h[2*j+1]:5.1f}     " for j in range(len(halves))) + f" | {sw:4.1f}")
-print("A. Whole strategy, Jul 2007 - 19 Nov 2026")
+print(f"A. Whole strategy, Jul 2007 - {B.dates[-1]}")
 table({}, '2007-07-02', '9999', [('2007-07-02', '2015-12-31'), ('2016-01-04', '9999')])
 d = json.load(open(os.path.join(B.CACHE, 'GSPC_long.json')))['chart']['result'][0]
 gs = {(dt.datetime(1970, 1, 1) + dt.timedelta(seconds=t)).date().isoformat(): v for t, v in zip(d['timestamp'], d['indicators']['quote'][0]['close']) if v}

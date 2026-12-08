@@ -651,3 +651,22 @@ block and holds 12 of the 15 worst months (Apr 2009 -11.0, Oct 2015 -9.2, Sep 20
 SPY up with the trend on is many small months where the rotation pair lagged SPY; SPY down with the trend on is the
 2x leg (Mar 2026 -6.8, Nov 2026 -6.4). Each half against half of SPY over all months: trend half +45.6 points,
 rotation half -0.7: the rotation half has added nothing over SPY before its lower drawdown is counted. No change.
+
+## Faster re-entry after the trend switches off (tested 2026-12-08): rejected
+
+Owner: "test a faster re-entry after the trend is off", after the months-behind-SPY study put missed rebounds first.
+Already logged: a 1% band both ways (replaced by 2%), +1% in / -3% out (worse everywhere), short second lines used as
+"above either" (behind), the reversed band. New here, named before running, exit unchanged at -2%:
+`research_notes/entry_exit_rules.py` with `RULES=in1out2,in0out2,half0,reb10,reb15,reb20`, output `fast_reentry.txt`,
+data to 8 Dec 2026. Live: 13.0% / 0.84 / -19.6%, 9.1% after tax (2007-2026; halves 12.6 / 13.4, after tax 8.7 / 9.5);
+trend half alone 14.1% / 0.78 / -34.5%, 11.2% (1960-2007; halves 10.0 / 18.4).
+- **Buy back above +1% / above the average itself:** 11.9% and 11.6%, 8.3% and 8.2% after tax, behind in both halves
+  (10.8 and 9.9 against 12.6 in 2007-2015); 1960-2007 13.4% and 13.7% with drawdowns of -36.5% and -39.6%. Switches rise
+  from 1.7 a year to 2.5 and 3.4: the extra entries are mostly bounces that fail.
+- **Half size above the average, full above +2%:** 11.9%, 8.4% after tax; 13.9%, 11.1%. Behind everywhere.
+- **Buy back 10 / 15 / 20% off the low since the exit:** 12.9%, 12.8%, 13.0% (9.1%, 9.0%, 9.1% after tax); 0.4 ahead in
+  2016-2026 at 10% and 0.6 behind in 2007-2015 (the 2008 bear-market rallies). On 1960-2007 10% and 15% are 0.1 and 0.3
+  ahead (11.4%, 11.5% after tax) with the gain all in 1960-1983 and a loss in 1984-2007; 20% is behind with a -44.6%
+  drawdown. No level is ahead in both periods and both halves; within noise.
+The rebounds the strategy misses and the failed bounces it avoids look the same on the day; buying earlier collects
+both. No change.
