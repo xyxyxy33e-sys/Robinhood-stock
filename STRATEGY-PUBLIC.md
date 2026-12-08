@@ -821,3 +821,21 @@ Harvesting adds nothing: losses are realized soon anyway by the next signal and 
 10bp and restarts the holding period. The long-term wait fired four times in 19 years and its halves point opposite
 ways. Lot choice is already handled live (highest cost first). The tax drag is the short-term gains on SSO and
 rotation exits, which only fewer switches can reduce. No change.
+
+## LVHD, the low-volatility high-dividend fund (studied 2026-12-08): no role for it
+
+Owner: "And what about lvhd, look into it". Franklin U.S. Low Volatility High Dividend ETF: about 115 US stocks chosen
+for yield and low price and earnings volatility, a quarter utilities, then financials and staples; 0.27% a year, about
+3.6% yield; listed 28 Dec 2015, so only 2016 on (no 2008, no first half). `research_notes/lvhd.py`, `.txt`.
+- **The fund itself, 2016 - 8 Dec 2026:** 9.1% a year against 13.9% for SPY, volatility 15.3% against 17.8%, beta 0.61,
+  correlation with SSO 0.71. It held up in slow declines (2018 Q4 -5.4% against -13.5%; 2022 -1.8% against -18.2%) and
+  not at all in a crash (Feb-Mar 2020 -36.9% against -33.7%; worst drop -37.3%).
+- **In the rotation list** (top 2 of 8): 13.3% / 0.90 / -18.4%, 9.4% after tax against live 13.4% / 0.90 / -19.6%,
+  9.5%; picked in 16 of 131 months. In place of VNQ 14.0%, 9.8%; in place of VTI 13.3%, 9.6%. The VNQ swap's gain is the
+  removal of VNQ: the list without VNQ and without LVHD does 15.1% / 1.00 / -18.6%, 11.0% on the same days.
+- **Held by the trend half while the trend is off:** 12.5% / 0.85 / -19.0%, 8.6% after tax. Behind, as utilities and
+  staples were.
+- **Held in place of the rotation half:** 13.1% / 0.84 / -33.1%, 10.1% after tax; VTI in the same seat 15.1% / -32.3%,
+  12.2%. A 20% held slice: 12.8% / 0.93 / -19.7%, 9.1%.
+A stock fund with less upside and the same crash risk, and its 3.6% yield is taxed every year. Same verdict as the
+utilities and staples test of 2026-11-20. No change.

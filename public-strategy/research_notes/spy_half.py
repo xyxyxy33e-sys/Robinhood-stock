@@ -21,27 +21,28 @@ class H(B.Live):
         t = {k: v * .5 for k, v in t.items()}
         if not s.only_on or s.on: t[s.fund] = t.get(s.fund, 0) + .5
         return t
-L = lambda **k: B.Live(band=.02, panic=.5, **k)
-C_ = {'live': lambda **k: B.sim(lambda: L(), **k),
-      'spy_reset': lambda **k: B.sim(lambda: H(band=.02, panic=.5), **k),
-      'spy_drift': lambda **k: B.blend([lambda: L(rot='none'), lambda: B.Static({'SPY': 1.0})], [.5, .5], **k),
-      'spy_on': lambda **k: B.sim(lambda: H(only_on=True, band=.02, panic=.5), **k),
-      'vti_reset': lambda **k: B.sim(lambda: H(fund='VTI', band=.02, panic=.5), **k),
-      'rot+spy': lambda **k: B.sim(lambda: H(keep_rot=.5, band=.02, panic=.5), **k),
-      'trend only': lambda **k: B.sim(lambda: L(rot='none'), **k),
-      'spy held': lambda **k: B.sim(lambda: B.Static({'SPY': 1.0}), **k)}
-print(f"Jul 2007 - {B.dates[-1]}")
-print(f"{'':11s}| before tax: CAGR Sharpe MaxDD worst yr | after tax CAGR MaxDD | 2007-2015 pre/after  DD | 2016-2026 pre/after  DD | trade days/yr")
-for nm, f in C_.items():
-    a = f(); b = f(tax=True); h1 = f(end='2015-12-31'); h1t = f(end='2015-12-31', tax=True); h2 = f(start='2016-01-04'); h2t = f(start='2016-01-04', tax=True)
-    sa, sb, s1, s1t, s2, s2t = (B.stats(x[0], x[1]) for x in (a, b, h1, h1t, h2, h2t)); y = len(a[1]) / 252
-    print(f"{nm:11s}| {sa[0]:5.1f} {sa[1]:5.2f} {sa[2]:6.1f} {sa[3]:6.1f}            | {sb[0]:5.1f} {sb[2]:6.1f}       | {s1[0]:5.1f} / {s1t[0]:4.1f} {s1[2]:6.1f} | {s2[0]:5.1f} / {s2t[0]:4.1f} {s2[2]:6.1f} | {a[2] / y:4.1f}")
-print("\ncalendar years, before tax")
-res = {nm: f() for nm, f in C_.items() if nm in ('live', 'spy_reset', 'spy_on', 'spy held')}
-ds = list(res['live'][1]); yrs = sorted({d[:4] for d in ds})
-print('year  ' + ''.join(f"{n:>11s}" for n in res))
-for y in yrs:
-    ix = [k for k, d in enumerate(ds) if d[:4] == y]; row = ''
-    for n, a in res.items():
-        nav = np.r_[1.0, a[0]]; row += f"{nav[ix[-1] + 1] / nav[ix[0]] - 1:+11.1%}"
-    print(y + '  ' + row)
+if __name__ == "__main__":
+    L = lambda **k: B.Live(band=.02, panic=.5, **k)
+    C_ = {'live': lambda **k: B.sim(lambda: L(), **k),
+          'spy_reset': lambda **k: B.sim(lambda: H(band=.02, panic=.5), **k),
+          'spy_drift': lambda **k: B.blend([lambda: L(rot='none'), lambda: B.Static({'SPY': 1.0})], [.5, .5], **k),
+          'spy_on': lambda **k: B.sim(lambda: H(only_on=True, band=.02, panic=.5), **k),
+          'vti_reset': lambda **k: B.sim(lambda: H(fund='VTI', band=.02, panic=.5), **k),
+          'rot+spy': lambda **k: B.sim(lambda: H(keep_rot=.5, band=.02, panic=.5), **k),
+          'trend only': lambda **k: B.sim(lambda: L(rot='none'), **k),
+          'spy held': lambda **k: B.sim(lambda: B.Static({'SPY': 1.0}), **k)}
+    print(f"Jul 2007 - {B.dates[-1]}")
+    print(f"{'':11s}| before tax: CAGR Sharpe MaxDD worst yr | after tax CAGR MaxDD | 2007-2015 pre/after  DD | 2016-2026 pre/after  DD | trade days/yr")
+    for nm, f in C_.items():
+        a = f(); b = f(tax=True); h1 = f(end='2015-12-31'); h1t = f(end='2015-12-31', tax=True); h2 = f(start='2016-01-04'); h2t = f(start='2016-01-04', tax=True)
+        sa, sb, s1, s1t, s2, s2t = (B.stats(x[0], x[1]) for x in (a, b, h1, h1t, h2, h2t)); y = len(a[1]) / 252
+        print(f"{nm:11s}| {sa[0]:5.1f} {sa[1]:5.2f} {sa[2]:6.1f} {sa[3]:6.1f}            | {sb[0]:5.1f} {sb[2]:6.1f}       | {s1[0]:5.1f} / {s1t[0]:4.1f} {s1[2]:6.1f} | {s2[0]:5.1f} / {s2t[0]:4.1f} {s2[2]:6.1f} | {a[2] / y:4.1f}")
+    print("\ncalendar years, before tax")
+    res = {nm: f() for nm, f in C_.items() if nm in ('live', 'spy_reset', 'spy_on', 'spy held')}
+    ds = list(res['live'][1]); yrs = sorted({d[:4] for d in ds})
+    print('year  ' + ''.join(f"{n:>11s}" for n in res))
+    for y in yrs:
+        ix = [k for k, d in enumerate(ds) if d[:4] == y]; row = ''
+        for n, a in res.items():
+            nav = np.r_[1.0, a[0]]; row += f"{nav[ix[-1] + 1] / nav[ix[0]] - 1:+11.1%}"
+        print(y + '  ' + row)
