@@ -632,3 +632,14 @@ Owner: "test a 3% band". `research_notes/band3.py`, `.txt` (panic leg 50%, vol-t
 3% is level with 2% on 2007-2026 and 0.7 points behind on 1960-2007 (1.3 behind in 1960-1983). 4% is ahead in both
 periods and behind by 0.1 to 0.2 points in the first half of each; the order 4% > 2% > 2.5% > 3% on the long history is
 not a curve, so the differences are noise. What is solid is fewer switches as the band widens. No change.
+
+### Negative months against SPY, by cause (2026-12-08, analysis only, no change)
+Owner: "list all the negative month from the strategy vs spy, since 2000, and analyze causes". Live rules, before tax,
+Jul 2007 to 8 Dec 2026 (the full strategy cannot be run earlier: the funds do not all exist). 234 months: strategy
+negative in 84, SPY in 81; average negative month -3.2% against -3.8%; months below -5%: 20 against 24; below -10%:
+1 against 3 (worst -11.7% Mar 2026 against -16.5% Oct 2008). Both negative in 67, the strategy worse in 39 of them.
+By cause, summed monthly losses: SSO held through a dip with no exit 30 months (-112 points), SSO held into a fall and
+then sold 13 (-75), rotation funds 18 (-57), strategy down while SPY up 17 (-16, mostly rotation), panic leg / IEF 4
+(-9), bad re-entry 2 (-2). Two thirds of all negative-month loss is the trend leg, one third rotation. No rule is
+tested here; the levers this points at (band width, slower/faster exit, 1x in dips, vol target) are all logged above
+as tested and not adopted. Script and full list: research_notes/negative_months.py / .txt.
