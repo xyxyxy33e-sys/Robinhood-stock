@@ -714,3 +714,25 @@ Live: 13.0% / 0.84 / -19.6%, 9.1% after tax (2007-15 12.6 / 8.7, 2016-26 13.4 / 
 The S&P's return below its 200-day line has not paid for its risk in either period: stock held there gains in the
 rebounds and gives it back in the falls. The higher returns in this table come from dropping rotation for more SSO,
 not from the SPY. No change.
+
+## No rotation, the trend rule on the whole account (tested 2026-12-08): more return for more risk; owner decision
+
+Owner: "test dropping rotation, whole account sso when on". The end of the split line logged before (30/70 to 70/30).
+`research_notes/trend_only.py`, `.txt`, data to 8 Dec 2026; rules otherwise live (2% band, vol target, IEF / cash when
+off, panic leg).
+
+| | CAGR | Sharpe | Max DD | After tax | 2007-15 pre / after / DD | 2016-26 pre / after / DD | Months < -5% / < -10% | Vol |
+|---|---|---|---|---|---|---|---|---|
+| Live 50/50 | 13.0% | 0.84 | -19.6% | 9.1% | 12.6 / 8.7 / -17.5 | 13.4 / 9.5 / -19.6 | 20 / 1 | 16.2% |
+| 75 trend / 25 rotation | 14.0% | 0.79 | -23.3% | 10.4% | 13.2 / 9.7 / -20.2 | 14.7 / 10.9 / -23.3 | 28 / 5 | 18.6% |
+| Trend 100% | 14.6% | 0.73 | -29.8% | 11.4% | 13.5 / 10.5 / -28.1 | 15.7 / 12.2 / -29.8 | 32 / 12 | 21.9% |
+| SPY held | 10.4% | 0.60 | -55.2% | 9.0% | 5.7 / 4.4 / -55.2 | 14.3 / 12.3 / -33.7 | 24 / 3 | 19.7% |
+
+- Ahead of live in both halves, before and after tax (after tax +2.3 points a year: the rotation half is the heavier
+  taxed one and returns about what half of SPY does). On 1960-2007 the trend rule alone is 14.1% / 0.78 / -34.5%, 11.2%
+  after tax, against 10.3% / -45.6%, 9.8% for the S&P held.
+- It is more exposure, not a better signal: Sharpe falls from 0.84 to 0.73, the worst drop goes from -20% to -30%
+  (-34.5% on the long history), thirteen drops deeper than 15% in 19 years, and bad years get worse (2007 -13.9, 2015
+  -11.5, 2022 -18.8, 2026 -8.0 so far). It still trails SPY in 2019 and 2023 and loses to live in 2008, 2011, 2020, 2025.
+- One signal instead of two: everything rides on the 200-day rule, with no second source of return when it whipsaws.
+Passes the both-halves bar as a risk choice. Not adopted: the owner decides the risk level.
