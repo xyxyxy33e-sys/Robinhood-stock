@@ -696,3 +696,21 @@ trend half unchanged, data to 8 Dec 2026, Jul 2007 on only (no rotation half exi
   straight line (9.8% after tax, -26.6%).
 - SPY itself cannot be held here (Robinhood strategy, wash sales); VTI gives the same result.
 Not a better strategy, a different risk level. No change unless the owner wants the deeper drawdown for the tax saving.
+
+## SPY while the trend is off, SSO while it is on (tested 2026-12-08): rejected
+
+Owner: "What about spy when trend is off than sso when its on". 1x while the trend is ON was rejected before; 1x while
+it is OFF is new. `research_notes/spy_off.py`, `.txt`, three readings named before running, data to 8 Dec 2026.
+Live: 13.0% / 0.84 / -19.6%, 9.1% after tax (2007-15 12.6 / 8.7, 2016-26 13.4 / 9.5).
+- **Trend half SSO / SPY, rotation as live:** 13.0% / 0.78 / -30.0%, 8.7% after tax; 2007-15 10.8 / 6.9, 2016-26
+  14.9 / 10.3. Same return, 10 points more drawdown, less after tax; 2008 is -9.0% against +12.2%.
+- **Whole account SSO / SPY, no rotation:** 14.5% / 0.65 / -58.6%, 11.1% after tax; 2007-15 9.6 / 7.8 (-58.6%), 2016-26
+  18.7 / 13.9. The clean comparison is against the trend half run alone with cash / IEF when off, which is the same
+  thing except for the off state: 14.6% / 0.73 / -29.8%, 11.4% after tax. Holding SPY when off adds nothing and doubles
+  the drawdown. On 1960-2007: 13.0% / 0.67 / -54.3%, 10.3% after tax against 14.1% / 0.78 / -34.5%, 11.2%; behind in
+  both halves (8.1 against 10.0, 18.2 against 18.4).
+- **Trend half as live, other half SSO / SPY:** 14.7% / 0.70 / -44.8%, 11.3% after tax; behind in 2007-15 before tax
+  (11.7 against 12.6). More return only through more exposure (150-200% stock when on).
+The S&P's return below its 200-day line has not paid for its risk in either period: stock held there gains in the
+rebounds and gives it back in the falls. The higher returns in this table come from dropping rotation for more SSO,
+not from the SPY. No change.
