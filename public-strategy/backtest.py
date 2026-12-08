@@ -11,7 +11,7 @@ or the IRA (SPMO).
    min(1, 30% / (2 x S&P vol)), rounded to the nearest quarter, never below a quarter; S&P vol is the larger of the
    10- and 30-session annualized volatility. The rest of the trend half is cash. A change of step trades.
    Step buffer 0.025 (owner 2026-11-20): a step holds until the reading is that far past its boundary.
- ROTATION: top 2 of VTI EFA EEM TLT GLD DBC VNQ by 6-month total return, 25% each, each must beat T-bills else that
+ ROTATION: top 2 of VTI EFA EEM TLT GLD DBC (VNQ dropped 2026-12-08, owner) by 6-month total return, 25% each, each must beat T-bills else that
    slot in T-bills. Last session of each month.
  Sleeves are reset to 50/50 only when a signal trades (no calendar rebalance). 5bp/side.
 After-tax: average-cost lots per ticker; a sale realizes gain pro rata; short-term (38.8%) unless the position was
@@ -36,7 +36,7 @@ def _raw(s):
     d = _dl(s)
     return {dt.datetime.utcfromtimestamp(t).date().isoformat(): v for t, v in zip(d['timestamp'], d['indicators']['quote'][0]['close']) if v}
 END = os.environ.get('PUB_END', '9999')
-ROT = ['VTI', 'EFA', 'EEM', 'TLT', 'GLD', 'DBC', 'VNQ']; SY = ROT + ['SPY', 'SSO', 'IEF']
+ROT = ['VTI', 'EFA', 'EEM', 'TLT', 'GLD', 'DBC']; SY = ROT + ['SPY', 'SSO', 'IEF', 'VNQ']  # VNQ left the rotation 2026-12-08 (owner); its prices stay loaded for the research scripts
 px = {s: yh(s) for s in SY}; _irx = _raw('^IRX')
 dates = [d for d in sorted(px['SPY']) if '2006-06-22' <= d <= END and all(d in px[s] for s in SY)]; n = len(dates)
 _y = 0.0; cashd = {}

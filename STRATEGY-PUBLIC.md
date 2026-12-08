@@ -10,7 +10,7 @@ Robinhood Agentic strategy (STRATEGY.md) and the IRA (buy-and-hold SPMO).
   month-end beats T-bills, the same test the rotation uses; otherwise the trend half sits in BOXX.
   **(Share raised from 25% to 50% on 2026-11-24, see the last section.)** **VIX-panic leg (owner 2026-11-20):** while the trend is off and the VIX latch is on (a close at or above 30 turns it
   on, a close below 25 off), 25% of the trend half is 1x S&P: SSO 6.25% of the strategy, fallback 37.5%, BOXX 6.25%.
-- **Rotation sleeve, 50%.** The 2 strongest of VTI, EFA, EEM, TLT, GLD, DBC, VNQ by 6-month total return at the
+- **Rotation sleeve, 50%.** The 2 strongest of VTI, EFA, EEM, TLT, GLD, DBC by 6-month total return (VNQ dropped 2026-12-08, owner; see the last section) at the
   last completed month-end close, 25% each. A pick that does not beat T-bills (BOXX) over those 6 months is held in
   BOXX. Changes trade at the first 15:50 run of the new month.
 - **Trading.** Trade only when a target holding is missing, a non-target holding is still held, or L1 drift is
@@ -19,7 +19,7 @@ Robinhood Agentic strategy (STRATEGY.md) and the IRA (buy-and-hold SPMO).
   (the existing individual stocks) is ignored. `max_capital` in the config caps what it deploys.
 
 ## No wash-sale overlap
-Its tickers (SSO IEF VTI EFA EEM TLT GLD DBC VNQ BOXX) share none with the Robinhood strategy (SPY TQQQ QLD QQQ
+Its tickers (SSO IEF VTI EFA EEM TLT GLD DBC BOXX; VNQ until 2026-12-08) share none with the Robinhood strategy (SPY TQQQ QLD QQQ
 VIXY XLU; SPMO until 2026-11-19) or the IRA (SPMO), except **BOXX, the cash fund, shared on purpose** (owner
 2026-11-19): BOXX almost never sells at a loss, a washed loss between two taxable accounts is only deferred, and
 its return is a capital gain that the owner's capital losses can offset (T-bill interest cannot be, beyond $3,000 a
@@ -857,3 +857,16 @@ stocks outside the US (Canada, Japan, UK, France; a quarter financials, a sixth 
   2021-2026 16.2 against 11.9); VTI in that seat 15.1% / -32.3%, 12.1%. A 20% held slice 12.8% / 0.93 / -19.8%, 9.1%.
 The best figures (+0.8 for the VTI swap, +1.1 for the held half) are within the noise yardstick, on ten years with no
 first half and with the fund's own return all in the last five. No change.
+
+## Owner decision 2026-12-08: VNQ DROPPED from the rotation list
+
+Owner: "drop vnq from rotation", after the VNQ study (2026-12-01), the rotation-overlap test and the noise test of
+today. The list is now VTI EFA EEM TLT GLD DBC; everything else unchanged (top 2 by 6-month return, each must beat
+T-bills). Applied in `public_run.py` and `backtest.py` (VNQ prices stay loaded there for the research scripts).
+Evidence as logged: 13.7% / 0.89 / -18.6%, 10.0% after tax against 13.0% / 0.84 / -19.6%, 9.1% with VNQ; 2007-2015
+12.2 / 8.8 after tax against 12.6 / 8.7, 2016-2026 15.1 / 11.0 against 13.4 / 9.5; ahead in 92% of resampled histories,
++0.66 points with a standard error of 0.47. Short of proof (0.4 behind before tax in the first half); taken as a
+simplification that removes a weak momentum fund with heavily taxed income.
+Effect today: none. The strategy holds no VNQ (100% BOXX; December's rotation picked nothing with or without it).
+The strategy may no longer buy VNQ. From here "live" in the research scripts means the six-fund list, so their
+baseline moves to the figures above; results logged before this date were measured against the seven-fund list.

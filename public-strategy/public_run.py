@@ -20,7 +20,7 @@ DESIGN (owner request 2026-11-19; STRATEGY-PUBLIC.md). ETFs only, none shared wi
                        min(1, 30% / (2 x S&P vol)) in quarter steps (floor one quarter), S&P vol = the larger of the
                        10- and 30-session figures; the rest of the trend half sits in BOXX. A step change trades;
                        a step holds until the reading is 0.025 past its boundary (no flicker).
-  ROTATION sleeve 50%: the 2 strongest of VTI EFA EEM TLT GLD DBC VNQ by 6-month total return at the last completed
+  ROTATION sleeve 50%: the 2 strongest of VTI EFA EEM TLT GLD DBC (VNQ dropped 2026-12-08, owner) by 6-month total return at the last completed
                        month-end close, 25% each; a pick that does not beat T-bills over the same 6 months is held
                        in BOXX instead. Changes take effect at the first 15:50 run of the new month.
   TRADE when a target holding is missing, a non-target holding is still held, or L1 drift exceeds 20%.
@@ -47,7 +47,7 @@ FLOWS = os.path.join(ROOT, 'data', 'public', 'flows.csv')
 DIVS = os.path.join(ROOT, 'data', 'public', 'dividends.csv')
 IDLE_CASH_MAX = 0.01            # dividend cash waits for the next regular trade unless idle cash passes 1% of the strategy
 WEEKLY = os.path.join(ROOT, 'data', 'public', 'weekly.csv')
-ROT = ('VTI', 'EFA', 'EEM', 'TLT', 'GLD', 'DBC', 'VNQ')
+ROT = ('VTI', 'EFA', 'EEM', 'TLT', 'GLD', 'DBC')   # owner 2026-12-08: "drop vnq from rotation"
 CASH = 'BOXX'    # cash slot (owner 2026-11-19: BOXX, not SGOV -- its return is a capital gain that losses can offset)
 UNIVERSE = ('SSO', 'IEF') + ROT + (CASH,)
 FORBIDDEN = ('SPY', 'TQQQ', 'QLD', 'QQQ', 'VIXY', 'VIXM', 'XLU', 'SPMO')   # the other two strategies (BOXX is shared on purpose)

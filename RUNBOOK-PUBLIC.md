@@ -12,7 +12,7 @@ individual stocks plus some BOXX, owner 2026-11-20): it trades on its own. The s
 4. Public tools unavailable: do not guess; say so.
 
 ## 1. Fetch and write the input (both runs)
-- `get_quotes` (account `5OG87042`) for `SPY SSO IEF VTI EFA EEM TLT GLD DBC VNQ BOXX`.
+- `get_quotes` (account `5OG87042`) for `SPY SSO IEF VTI EFA EEM TLT GLD DBC BOXX` (a VNQ quote in the input is harmless: VNQ left the rotation on 2026-12-08).
 - VIX for the panic leg: `get_quotes` for `VIX` with `instrument_type` INDEX and pass its last price as
   `"vix": <number>` in the input JSON (Yahoo's live `^VIX` runs about ten minutes behind). Without it the script reads
   Yahoo's value; it prints the VIX it used. If VIX cannot be read at all it says so and runs with the panic leg off.
