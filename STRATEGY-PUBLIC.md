@@ -920,3 +920,13 @@ rotation half: its funds begin 2004-2006 and index stand-ins for gold, commoditi
   return on 1929-1959: 2.5 > 3.5 > 2 = 3 > 4.5 > 4 > 5 > 6. Confirms the spike reading of the last section.
 - The vol target earns its place: without it the drop is -78%.
 Caveats: 1930s index closes were not tradable prices, no 2x daily fund existed, and 1929-32 is one event. No change.
+
+## 2.5% band (owner 2026-12-08, "Test 2.5 band then"): level with 2%, no change
+
+Read from the two runs above (`band4_six.txt`, `pre1960.txt`), no new run. Against the live 2% band:
+2007-2026, six funds: 13.9% / 0.90 / -17.8%, 10.3% after tax against 13.7% / 0.89 / -18.6%, 10.0%; +0.16 (s.e. 0.40),
+ahead in 63% of draws; 2007-2015 11.7 / 8.5 after tax against 12.2 / 8.8, 2016-2026 15.8 / 11.7 against 15.1 / 11.0;
+1.3 switches a year against 1.7. 1960-2007, trend half: 13.9% / 0.77 / -36.9%, 11.0% against 14.1% / 0.78 / -34.5%,
+11.2%; -0.13 (0.50), 38%. 1929-1959: 13.4% / 0.72 / -60.2%, 11.2% against 12.8% / 0.69 / -61.2%, 10.8%; +0.53 (0.64),
+79%. 1929-2007 together: +0.16 (0.39), 65%. Ahead in two periods of three, behind in one and in 2007-2015, never by
+a standard error. Indistinguishable from 2%. No change.
