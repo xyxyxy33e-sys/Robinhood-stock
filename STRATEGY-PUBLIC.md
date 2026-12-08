@@ -870,3 +870,26 @@ simplification that removes a weak momentum fund with heavily taxed income.
 Effect today: none. The strategy holds no VNQ (100% BOXX; December's rotation picked nothing with or without it).
 The strategy may no longer buy VNQ. From here "live" in the research scripts means the six-fund list, so their
 baseline moves to the figures above; results logged before this date were measured against the seven-fund list.
+
+## 4% band on the six-fund list (tested 2026-12-08): an isolated peak, no change
+
+Owner: "test the 4% band on the six-fund list". `research_notes/band4_six.py`, `.txt`: bands 2% to 6% with the paired
+bootstrap against 2%. Whole strategy Jul 2007 - 8 Dec 2026 (six funds); trend half alone 1960 - Jun 2007.
+
+| Band | 2007-2026: CAGR / Sharpe / DD | After tax | 2007-15 / 2016-26 after tax | vs 2% (s.e.), ahead in | 1960-2007: CAGR / Sharpe / DD | After tax | vs 2% (s.e.), ahead in |
+|---|---|---|---|---|---|---|---|
+| 2% (live) | 13.7% / 0.89 / -18.6% | 10.0% | 8.8 / 11.0 | | 14.1% / 0.78 / -34.5% | 11.2% | |
+| 2.5% | 13.9% / 0.90 / -17.8% | 10.3% | 8.5 / 11.7 | +0.16 (0.40), 63% | 13.9% / 0.77 / -36.9% | 11.0% | -0.13 (0.50), 38% |
+| 3% | 13.7% / 0.89 / -18.1% | 10.1% | 8.7 / 11.3 | -0.01 (0.42), 47% | 13.4% / 0.75 / -34.6% | 10.7% | -0.56 (0.52), 14% |
+| 3.5% | 14.0% / 0.90 / -17.8% | 10.3% | 8.9 / 11.3 | +0.19 (0.48), 63% | 14.1% / 0.78 / -31.0% | 11.1% | +0.02 (0.72), 49% |
+| 4% | 14.3% / 0.91 / -17.8% | 10.5% | 8.7 / 11.8 | +0.45 (0.57), 76% | 14.8% / 0.81 / -29.1% | 11.8% | +0.68 (0.91), 76% |
+| 4.5% | 13.7% / 0.88 / -17.8% | 10.0% | 7.9 / 11.7 | -0.07 (0.67), 45% | 14.2% / 0.77 / -41.6% | 11.3% | +0.11 (1.05), 53% |
+| 5% | 13.4% / 0.86 / -17.8% | 9.8% | 7.7 / 11.4 | -0.34 (0.70), 31% | 13.3% / 0.73 / -41.9% | 10.6% | -0.70 (1.15), 26% |
+| 6% | 13.0% / 0.84 / -19.2% | 9.5% | 7.4 / 11.1 | -0.68 (0.77), 18% | 12.6% / 0.70 / -41.8% | 10.0% | -1.30 (1.25), 15% |
+
+4% is the best width in both periods, by 0.5 to 0.7 points, less than one standard error each time (76% of draws),
+and level or 0.1 behind in the first half of each (8.7 against 8.8 after tax; 7.1 against 7.5). Its neighbours do
+not support it: 3.5% and 4.5% are level with 2% in both periods, and on 1960-2007 the drawdown jumps from -29% at 4% to
+-42% at 4.5%, so the 4% result turns on a few exits landing on the right side of a line. A real effect would show a
+slope around it; this is a spike. The one solid gain is fewer switches (0.9 a year against 1.7), worth a little tax.
+No change.
