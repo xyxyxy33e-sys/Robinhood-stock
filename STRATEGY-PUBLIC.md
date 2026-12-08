@@ -893,3 +893,30 @@ not support it: 3.5% and 4.5% are level with 2% in both periods, and on 1960-200
 -42% at 4.5%, so the 4% result turns on a few exits landing on the right side of a line. A real effect would show a
 slope around it; this is a spike. The one solid gain is fewer switches (0.9 a year against 1.7), worth a little tax.
 No change.
+
+## 1929 - 1959, a period never used before (2026-12-08): the rule holds up, the 4% band does not, the worst case is worse
+
+Owner: "And is there longer history to test?". Yes for the trend half: the S&P index has daily closes from 30 Dec
+1927; earlier long runs began in 1960 only because the T-bill series did. `research_notes/pre1960.py`, `.txt`, with
+cash from FRED TB3MS (`TB3MS.csv`; 1928-1933 set by year), dividends 4.5% a year, 2x built as before. No for the
+rotation half: its funds begin 2004-2006 and index stand-ins for gold, commodities and foreign stock before the
+1970s do not exist as daily series.
+
+| 1929-1959, trend half alone | CAGR | Sharpe | Max DD | After tax | 1929-42 | 1943-59 |
+|---|---|---|---|---|---|---|
+| Live rule (2% band, vol target) | 12.8% | 0.69 | -61.2% | 10.8% | -1.6% | 26.0% |
+| 4% band | 12.3% | 0.67 | -65.5% | 10.1% | 0.4% | 22.9% |
+| Rule unlevered | 9.1% | 0.63 | -46.9% | 7.5% | 2.2% | 15.1% |
+| No vol target | 14.4% | 0.59 | -78.1% | 12.3% | -0.8% | 28.3% |
+| Index held | 7.6% | 0.43 | -84.4% | 7.0% | -2.2% | 16.3% |
+| 2x held | 7.3% | 0.39 | -98.6% | 6.7% | -15.2% | 30.0% |
+
+- **The rule works out of sample**: 12.8% against 7.6% for the index with a smaller worst drop, on data no rule here
+  was fitted to. All of the gain is 1943-1959; over 1929-1942 it lost 1.6% a year for fourteen years (index -2.2%).
+- **The worst case is far worse than the 1960-2026 record shows: -61%**, against -35% (1960-2007) and -30% (2007-2026
+  for the trend rule alone). The 1930s had repeated rallies above the average that failed (1930, 1932, 1934, 1937,
+  1939: -30% in a year the index lost 1%). At the live 50/50 that is roughly a 30% loss from the trend half alone.
+- **The 4% band is behind 2% here** (-0.5 points, ahead in 35% of draws; over 1929-2007 +0.2 with s.e. 0.8). Bands by
+  return on 1929-1959: 2.5 > 3.5 > 2 = 3 > 4.5 > 4 > 5 > 6. Confirms the spike reading of the last section.
+- The vol target earns its place: without it the drop is -78%.
+Caveats: 1930s index closes were not tradable prices, no 2x daily fund existed, and 1929-32 is one event. No change.
