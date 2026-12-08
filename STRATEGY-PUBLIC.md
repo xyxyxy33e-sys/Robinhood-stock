@@ -643,3 +643,11 @@ then sold 13 (-75), rotation funds 18 (-57), strategy down while SPY up 17 (-16,
 (-9), bad re-entry 2 (-2). Two thirds of all negative-month loss is the trend leg, one third rotation. No rule is
 tested here; the levers this points at (band width, slower/faster exit, 1x in dips, vol target) are all logged above
 as tested and not adopted. Script and full list: research_notes/negative_months.py / .txt.
+
+Relative reading (owner, same day: "I mean negative relative to spy"), `REL=1`, list in negative_months_rel.txt. Behind
+SPY in 103 of 234 months (avg -2.5%), ahead in 131 (avg +2.3%); behind by more than 5% in 15, ahead by more than 5% in
+17. Shortfall by situation: SPY up with the trend off (rebounds while in BOXX / IEF / gold / bonds) is the largest
+block and holds 12 of the 15 worst months (Apr 2009 -11.0, Oct 2015 -9.2, Sep 2010 -9.0, Jul 2022 -8.8, Apr 2020 -7.8);
+SPY up with the trend on is many small months where the rotation pair lagged SPY; SPY down with the trend on is the
+2x leg (Mar 2026 -6.8, Nov 2026 -6.4). Each half against half of SPY over all months: trend half +45.6 points,
+rotation half -0.7: the rotation half has added nothing over SPY before its lower drawdown is counted. No change.

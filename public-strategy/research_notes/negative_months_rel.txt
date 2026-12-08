@@ -1,0 +1,148 @@
+months 234 (2007-07 to 2026-12); strategy behind SPY in 103, ahead in 131
+avg when behind -2.5%, avg when ahead +2.3%; median month +0.29%, mean +0.18%
+behind when SPY up: 64 of 153 up-months; behind when SPY down: 39 of 81 down-months
+behind by more than 2%: 49; ahead by more than 2%: 43
+behind by more than 5%: 15; ahead by more than 5%: 17
+
+cause                                          months  sum of shortfall  avg
+SPY up: rotation lagged SPY                       49    -115.2%   -2.4%
+SPY down: 2x SSO                                  22     -36.0%   -1.6%
+SPY up: trend off, out of the rally (re-entered late)    6     -30.5%   -5.1%
+SPY down: 2x SSO, sold after the fall              7     -24.8%   -3.5%
+SPY down: rotation fell more than SPY             10     -24.8%   -2.5%
+SPY up: trend off, out of the rally                4     -17.6%   -4.4%
+SPY up: whipsaw (sold, SPY recovered)              1      -2.4%   -2.4%
+SPY up: SSO cut by the vol target                  3      -2.4%   -0.8%
+SPY up: SSO resized mid-month / costs              1      -0.2%   -0.2%
+
+across months behind: trend half vs half of SPY -98.8%, rotation half vs half of SPY -154.0%
+across months ahead:  trend half +144.4%, rotation half +153.3%
+all months:           trend half +45.6%, rotation half -0.7%
+by trend state at month start: on-months behind 77 of 180, sum +28.7%; off-months behind 26 of 54, sum +14.0%
+
+year  behind/months  strategy  SPY
+2007    3/ 6         -0.9%   -2.7%
+2008    4/12        +12.3%  -36.8%
+2009    5/12        +23.5%  +26.4%
+2010    5/12        +18.4%  +15.1%
+2011    6/12         +5.5%   +1.9%
+2012    7/12        +10.7%  +16.0%
+2013    4/12        +37.0%  +32.3%
+2014    3/12        +16.6%  +13.5%
+2015    8/12         -9.6%   +1.2%
+2016    7/12        +13.2%  +12.0%
+2017    2/12        +32.0%  +21.7%
+2018    6/12         -6.8%   -4.6%
+2019    7/12        +16.8%  +31.2%
+2020    5/12        +25.3%  +18.3%
+2021    4/12        +33.6%  +28.7%
+2022    5/12        -12.6%  -18.2%
+2023    7/12        +10.4%  +26.2%
+2024    6/12        +27.3%  +24.9%
+2025    4/12        +22.5%  +17.7%
+2026    5/12         -4.7%   +7.1%
+
+month    strat    SPY   diff | trend-half rot-half vs half SPY | start: trend SSO% rotation        | switches   | cause
+2007-07  -5.4%  -4.0%  -1.4% |  -2.1  +0.8 | on    50% EEM+EFA         |            | SPY down: 2x SSO
+2007-08  -1.1%  +1.3%  -2.4% |  -1.6  -0.8 | on    38% EEM+DBC         | off-15 on-24 | SPY up: whipsaw (sold, SPY recovered)
+2007-11  -6.1%  -3.9%  -2.2% |  -2.1  -0.0 | on    38% EEM+DBC         | off-12     | SPY down: 2x SSO, sold after the fall
+2008-04  +0.4%  +4.8%  -4.3% |  -2.5  -1.9 | off   13% GLD+DBC         |            | SPY up: trend off, out of the rally
+2008-05  +1.2%  +1.5%  -0.3% |  -1.6  +1.3 | off    0% GLD+DBC         |            | SPY up: trend off, out of the rally
+2008-07  -3.0%  -0.9%  -2.1% |  +0.8  -2.8 | off    0% GLD+DBC         |            | SPY down: rotation fell more than SPY
+2008-08  -1.0%  +1.5%  -2.5% |  -0.8  -1.8 | off    0% DBC+VNQ         |            | SPY up: rotation lagged SPY
+2009-03  +2.7%  +8.3%  -5.6% |  -1.8  -3.8 | off   10% TLT+GLD         |            | SPY up: rotation lagged SPY
+2009-04  -1.0%  +9.9% -11.0% |  -3.4  -7.6 | off   11% TLT+GLD         |            | SPY up: rotation lagged SPY
+2009-06  -2.5%  -0.1%  -2.4% |  -0.6  -1.8 | off   12% GLD+EEM         | on-01      | SPY down: rotation fell more than SPY
+2009-08  +2.8%  +3.7%  -0.9% |  +0.3  -1.1 | on    38% EEM+EFA         |            | SPY up: rotation lagged SPY
+2009-10  -4.6%  -1.9%  -2.7% |  -1.6  -1.0 | on    50% VNQ+EEM         |            | SPY down: 2x SSO
+2010-01  -6.7%  -3.6%  -3.0% |  -1.5  -1.5 | on    50% VNQ+EEM         |            | SPY down: rotation fell more than SPY
+2010-05  -9.0%  -7.9%  -1.1% |  -1.7  +0.7 | on    37% VNQ+VTI         | off-20     | SPY down: 2x SSO, sold after the fall
+2010-07  +0.3%  +6.8%  -6.5% |  -1.6  -4.9 | off   12% TLT+GLD         |            | SPY up: rotation lagged SPY
+2010-09  -0.1%  +9.0%  -9.0% |  -4.9  -4.0 | off    0% VNQ+TLT         | on-20      | SPY up: trend off, out of the rally (re-entered late)
+2010-10  +3.6%  +3.8%  -0.2% |  +1.9  -2.1 | on    50% TLT+GLD         |            | SPY up: rotation lagged SPY
+2011-01  +2.1%  +2.3%  -0.3% |  +1.0  -1.2 | on    50% EEM+DBC         |            | SPY up: rotation lagged SPY
+2011-05  -2.8%  -1.1%  -1.7% |  -0.6  -1.0 | on    50% DBC+VTI         |            | SPY down: rotation fell more than SPY
+2011-06  -3.8%  -1.7%  -2.1% |  -1.0  -1.0 | on    50% DBC+VNQ         |            | SPY down: rotation fell more than SPY
+2011-07  -2.3%  -2.0%  -0.3% |  -1.1  +0.8 | on    50% VNQ+VTI         |            | SPY down: 2x SSO
+2011-10  +3.3% +10.9%  -7.6% |  -2.4  -5.1 | off   11% GLD+TLT         |            | SPY up: rotation lagged SPY
+2011-12  -2.0%  +1.0%  -3.0% |  -0.6  -2.4 | off   13% GLD+TLT         |            | SPY up: rotation lagged SPY
+2012-02  +2.8%  +4.3%  -1.5% |  +2.1  -3.6 | on    50% GLD+TLT         |            | SPY up: rotation lagged SPY
+2012-03  +3.0%  +3.2%  -0.2% |  +1.7  -1.9 | on    50% VTI+TLT         |            | SPY up: rotation lagged SPY
+2012-05  -8.3%  -6.0%  -2.3% |  -2.6  +0.3 | on    49% VNQ+VTI         |            | SPY down: 2x SSO
+2012-06  +2.7%  +4.1%  -1.4% |  -0.3  -1.1 | on    50% VNQ+TLT         |            | SPY up: rotation lagged SPY
+2012-08  +1.8%  +2.5%  -0.7% |  +0.9  -1.6 | on    50% VNQ+TLT         |            | SPY up: rotation lagged SPY
+2012-09  +1.3%  +2.5%  -1.2% |  +1.2  -2.4 | on    50% VNQ+TLT         |            | SPY up: rotation lagged SPY
+2012-10  -2.9%  -1.8%  -1.1% |  -1.2  +0.1 | on    50% TLT+GLD         |            | SPY down: 2x SSO
+2013-02  +0.2%  +1.3%  -1.0% |  +0.5  -1.5 | on    51% EFA+EEM         |            | SPY up: rotation lagged SPY
+2013-05  +0.0%  +2.4%  -2.4% |  +1.1  -3.4 | on    50% VNQ+EFA         |            | SPY up: rotation lagged SPY
+2013-06  -2.6%  -1.3%  -1.3% |  -1.1  -0.2 | on    50% VTI+VNQ         |            | SPY down: 2x SSO
+2013-08  -4.3%  -3.0%  -1.3% |  -1.5  +0.3 | on    50% VTI+EFA         |            | SPY down: 2x SSO
+2014-01  -5.8%  -3.5%  -2.3% |  -2.0  -0.2 | on    52% VTI+EFA         |            | SPY down: 2x SSO
+2014-03  +0.8%  +0.8%  -0.1% |  +0.3  -0.4 | on    50% VTI+EFA         |            | SPY up: rotation lagged SPY
+2014-09  -4.0%  -1.4%  -2.6% |  -0.8  -1.8 | on    50% EEM+TLT         |            | SPY down: rotation fell more than SPY
+2015-02  +2.7%  +5.6%  -2.9% |  +2.5  -5.4 | on    49% VNQ+TLT         |            | SPY up: rotation lagged SPY
+2015-04  -1.4%  +1.0%  -2.4% |  +0.4  -2.8 | on    50% VNQ+TLT         |            | SPY up: rotation lagged SPY
+2015-05  +0.6%  +1.3%  -0.7% |  +0.5  -1.2 | on    50% TLT+EFA         |            | SPY up: rotation lagged SPY
+2015-06  -3.2%  -2.0%  -1.2% |  -1.0  -0.2 | on    50% EFA+VTI         |            | SPY down: 2x SSO
+2015-08  -8.5%  -6.1%  -2.4% |  -2.1  -0.3 | on    50% EFA+VTI         | off-21     | SPY down: 2x SSO, sold after the fall
+2015-10  -0.7%  +8.5%  -9.2% |  -4.9  -4.3 | off    0% cash            | on-28      | SPY up: trend off, out of the rally (re-entered late)
+2015-11  +0.1%  +0.4%  -0.2% |  +0.1  -0.3 | on    50% VNQ             |            | SPY up: rotation lagged SPY
+2015-12  -1.8%  -1.7%  -0.1% |  -1.4  +1.3 | on    50% VNQ+TLT         |            | SPY down: 2x SSO
+2016-03  -0.3%  +6.7%  -7.1% |  -3.4  -3.6 | off    0% TLT+GLD         | on-18      | SPY up: rotation lagged SPY
+2016-05  +0.3%  +1.7%  -1.4% |  +0.7  -2.2 | on    50% GLD+TLT         |            | SPY up: rotation lagged SPY
+2016-07  +3.3%  +3.6%  -0.3% |  +0.5  -0.8 | on    25% GLD+TLT         |            | SPY up: rotation lagged SPY
+2016-08  -1.7%  +0.1%  -1.9% |  -0.0  -1.8 | on    50% VNQ+GLD         |            | SPY up: rotation lagged SPY
+2016-09  -0.2%  +0.0%  -0.2% |  -0.3  +0.2 | on    50% EEM+VNQ         |            | SPY up: SSO resized mid-month / costs
+2016-10  -2.2%  -1.7%  -0.4% |  -1.0  +0.6 | on    50% DBC+EEM         |            | SPY down: 2x SSO
+2016-11  +3.6%  +3.7%  -0.1% |  +1.8  -1.8 | on    50% EEM+VTI         |            | SPY up: rotation lagged SPY
+2017-03  -0.8%  +0.1%  -0.9% |  -0.1  -0.8 | on    51% DBC+VTI         |            | SPY up: rotation lagged SPY
+2017-11  +3.0%  +3.1%  -0.0% |  +1.5  -1.5 | on    51% EFA+EEM         |            | SPY up: rotation lagged SPY
+2018-02  -7.8%  -3.6%  -4.2% |  -3.5  -0.6 | on    50% EEM+VTI         |            | SPY down: 2x SSO
+2018-04  +0.2%  +0.5%  -0.3% |  -0.2  -0.1 | on    25% DBC+EEM         |            | SPY up: SSO cut by the vol target
+2018-06  +0.2%  +0.6%  -0.4% |  +0.2  -0.6 | on    50% DBC+VTI         |            | SPY up: rotation lagged SPY
+2018-09  -0.2%  +0.6%  -0.7% |  +0.2  -0.9 | on    51% VNQ+VTI         |            | SPY up: rotation lagged SPY
+2018-10  -9.8%  -6.9%  -2.9% |  -3.8  +0.9 | on    51% VNQ+VTI         | off-24     | SPY down: 2x SSO, sold after the fall
+2018-11  -2.8%  +1.9%  -4.7% |  -5.4  +0.7 | off    0% VNQ+VTI         | on-07 off-20 | SPY up: trend off, out of the rally (re-entered late)
+2019-01  +1.1%  +8.0%  -6.9% |  -3.7  -3.2 | off   12% GLD+TLT         |            | SPY up: trend off, out of the rally
+2019-02  +0.1%  +3.2%  -3.1% |  -1.5  -1.6 | off    0% GLD+VNQ         | on-19      | SPY up: rotation lagged SPY
+2019-04  +3.3%  +4.1%  -0.8% |  +1.8  -2.6 | on    50% VNQ+TLT         |            | SPY up: rotation lagged SPY
+2019-05  -7.9%  -6.4%  -1.5% |  -2.9  +1.4 | on    50% EEM+VNQ         |            | SPY down: 2x SSO
+2019-09  -0.1%  +1.9%  -2.0% |  +0.5  -2.5 | on    38% TLT+GLD         |            | SPY up: rotation lagged SPY
+2019-10  +1.9%  +2.2%  -0.3% |  +0.4  -0.8 | on    51% TLT+GLD         |            | SPY up: rotation lagged SPY
+2019-11  +2.6%  +3.6%  -1.0% |  +1.8  -2.7 | on    50% TLT+GLD         |            | SPY up: rotation lagged SPY
+2020-04  +4.9% +12.7%  -7.8% |  -3.5  -4.3 | off   11% GLD+TLT         |            | SPY up: rotation lagged SPY
+2020-05  +1.5%  +4.8%  -3.3% |  -1.1  -2.2 | off   13% GLD+TLT         | on-27      | SPY up: rotation lagged SPY
+2020-06  +0.7%  +1.8%  -1.1% |  -1.0  -0.1 | on    25% GLD+TLT         |            | SPY up: SSO cut by the vol target
+2020-08  +5.1%  +7.0%  -1.9% |  +3.0  -4.8 | on    38% GLD+TLT         |            | SPY up: rotation lagged SPY
+2020-09  -5.1%  -3.7%  -1.4% |  -1.3  -0.0 | on    50% GLD+VTI         |            | SPY down: 2x SSO
+2021-02  +2.3%  +2.8%  -0.5% |  -0.0  -0.4 | on    38% EEM+VTI         |            | SPY up: rotation lagged SPY
+2021-03  +3.1%  +4.5%  -1.4% |  +1.3  -2.6 | on    50% DBC+EEM         |            | SPY up: rotation lagged SPY
+2021-09  -7.3%  -4.7%  -2.6% |  -2.4  -0.2 | on    50% VNQ+VTI         |            | SPY down: 2x SSO
+2021-11  -3.5%  -0.8%  -2.7% |  -0.5  -2.2 | on    52% DBC+VNQ         |            | SPY down: rotation fell more than SPY
+2022-01  -9.1%  -5.3%  -3.8% |  -2.8  -1.0 | on    38% VNQ+VTI         |            | SPY down: 2x SSO
+2022-03  +3.0%  +3.8%  -0.8% |  -1.5  +0.8 | off   12% DBC+GLD         | on-25      | SPY up: trend off, out of the rally (re-entered late)
+2022-07  +0.4%  +9.2%  -8.8% |  -3.8  -5.1 | off   12% DBC             |            | SPY up: rotation lagged SPY
+2022-10  +2.2%  +8.1%  -5.9% |  -2.1  -4.1 | off   12% cash            |            | SPY up: rotation lagged SPY
+2022-11  -0.4%  +5.6%  -6.0% |  -3.5  -2.8 | off   14% cash            |            | SPY up: trend off, out of the rally
+2023-01  +5.2%  +6.3%  -1.1% |  -2.0  +0.8 | off    0% EFA+VTI         | on-23      | SPY up: trend off, out of the rally (re-entered late)
+2023-02  -5.2%  -2.5%  -2.6% |  -1.8  -0.9 | on    38% GLD+EFA         |            | SPY down: 2x SSO
+2023-05  -1.1%  +0.5%  -1.6% |  -0.0  -1.6 | on    51% GLD+EFA         |            | SPY up: rotation lagged SPY
+2023-08  -3.5%  -1.6%  -1.9% |  -1.2  -0.6 | on    51% VTI+EFA         |            | SPY down: 2x SSO
+2023-09  -7.3%  -4.7%  -2.6% |  -2.6  -0.0 | on    50% VTI+GLD         |            | SPY down: 2x SSO
+2023-10  -5.3%  -2.2%  -3.1% |  -3.1  -0.0 | on    50% DBC+VTI         | off-27     | SPY down: 2x SSO, sold after the fall
+2023-11  +4.8%  +9.1%  -4.3% |  +0.8  -5.2 | off    0% DBC             | on-02      | SPY up: rotation lagged SPY
+2024-01  +0.2%  +1.6%  -1.4% |  +0.4  -1.8 | on    50% VTI+VNQ         |            | SPY up: rotation lagged SPY
+2024-04  -4.7%  -4.0%  -0.6% |  -2.3  +1.7 | on    50% VTI+GLD         |            | SPY down: 2x SSO
+2024-08  +1.3%  +2.3%  -1.0% |  -0.9  -0.1 | on    38% VTI+GLD         |            | SPY up: SSO cut by the vol target
+2024-10  -1.0%  -0.9%  -0.1% |  -0.8  +0.7 | on    51% GLD+VNQ         |            | SPY down: 2x SSO
+2024-11  +5.9%  +6.0%  -0.1% |  +2.6  -2.7 | on    50% GLD+VNQ         |            | SPY up: rotation lagged SPY
+2024-12  -5.3%  -2.4%  -2.9% |  -1.3  -1.6 | on    50% VNQ+VTI         |            | SPY down: rotation fell more than SPY
+2025-02  -1.5%  -1.3%  -0.3% |  -0.9  +0.6 | on    50% GLD+VTI         |            | SPY down: 2x SSO
+2025-05  +0.6%  +6.3%  -5.7% |  -3.8  -2.0 | off    0% GLD+EFA         | on-12      | SPY up: trend off, out of the rally (re-entered late)
+2025-07  +1.4%  +2.3%  -0.9% |  +0.9  -1.8 | on    52% GLD+EFA         |            | SPY up: rotation lagged SPY
+2025-11  -0.6%  +0.2%  -0.8% |  -0.3  -0.5 | on    50% EEM+VTI         |            | SPY up: rotation lagged SPY
+2026-03 -11.7%  -4.9%  -6.8% |  -3.4  -3.3 | on    45% GLD+EEM         | off-27     | SPY down: 2x SSO, sold after the fall
+2026-04  +6.4% +10.5%  -4.1% |  -0.4  -3.7 | off   12% DBC+GLD         | on-08      | SPY up: rotation lagged SPY
+2026-06  -3.7%  -1.0%  -2.7% |  -0.9  -1.8 | on    52% DBC+EEM         |            | SPY down: rotation fell more than SPY
+2026-10  -3.6%  -0.9%  -2.6% |  -0.7  -1.9 | on    50% EEM+VTI         |            | SPY down: rotation fell more than SPY
+2026-11  -9.4%  -3.0%  -6.4% |  -4.0  -2.4 | on    50% DBC+VTI         | off-20     | SPY down: 2x SSO, sold after the fall
