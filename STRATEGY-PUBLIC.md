@@ -839,3 +839,21 @@ for yield and low price and earnings volatility, a quarter utilities, then finan
   12.2%. A 20% held slice: 12.8% / 0.93 / -19.7%, 9.1%.
 A stock fund with less upside and the same crash risk, and its 3.6% yield is taxed every year. Same verdict as the
 utilities and staples test of 2026-11-20. No change.
+
+## LVHI, the international low-volatility high-dividend fund (studied 2026-12-08): better than EFA, still no role
+
+Owner: "what about lvhi, non us". Franklin International Low Volatility High Dividend ETF: about 190 developed-market
+stocks outside the US (Canada, Japan, UK, France; a quarter financials, a sixth energy), currency-hedged to the dollar,
+0.40% a year, about 3.3% yield; listed 28 Jul 2016. `research_notes/lvhd.py` with `SYM=LVHI`, output `lvhi.txt`.
+- **The fund itself, Aug 2016 - 8 Dec 2026:** 11.0% a year against 8.7% for EFA and 14.2% for SPY; volatility 13.6%,
+  beta 0.53, correlation with SSO 0.70. 2018 Q4 -5.8%, 2022 +3.8%, Feb-Mar 2020 -31.6% (worst drop -32.3%). **The
+  return is one period: 3.5% a year in 2016-2020, 16.8% in 2021-2026** (value and energy stocks, and the currency hedge
+  paying while US rates were above foreign ones).
+- **In the rotation list** (top 2 of 8): 13.0% / 0.86 / -19.6%, 9.2% after tax, the same as live (13.0% / 0.86 / -19.6%,
+  9.2%); picked in 15 of 125 months. In place of EFA 12.8%, 9.0%. In place of VTI 13.8% / 0.94 / -18.8%, 10.1%. In place
+  of VNQ 14.4%, 10.5%, but the list with VNQ only removed does 14.6%, 10.7%.
+- **Held while the trend is off:** 12.1% / 0.81, 8.3% after tax. Behind.
+- **Held in place of the rotation half:** 14.1% / 0.92 / -30.6%, 10.7% after tax (2016-2020 11.5 against live 14.9;
+  2021-2026 16.2 against 11.9); VTI in that seat 15.1% / -32.3%, 12.1%. A 20% held slice 12.8% / 0.93 / -19.8%, 9.1%.
+The best figures (+0.8 for the VTI swap, +1.1 for the held half) are within the noise yardstick, on ten years with no
+first half and with the fund's own return all in the last five. No change.

@@ -8,7 +8,7 @@ and staples funds in three roles (rejected) and a held SPY/VTI half. The same ro
   held20        20% LVHD bought and held, the other 80% on the live rules
 All from 2016-01-04 against the live rules on the same days; before the fund has six months of history it cannot be picked.
 Run: PUB_CACHE=<dir> PUB_END=<date> python3 lvhd.py"""
-import datetime as dt
+import os, datetime as dt
 import numpy as np, better as B
 import spy_half as SH
 def add(sym):
@@ -23,13 +23,14 @@ def add(sym):
             prev = [q for q in rd if q < d]
             if prev: a[B.dates.index(d)] += v['amount'] / raw[prev[-1]]
     B.DY[sym] = a; return first
-first = add('LVHD'); B.QUAL.add('LVHD'); ALL = list(B.ROT); S0 = '2016-01-04'; L = dict(band=.02, panic=.5)
+SYM = os.environ.get('SYM', 'LVHD')   # 2026-12-08, owner: "what about lvhi, non us": SYM=LVHI, output lvhi.txt (adds for_efa)
+first = add(SYM); B.QUAL.add(SYM); ALL = list(B.ROT); S0 = max('2016-01-04', first); L = dict(band=.02, panic=.5)
 if __name__ == "__main__":
-    i0 = B.dates.index(first); print(f"LVHD first session {first}; profile {first} - {B.dates[-1]} (total return)")
+    i0 = B.dates.index(first); print(f"{SYM} first session {first}; profile {first} - {B.dates[-1]} (total return)")
     print(f"{'':6s}| CAGR   vol  MaxDD | 2018Q4  2020 Feb19-Mar23  2022  | beta to SPY  corr with SSO | avg return in SPY down / up months | yield now")
     ds = B.dates[i0:]; spy = B.R['SPY'][i0 + 1:]
     def per(x, a, b): ix = [k for k, d in enumerate(B.dates) if a <= d <= b]; return x[ix[-1]] / x[ix[0] - 1] - 1
-    for s in ('LVHD', 'SPY', 'VTI', 'VNQ', 'IEF', 'TLT', 'GLD'):
+    for s in (SYM, 'SPY', 'VTI', 'EFA', 'EEM', 'VNQ', 'IEF', 'TLT', 'GLD'):
         x = B.X[s][i0:]; r = x[1:] / x[:-1] - 1; m = {}; ms = {}
         for k, d in enumerate(ds[1:]): m.setdefault(d[:7], []).append(1 + r[k]); ms.setdefault(d[:7], []).append(1 + spy[k])
         mr = np.array([np.prod(v) - 1 for v in m.values()]); sr = np.array([np.prod(v) - 1 for v in ms.values()])
@@ -44,23 +45,23 @@ if __name__ == "__main__":
     class Off(B.Live):
         def target(s):
             t = super().target()
-            if s.on is False: t.pop('IEF', None) if 'IEF' not in s.rot else None; t['LVHD'] = t.get('LVHD', 0) + .5
+            if s.on is False: t.pop('IEF', None) if 'IEF' not in s.rot else None; t[SYM] = t.get(SYM, 0) + .5
             return t
     class Slice(B.Live):
-        def target(s): t = {k: v * .8 for k, v in super().target().items()}; t['LVHD'] = t.get('LVHD', 0) + .2; return t
-    V = [('live', lambda: B.Live(**L)), ('rot8', lambda: Rt(ALL + ['LVHD'], **L)), ('for_vnq', lambda: Rt([x for x in ALL if x != 'VNQ'] + ['LVHD'], **L)),
-         ('for_vti', lambda: Rt([x for x in ALL if x != 'VTI'] + ['LVHD'], **L)), ('off', lambda: Off(band=.02, panic=0)),
-         ('held50', lambda: SH.H(fund='LVHD', **L)), ('held20', lambda: Slice(**L)),
-         ('VTI held50', lambda: SH.H(fund='VTI', **L)), ('no_vnq', lambda: Rt([x for x in ALL if x != 'VNQ'], **L)), ('LVHD alone', lambda: B.Static({'LVHD': 1.0})), ('SPY alone', lambda: B.Static({'SPY': 1.0}))]
+        def target(s): t = {k: v * .8 for k, v in super().target().items()}; t[SYM] = t.get(SYM, 0) + .2; return t
+    V = [('live', lambda: B.Live(**L)), ('rot8', lambda: Rt(ALL + [SYM], **L)), ('for_vnq', lambda: Rt([x for x in ALL if x != 'VNQ'] + [SYM], **L)),
+         ('for_vti', lambda: Rt([x for x in ALL if x != 'VTI'] + [SYM], **L)), ('for_efa', lambda: Rt([x for x in ALL if x != 'EFA'] + [SYM], **L)), ('off', lambda: Off(band=.02, panic=0)),
+         ('held50', lambda: SH.H(fund=SYM, **L)), ('held20', lambda: Slice(**L)),
+         ('VTI held50', lambda: SH.H(fund='VTI', **L)), ('no_vnq', lambda: Rt([x for x in ALL if x != 'VNQ'], **L)), (SYM + ' alone', lambda: B.Static({SYM: 1.0})), ('EFA alone', lambda: B.Static({'EFA': 1.0})), ('SPY alone', lambda: B.Static({'SPY': 1.0}))]
     print(f"\nIn the strategy, {S0} - {B.dates[-1]}")
-    print(f"{'':11s}| before tax: CAGR Sharpe MaxDD worst yr | after tax CAGR MaxDD | 2016-2020 / 2021-2026 before tax | months held (LVHD in rotation)")
+    print(f"{'':11s}| before tax: CAGR Sharpe MaxDD worst yr | after tax CAGR MaxDD | 2016-2020 / 2021-2026 before tax | months held (the fund in rotation)")
     for nm, mk in V:
         a = B.sim(mk, start=S0); b = B.sim(mk, start=S0, tax=True); sa, sb = B.stats(a[0], a[1]), B.stats(b[0], b[1])
         h1 = B.stats(*B.sim(mk, start=S0, end='2020-12-31')[:2])[0]; h2 = B.stats(*B.sim(mk, start='2021-01-04')[:2])[0]; held = ''
-        if nm in ('rot8', 'for_vnq', 'for_vti'):
+        if nm in ('rot8', 'for_vnq', 'for_vti', 'for_efa'):
             st = mk(); c = 0
             for i in range(200, B.n):
                 st.step(i)
-                if i in B.mes and B.dates[i] >= S0 and 'LVHD' in st.rot: c += 1
+                if i in B.mes and B.dates[i] >= S0 and SYM in st.rot: c += 1
             held = f"{c} of {sum(1 for i in B.me if B.dates[i] >= S0)}"
         print(f"{nm:11s}| {sa[0]:5.1f} {sa[1]:5.2f} {sa[2]:6.1f} {sa[3]:6.1f}            | {sb[0]:5.1f} {sb[2]:6.1f}       | {h1:5.1f} / {h2:5.1f}                    | {held}")
