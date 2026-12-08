@@ -670,3 +670,29 @@ trend half alone 14.1% / 0.78 / -34.5%, 11.2% (1960-2007; halves 10.0 / 18.4).
   drawdown. No level is ahead in both periods and both halves; within noise.
 The rebounds the strategy misses and the failed bounces it avoids look the same on the day; buying earlier collects
 both. No change.
+
+## SPY in place of the rotation half (tested 2026-12-08): a tax-for-drawdown trade, not adopted; owner decision
+
+Owner: "test replacing the rotation half with spy". Logged before: "50% VTI held + 50% live" (only 25% in the trend
+leg) and the 30/70-70/30 split; this is new. `research_notes/spy_half.py`, `.txt`, five versions named before running,
+trend half unchanged, data to 8 Dec 2026, Jul 2007 on only (no rotation half exists before, so no long-history check).
+
+| | CAGR | Sharpe | Max DD | After tax | 2007-15 pre / after / DD | 2016-26 pre / after / DD |
+|---|---|---|---|---|---|---|
+| Live | 13.0% | 0.84 | -19.6% | 9.1% | 12.6 / 8.7 / -17.5 | 13.4 / 9.5 / -19.6 |
+| SPY half, reset on trend trades | 12.7% | 0.72 | -42.2% | 10.3% | 9.8 / 7.6 / -42.2 | 15.2 / 12.3 / -31.6 |
+| SPY half bought once, never touched | 12.9% | 0.70 | -41.2% | 10.3% | 10.1 / 7.8 / -41.2 | 15.0 / 12.3 / -31.6 |
+| SPY half only while the trend is on | 11.5% | 0.73 | -26.0% | 8.9% | 10.4 / 8.0 / -22.3 | 12.6 / 9.8 / -26.0 |
+| VTI half, reset (what the account could hold) | 12.7% | 0.71 | -42.4% | 10.3% | 9.9 / 7.8 / -42.4 | 15.1 / 12.2 / -32.3 |
+| 25% rotation + 25% SPY | 13.0% | 0.80 | -26.6% | 9.8% | 11.3 / 8.2 / -26.6 | 14.4 / 10.9 / -23.2 |
+| SPY bought and held | 10.4% | 0.60 | -55.2% | 9.0% | 5.7 / 4.4 / -55.2 | 14.3 / 12.3 / -33.7 |
+
+- Before tax the SPY half returns a little less than rotation and doubles the worst drop (-42% against -20%): the held
+  half has no exit, so 2008 is -20.2% against +12.2% and 2022 -18.2% against -12.6%.
+- After tax it is 1.2 points a year ahead (10.3% against 9.1%), because a held fund realizes nothing and rotation pays
+  short-term tax on every switch. All of that lead is 2016-2026 (12.3 against 9.5); in 2007-2015 it is 1.1 behind after
+  tax and 2.8 behind before. Fails the both-halves bar; the after-tax lead rests on one period without a deep bear.
+- SPY only while the trend is on is behind live on return and drawdown both. The 25/25 mix sits in between on a
+  straight line (9.8% after tax, -26.6%).
+- SPY itself cannot be held here (Robinhood strategy, wash sales); VTI gives the same result.
+Not a better strategy, a different risk level. No change unless the owner wants the deeper drawdown for the tax saving.
