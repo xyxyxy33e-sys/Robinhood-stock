@@ -4,8 +4,8 @@ Status: **LIVE since 2026-11-20** with $15,000, 2% trend band, SSO volatility ta
 Robinhood Agentic strategy (STRATEGY.md) and the IRA (buy-and-hold SPMO).
 
 ## Rules
-- **Trend sleeve, 50%.** SSO (2x S&P 500) while SPY's dividend-adjusted price is above its 200-day average, with 2%
-  hysteresis (in above +2%, out below -2%; 1% until 2026-11-20); otherwise IEF (7-10 year Treasuries). Read daily at 15:50.
+- **Trend sleeve, 50%.** SSO (2x S&P 500) while SPY's dividend-adjusted price is above its 200-day average, with 2.5%
+  hysteresis (in above +2.5%, out below -2.5%; owner 2026-12-09; 2% from 2026-11-20, 1% before); otherwise IEF (7-10 year Treasuries). Read daily at 15:50.
   **Fallback filter (owner 2026-11-19):** IEF is held only if its 6-month total return at the last completed
   month-end beats T-bills, the same test the rotation uses; otherwise the trend half sits in BOXX.
   **(Share raised from 25% to 50% on 2026-11-24, see the last section.)** **VIX-panic leg (owner 2026-11-20):** while the trend is off and the VIX latch is on (a close at or above 30 turns it
@@ -963,3 +963,15 @@ alone 1960-2007 and 1929-1959). After-tax CAGR, and the bootstrap lead over live
   (that is what a pullback in an uptrend looks like), and the ratchet sells exactly those.
 Same finding as the take-profit and trailing-stop tests: on the S&P, selling strength or selling early costs a
 little; the 2-point cushion below the average is what keeps the rule in through ordinary dips. No change.
+
+## Owner decision 2026-12-09: band widened from 2% to 2.5%
+
+Owner: "Change to 2.5 band", after the band tests of 2026-12-08. `HYST` in `public_run.py` and `BAND` in `backtest.py`
+are 0.025: SSO is bought when SPY closes more than 2.5% above its 200-day average and sold more than 2.5% below.
+Evidence as logged: indistinguishable from 2% on return (+0.16 with s.e. 0.40 on 2007-2026, -0.13 (0.50) on 1960-2007,
++0.53 (0.64) on 1929-1959), with fewer switches (1.3 a year against 1.7 since 2007). Six funds, 2.5% band, Jul 2007 -
+8 Dec 2026: **13.9% / 0.90 / -17.8%, 10.3% after tax** (2007-2015 11.7 / 8.5, 2016-2026 15.8 / 11.7). Taken for the
+lower switching, not for return.
+Effect today: none. The trend has been off since 20 Nov (SPY then 5.5% below the average), which is off under either
+width; the switch-on level moves from +2% to +2.5% (about $751 against $747 on 8 Dec). The research scripts pass
+band=.02 explicitly as "live"; from here the live rule is 2.5% and new scripts should say so.
