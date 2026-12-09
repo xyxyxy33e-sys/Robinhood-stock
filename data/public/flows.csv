@@ -1,3 +1,4 @@
 date,amount,note
 2026-11-23,49426.67,"owner 2026-11-23: all the account's new cash (cash only, no margin)"
 2026-12-03,350.13,owner 2026-12-02 after the 15:52 run: account cash $454.28 less the strategy's own $4.15 and the $100 kept for the autopilot; in the value series from 2026-12-03
+2026-12-09,14.36,account deposits swept 2026-12-09 (owner 2026-12-02: keep $100 for the autopilot)
