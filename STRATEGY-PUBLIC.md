@@ -930,3 +930,36 @@ ahead in 63% of draws; 2007-2015 11.7 / 8.5 after tax against 12.2 / 8.8, 2016-2
 11.2%; -0.13 (0.50), 38%. 1929-1959: 13.4% / 0.72 / -60.2%, 11.2% against 12.8% / 0.69 / -61.2%, 10.8%; +0.53 (0.64),
 79%. 1929-2007 together: +0.16 (0.39), 65%. Ahead in two periods of three, behind in one and in 2007-2015, never by
 a standard error. Indistinguishable from 2%. No change.
+
+## Uneven band with an earlier sell, and a profit-lock ratchet (tested 2026-12-09): rejected
+
+Owner: "Also I want uneven band maybe, lock down profit early". Uneven bands with a later sell or a different buy
+level, take-profits and trailing stops are logged above; a tighter sell side was not. `research_notes/uneven_band.py`,
+`.txt`, eleven versions named before running, three periods (whole strategy with six funds 2007-2026; trend half
+alone 1960-2007 and 1929-1959). After-tax CAGR, and the bootstrap lead over live with its standard error:
+
+| Buy / sell level | 2007-2026 | lead | 1960-2007 | lead | 1929-1959 | lead | Switches/yr (2007-26) |
+|---|---|---|---|---|---|---|---|
+| Live +2 / -2 | 10.0% | | 11.1% | | 10.8% | | 1.7 |
+| +2 / -1 | 10.0% | +0.2 (0.5) | 10.7% | -0.4 (0.6) | 10.7% | 0.0 (0.6) | 2.2 |
+| +2 / 0 | 9.9% | 0.0 (0.6) | 10.9% | +0.1 (0.8) | 10.4% | -0.2 (0.9) | 2.8 |
+| +2 / +1 | 9.4% | -0.5 (0.8) | 9.6% | -0.4 (1.0) | 10.7% | +0.1 (1.0) | 4.8 |
+| +3 / -1 | 9.9% | +0.1 (0.6) | 10.0% | -1.2 (0.7) | 11.1% | +0.6 (1.1) | 1.9 |
+| +3 / 0 | 9.8% | -0.1 (0.7) | 10.0% | -1.0 (1.0) | 10.6% | 0.0 (1.3) | 2.2 |
+| +4 / 0 | 9.7% | -0.2 (0.8) | 9.9% | -1.1 (1.1) | 11.0% | +0.7 (1.5) | 1.7 |
+| +2.5 / -1.5 | 10.2% | +0.3 (0.4) | 10.6% | -0.5 (0.6) | 10.7% | 0.0 (0.8) | 1.8 |
+| Sell at 0 once 5% above | 9.7% | -0.3 (0.5) | 10.8% | 0.0 (0.6) | 9.9% | -0.9 (0.7) | 2.5 |
+| Sell at 0 once 8% above | 9.8% | -0.1 (0.4) | 11.0% | +0.1 (0.5) | 10.1% | -0.6 (0.6) | 2.2 |
+| Sell at 0 once 10% above | 9.9% | 0.0 (0.4) | 11.1% | +0.1 (0.5) | 9.9% | -0.9 (0.5) | 2.1 |
+| Sell at +2 once 10% above | 9.6% | -0.5 (0.3) | 9.8% | -0.6 (0.4) | 9.8% | -0.6 (0.4) | 2.6 |
+
+- No version is ahead after tax in all three periods; none leads live by a standard error anywhere, and several are
+  behind by more than one (+3/-1 on 1960-2007, the ratchets on 1929-1959, the +2 ratchet in all three).
+- An earlier sell does trim the worst drop a little (2007-2026 -17.6% against -18.6%; 1929-1959 -54% to -59% against
+  -61%), and pays for it in switches: 2.2 to 4.8 a year against 1.7, each a short-term gain or a small loss, with the
+  buy-back usually higher than the sale. Average SSO holding falls from 224 sessions to 77-170, so fewer gains reach
+  the long-term rate.
+- The profit lock does not lock profit: a market 5-10% above its average that falls back to it has mostly recovered
+  (that is what a pullback in an uptrend looks like), and the ratchet sells exactly those.
+Same finding as the take-profit and trailing-stop tests: on the S&P, selling strength or selling early costs a
+little; the 2-point cushion below the average is what keeps the rule in through ordinary dips. No change.
