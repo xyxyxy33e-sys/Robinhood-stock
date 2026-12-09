@@ -435,7 +435,7 @@ def dash_files(inp, outdir):
 
 def spy_rows(today, last, sessions=252):
     """SPY against its 200-day average for the dashboard chart (owner 2026-12-01): the last year of sessions, on the
-    dividend-adjusted scale the trend rule uses, with the rule's state on each day (2% band replayed from the start)."""
+    dividend-adjusted scale the trend rule uses, with the rule's state on each day (the band replayed from the start)."""
     spy = adj_series('SPY', today, last); ds = [d for d in sorted(spy) if d <= today]; on = None; rows = []
     for i in range(199, len(ds)):
         sma = sum(spy[x] for x in ds[i - 199:i + 1]) / 200; gap = spy[ds[i]] / sma - 1
