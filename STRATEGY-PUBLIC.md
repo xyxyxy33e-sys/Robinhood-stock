@@ -975,3 +975,17 @@ lower switching, not for return.
 Effect today: none. The trend has been off since 20 Nov (SPY then 5.5% below the average), which is off under either
 width; the switch-on level moves from +2% to +2.5% (about $751 against $747 on 8 Dec). The research scripts pass
 band=.02 explicitly as "live"; from here the live rule is 2.5% and new scripts should say so.
+
+## Reversed rule in a tighter band (tested 2026-12-09): rejected at every width
+
+Owner: "What about reversed in a tighter band" (buy SSO below the average, sell above). The reversed 2% band was
+rejected on 2026-12-02. `research_notes/reversed_tight.py`, `.txt`: reversed at 2.5 / 2 / 1.5 / 1 / 0.5 / 0%, three
+periods. Live (buy above +2.5%, sell below -2.5%): 13.9% / -17.8%, 10.3% after tax (2007-2026, whole strategy);
+13.9% / -35.9%, 10.9% (1960-2007, trend half); 13.4% / -60.2%, 11.2% (1929-1959).
+- 2007-2026, whole strategy: 7.3% to 8.3%, 4.6% to 5.1% after tax, worst drop -27%; most of that return is the
+  rotation half, which the trend rule does not touch.
+- 1960-2007, trend half: 1.2% to 2.7% a year, 0.3% to 1.2% after tax, worst drop -56% to -66%; the index held did 10.3%.
+- 1929-1959, trend half: -1.0% to -2.1% a year, worst drop -76% to -78%; the index held did 7.6%.
+Width makes no difference (the best of the six is never the same twice and the range is about a point): the rule is
+in SSO on the 21% to 34% of days the S&P is below its average, which is where its losses are, and in cash on the rest,
+which is where its gains are. Tightening the band only adds switches (1.3 to 5.9 a year). No change.
