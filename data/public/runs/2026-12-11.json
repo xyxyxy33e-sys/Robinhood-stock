@@ -1,0 +1,97 @@
+{
+ "date": "2026-12-11",
+ "time": "15:51",
+ "trend_on": false,
+ "gap200": -0.03716953454716254,
+ "spy_sma200_adj": 733.2443512451172,
+ "picks": [
+  "BOXX",
+  "BOXX"
+ ],
+ "rotation_asof": "2026-11-30",
+ "momentum": [
+  [
+   "DBC",
+   -0.0037312993456913857
+  ],
+  [
+   "VTI",
+   -0.025520734886735674
+  ],
+  [
+   "EFA",
+   -0.026533899920738735
+  ],
+  [
+   "TLT",
+   -0.026785557500160984
+  ],
+  [
+   "EEM",
+   -0.12433503688354841
+  ],
+  [
+   "GLD",
+   -0.2037063727832833
+  ]
+ ],
+ "hurdle": 0.02070504667357942,
+ "target": {
+  "SSO": 0.0,
+  "IEF": 0.0,
+  "VTI": 0.0,
+  "EFA": 0.0,
+  "EEM": 0.0,
+  "TLT": 0.0,
+  "GLD": 0.0,
+  "DBC": 0.0,
+  "BOXX": 1.0
+ },
+ "ief_mom": -0.01185573116574834,
+ "ief_ok": false,
+ "fallback": "BOXX",
+ "trend_holding": "BOXX",
+ "vix": 23.66,
+ "sso_scale": 0.5,
+ "spy_vol": 0.2825158159921166,
+ "vix_panic": false,
+ "panic_leg": false,
+ "vix_note": null,
+ "enabled": true,
+ "values": {
+  "SSO": 0.0,
+  "IEF": 0.0,
+  "VTI": 0.0,
+  "EFA": 0.0,
+  "EEM": 0.0,
+  "TLT": 0.0,
+  "GLD": 0.0,
+  "DBC": 0.0,
+  "BOXX": 65636.94497724
+ },
+ "cash": 415.32,
+ "total": 66052.26497724,
+ "held": {
+  "SSO": 0.0,
+  "IEF": 0.0,
+  "VTI": 0.0,
+  "EFA": 0.0,
+  "EEM": 0.0,
+  "TLT": 0.0,
+  "GLD": 0.0,
+  "DBC": 0.0,
+  "BOXX": 0.9937122519546738
+ },
+ "drift": 0.006287748045326169,
+ "decision": true,
+ "why": "Friday: idle cash $415.32 goes into BOXX",
+ "orders": [
+  {
+   "side": "BUY",
+   "symbol": "BOXX",
+   "quantity": 3.4694,
+   "limit": 119.42,
+   "dollars": 414.315748
+  }
+ ]
+}
