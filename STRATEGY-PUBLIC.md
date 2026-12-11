@@ -1000,3 +1000,11 @@ targets instead, because a BOXX position outside the targets would force a full 
 the autopilot's $100 and any account cash the ledger does not own are never used. The 1% idle-cash backstop on other
 days is unchanged. A Friday on which the market is closed is skipped: the cash waits a week (or for the next trade).
 No backtest: this is housekeeping on about 0.5% of the strategy.
+
+Same day, owner on what counts as cash (account cash $532: $368.64 the strategy's, $100 the autopilot's reserve, a $2.05
+deposit, about $61 of dividends and rebalance leftovers from the autopilot's own stocks): **"Everything above $100"**.
+`friday_sweep` in `public_run.py`: at a Friday run, all account cash above the autopilot's $100 that the ledger does
+not already own is added to the strategy as new money (`flows.csv`, total put in) and the Friday buy invests it. More
+than $500 unexplained is not taken, only reported (it may be an owner transfer or an autopilot rebalance in progress).
+Consequence the owner accepted: the autopilot's dividends move to the strategy week by week, so its basket shrinks
+relative to the strategy; the money counts as put in, not as strategy return.

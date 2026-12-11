@@ -43,6 +43,9 @@ that fund's ticker and say so in the summary. Never credit an unlabelled deposit
 **Friday cash (owner 2026-12-11):** on a Friday run with no other trade, `signal` prints a TRADE with one small BUY (the
 strategy's idle cash of $5 or more into the target furthest below target, BOXX while the strategy is in BOXX). Place it
 like any printed order, `record` the fill, send the one push.
+On Fridays `signal` first prints `FRIDAY CASH: $x ... added to the strategy` (owner 2026-12-11: all account cash above the
+autopilot's $100 becomes the strategy's); commit `flows.csv`, `ledger.json` and `config.json` with the run. `FRIDAY CASH NOT ADDED`
+(over $500 unexplained): report it to the owner, add nothing.
 
 ## 2. Morning brief — about 10:00, Mon–Fri (read-only)
 `python3 public-strategy/public_run.py brief /tmp/public_<today>.json`, then ONE push with its `PUSH:` line, as printed.

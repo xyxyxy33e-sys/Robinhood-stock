@@ -275,6 +275,26 @@ def sweep_deposits(inp):
     return amt
 
 
+def friday_sweep(inp):
+    """Owner 2026-12-11 (asked whether the autopilot's dividends and rebalance leftovers should also go into the
+    strategy on Fridays; chose "Everything above $100"): at a Friday run all account cash above AUTOPILOT_CASH that the
+    ledger does not already own is added to the strategy through deposit(), so the Friday buy invests it. More than
+    SWEEP_MAX unexplained is not taken (it may be an owner transfer or an autopilot rebalance in progress): reported
+    only. Called by `signal` only, when live, after sweep_deposits."""
+    cfg = json.load(open(CONFIG))
+    if not cfg.get('enabled') or 'cash' not in inp or dt.date.fromisoformat(inp['date']).weekday() != 4:
+        return 0.0
+    room = round(float(inp['cash']) - AUTOPILOT_CASH - load_ledger(cfg)['cash'], 2)
+    if room > SWEEP_MAX:
+        print(f"FRIDAY CASH NOT ADDED: ${room:,.2f} of account cash above the autopilot's ${AUTOPILOT_CASH:,.0f} is not the strategy's and is over ${SWEEP_MAX:,.0f}; ask the owner.")
+        return 0.0
+    if room < 1.0:
+        return 0.0
+    print(f"FRIDAY CASH: ${room:,.2f} of account cash above the autopilot's ${AUTOPILOT_CASH:,.0f} added to the strategy")
+    deposit(room, f"Friday sweep {inp['date']}: account cash above the autopilot's $100 (owner 2026-12-11: everything above $100)")
+    return room
+
+
 def dividend_watch(today, days=12):
     """Owner 2026-12-02 ("keep tracking the dividend"): Public books some payouts as plain DEPOSIT rows with no ticker
     (the autopilot's show up that way), so a DIVIDEND row cannot be relied on alone. For every fund the strategy holds,
@@ -730,6 +750,7 @@ def main(argv):
     if argv[1] == 'signal':
         credit_dividends(inp)
         sweep_deposits(inp)
+        friday_sweep(inp)
         for line in dividend_watch(inp['date']):
             print('DIVIDEND WATCH:', line)
     try:
