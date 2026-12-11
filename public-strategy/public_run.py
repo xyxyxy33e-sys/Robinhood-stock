@@ -46,6 +46,9 @@ DAILY = os.path.join(ROOT, 'data', 'public', 'daily.csv')
 FLOWS = os.path.join(ROOT, 'data', 'public', 'flows.csv')
 DIVS = os.path.join(ROOT, 'data', 'public', 'dividends.csv')
 IDLE_CASH_MAX = 0.01            # dividend cash waits for the next regular trade unless idle cash passes 1% of the strategy
+FRIDAY_CASH_MIN = 5.0           # owner 2026-12-11 ("every Friday, buy the cash into box"): on a Friday run with no other trade, the
+                                # strategy's idle cash of $5 or more is bought into the target holding furthest below target
+                                # (BOXX whenever the strategy is in BOXX); buys only, never the autopilot's $100
 WEEKLY = os.path.join(ROOT, 'data', 'public', 'weekly.csv')
 ROT = ('VTI', 'EFA', 'EEM', 'TLT', 'GLD', 'DBC')   # owner 2026-12-08: "drop vnq from rotation"
 CASH = 'BOXX'    # cash slot (owner 2026-11-19: BOXX, not SGOV -- its return is a capital gain that losses can offset)
@@ -616,7 +619,8 @@ def compute(inp, need_account=True):
             if qty > 0:
                 orders.append(dict(side='BUY', symbol=s, quantity=qty, limit=lim, dollars=qty * lim))
     pend = float(led.get('reinvest', 0.0))
-    if not do and cash >= IDLE_CASH_MAX * total:
+    friday = dt.date.fromisoformat(today).weekday() == 4 and cash >= FRIDAY_CASH_MIN
+    if not do and (cash >= IDLE_CASH_MAX * total or friday):
         # Owner 2026-11-24: dividends are credited when they arrive but spent only on regular trade days (a trade
         # resets everything to target, cash included). Backstop: once idle cash passes 1% of the strategy it is
         # bought into the target holdings furthest below target, buys only.
@@ -632,7 +636,8 @@ def compute(inp, need_account=True):
                 if qty * lim >= 1.0:
                     orders.append(dict(side='BUY', symbol=s, quantity=qty, limit=lim, dollars=qty * lim))
             if orders:
-                do = True; why = f"idle cash ${cash:,.2f} is over {IDLE_CASH_MAX:.0%} of the strategy (dividends pending ${pend:,.2f})"
+                do = True; why = (f"idle cash ${cash:,.2f} is over {IDLE_CASH_MAX:.0%} of the strategy (dividends pending ${pend:,.2f})" if cash >= IDLE_CASH_MAX * total
+                                  else f"Friday: idle cash ${cash:,.2f} goes into {' + '.join(o['symbol'] for o in orders)}")
     out.update(held=held, drift=drift, decision=do, why=why, orders=orders)
     return out, cfg
 

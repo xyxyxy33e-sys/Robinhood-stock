@@ -40,6 +40,10 @@ ahead) with the dollars to expect. If no `DIVIDEND` row arrives but an unlabelle
 (within a few cents of the strategy's share plus the autopilot's), pass it in `"dividends"` with the deposit's id and
 that fund's ticker and say so in the summary. Never credit an unlabelled deposit that matches no watch line.
 
+**Friday cash (owner 2026-12-11):** on a Friday run with no other trade, `signal` prints a TRADE with one small BUY (the
+strategy's idle cash of $5 or more into the target furthest below target, BOXX while the strategy is in BOXX). Place it
+like any printed order, `record` the fill, send the one push.
+
 ## 2. Morning brief — about 10:00, Mon–Fri (read-only)
 `python3 public-strategy/public_run.py brief /tmp/public_<today>.json`, then ONE push with its `PUSH:` line, as printed.
 The chat summary (not the push) gives the printed `BALANCE:` line: the strategy's value, its percentage change since

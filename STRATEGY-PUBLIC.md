@@ -989,3 +989,14 @@ periods. Live (buy above +2.5%, sell below -2.5%): 13.9% / -17.8%, 10.3% after t
 Width makes no difference (the best of the six is never the same twice and the range is about a point): the rule is
 in SSO on the 21% to 34% of days the S&P is below its average, which is where its losses are, and in cash on the rest,
 which is where its gains are. Tightening the band only adds switches (1.3 to 5.9 a year). No change.
+
+## Owner decision 2026-12-11: idle cash is invested every Friday
+
+Owner: "every Friday, buy the cash into box". `FRIDAY_CASH_MIN = 5.0` in `public_run.py`: at a Friday 15:50 run
+with no other trade, the strategy's own idle cash (ledger cash: swept deposits, credited dividends, rounding left
+from trades), if $5 or more, is bought into the target holding furthest below target, less $1 for cent rounding.
+That is BOXX whenever the strategy is in BOXX, as now; when it holds SSO or rotation funds the cash goes to those
+targets instead, because a BOXX position outside the targets would force a full reset trade the next day. Buys only;
+the autopilot's $100 and any account cash the ledger does not own are never used. The 1% idle-cash backstop on other
+days is unchanged. A Friday on which the market is closed is skipped: the cash waits a week (or for the next trade).
+No backtest: this is housekeeping on about 0.5% of the strategy.
