@@ -245,7 +245,7 @@
  "pushes": [
   "Regime shift: macro E -> F (established downtrend)"
  ],
- "status": "signal",
+ "status": "recorded",
  "input": {
   "date": "2026-12-15",
   "time": "15:50 ET",
@@ -323,5 +323,36 @@
   },
   "idle_cash": 0.99,
   "total_value": 671139.0
+ },
+ "record": {
+  "fills": [
+   {
+    "symbol": "BOXX",
+    "side": "sell",
+    "quantity": 32,
+    "price": 119.445
+   },
+   {
+    "symbol": "BOXX",
+    "side": "sell",
+    "quantity": 0.77907,
+    "price": 119.443
+   },
+   {
+    "symbol": "QQQ",
+    "side": "buy",
+    "quantity": 6,
+    "price": 629.8645
+   },
+   {
+    "symbol": "QQQ",
+    "side": "buy",
+    "quantity": 0.21737,
+    "price": 629.8
+   }
+  ],
+  "nav_return": -0.00434191691342517,
+  "tier": null,
+  "session_lag": 0
  }
 }

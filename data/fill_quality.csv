@@ -135,3 +135,7 @@ date,symbol,side,quantity,fill_price,ref_price,ref_kind,slippage_bps,notional,no
 2026-12-07,BOXX,sell,0.19307,119.3328,119.3301,signal_session_close,-0.23,23.04,,0
 2026-12-07,QQQ,buy,525.0,644.0377,644.08,signal_session_close,-0.66,338119.79,,0
 2026-12-07,QQQ,buy,1.601104,644.0181,644.08,signal_session_close,-0.96,1031.14,,0
+2026-12-15,BOXX,sell,32.0,119.445,119.445,signal_session_close,-0.0,3822.24,,0
+2026-12-15,BOXX,sell,0.77907,119.443,119.445,signal_session_close,0.17,93.05,,0
+2026-12-15,QQQ,buy,6.0,629.8645,626.34,signal_session_close,56.27,3779.19,,0
+2026-12-15,QQQ,buy,0.21737,629.8,626.34,signal_session_close,55.24,136.9,,0
