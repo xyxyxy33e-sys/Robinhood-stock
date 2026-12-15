@@ -1072,3 +1072,24 @@ Owner decision 2026-12-15 on SPUU: "Keep sso". Public allows only whole-share bu
 fractionalTrading LIQUIDATION_ONLY), so the swap would need whole-share order logic and leave up to one share
 (about $180) uninvested per buy, for a gain of about 0.1 a year. SSO stays. Do not re-propose unless Public opens
 fractional buying in SPUU.
+
+## Strategy against an S&P fund with loss harvesting (2026-12-15, owner question): no rule change
+
+`research_notes/tlh_compare.py`, `.txt`. Fund-level harvesting (a lot 5% under cost is swapped into a similar fund),
+tax saved reinvested, liquidated at the end; after-tax CAGR to 2026-12-08 (worst drop). Stock-level harvesting
+(direct indexing) not simulated: no constituent data.
+| start | strategy | S&P held | harvested, losses offset ST gains elsewhere | offset LT gains | no other gains | 50/50 netted |
+|---|---|---|---|---|---|---|
+| 2007-07 | 10.3 (-20) | 9.0 (-56) | 10.5 | 9.7 | 9.8 | 10.2 (-31) |
+| 2009 | 10.9 | 12.6 (-34) | 13.0 | 12.8 | 12.9 | 12.0 (-25) |
+| 2010 | 10.6 | 12.0 | 12.1 | 12.0 | 12.1 | 11.4 |
+| 2012 | 11.3 | 12.6 | 12.6 | 12.6 | 12.6 | 12.0 |
+| 2014 | 10.0 | 11.4 | 11.4 | 11.4 | 11.4 | 10.7 |
+| 2016 | 11.7 | 12.3 | 12.5 | 12.4 | 12.5 | 12.1 |
+| 2018 | 10.3 | 11.4 | 11.9 | 11.6 | 11.8 | 11.1 |
+| 2020 | 11.6 | 11.7 | 12.8 | 12.0 | 12.4 | 12.1 (-23) |
+| 2022 | 7.5 (-18) | 8.4 (-25) | 9.8 | 8.7 | 9.2 | 8.5 (-18) |
+The strategy is ahead after tax only from the 2007 start (the one window holding a 2008-size fall); from every later
+start the S&P held is ahead by 0.1 to 1.7 a year before any harvesting. Harvesting adds 0 to 1.5 a year, all of it
+from crash years (2008, 2020, 2022); nothing was harvested from 2012 or 2014 starts. The strategy's worst drop is
+-18 to -20% against -25 to -56%.
