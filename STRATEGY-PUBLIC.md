@@ -1008,3 +1008,19 @@ not already own is added to the strategy as new money (`flows.csv`, total put in
 than $500 unexplained is not taken, only reported (it may be an owner transfer or an autopilot rebalance in progress).
 Consequence the owner accepted: the autopilot's dividends move to the strategy week by week, so its basket shrinks
 relative to the strategy; the money counts as put in, not as strategy return.
+
+## Death cross (50-day below 200-day) event study (2026-12-15): a late, weak signal; no change
+
+Owner: "study spy's death crossing of 50 dma vs 200 dma". The cross as the trend half's signal was already rejected
+twice (fifty.py, fifty_long.py). This is an event study on the S&P 500 price index, 1928 to 2026-12-15 (intraday last
+bar), 50 death crosses (`research_notes/death_cross.py`, `death_cross.txt`). Price returns, no dividends.
+- Forward return after a death cross: 3 months +3.2% mean / +0.8% median (any day +1.9 / +2.5), 12 months +5.4% /
+  +8.6% (any day +7.9 / +9.4), positive in 68% (any day 70%). Slightly weak, not bearish. After golden crosses +10.4%.
+- By era the sign flips: 1928-59 +1.9% at 12 months, 1960-89 +1.4%, 1990-2026 +12.6% and positive in 82% (14 of 17).
+- At the cross the index is already a median 9.5% off its 1-year high. Further fall before the next golden cross:
+  median 7.4%; under 5% in 40%, over 20% in 18% (1929, 1937, 1940, 1962, 1969, 1973, 1981, 2000, 2007).
+- Selling at the death cross and buying at the golden cross got back in lower in only 26% of cases (median re-entry
+  4.3% higher). Since 1990 it paid twice: 2000 (-33%) and 2007 (-40%).
+- The live rule (2.5% band, here on the price index) was already off at 90% of death crosses, by a median 20 sessions.
+- State as of 2026-12-15 (intraday): 50-day 1.4% above the 200-day; a cross in about 6-8 sessions if prices stay here.
+Verdict: the cross adds no information the live rule lacks; it confirms what the 200-day band said a month earlier.
