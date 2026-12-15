@@ -1067,3 +1067,8 @@ Live = six funds, 2.5% band: 13.9% / 0.90 / -17.8%, 10.3% after tax, Jul 2007 - 
    Live + 10%-out puts while holding SSO: 13.4% / -17.6% (-0.5 ± 0.8) on 2007-2026, 10.5% against 12.7% (-2.0 ± 1.1)
    on the trend half 1990-2007. 5%-out: -2.0 and -4.6. Puts in place of the exit: -2.0 to -8.1, worst drop -65% to
    -68% on 1990-2007. Rejected; and the prices are an estimate, not a record.
+
+Owner decision 2026-12-15 on SPUU: "Keep sso". Public allows only whole-share buys of SPUU (get_instrument:
+fractionalTrading LIQUIDATION_ONLY), so the swap would need whole-share order logic and leave up to one share
+(about $180) uninvested per buy, for a gain of about 0.1 a year. SSO stays. Do not re-propose unless Public opens
+fractional buying in SPUU.
