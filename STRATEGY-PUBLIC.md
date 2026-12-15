@@ -1039,3 +1039,31 @@ in (`research_notes/golden_reentry.py`, `.txt`). Before tax CAGR / worst drop; l
 | same, plus exit on a death cross | 13.4, -0.5 ± 0.6 | 12.2, -1.5 ± 0.7 | 12.1, -1.2 ± 1.1 |
 None ahead in more than one period; four are behind in all three or level. The golden cross comes after the +2.5%
 level, so waiting for it only delays re-entry. No change.
+
+## Five other directions (2026-12-15, owner "Do all 5"): one small candidate (SPUU), nothing else
+
+Scripts in `research_notes/`: `rh.py` (helpers), `mf.py`, `nonprice.py`, `spuu.py`, `puts.py`, outputs `.txt`.
+Live = six funds, 2.5% band: 13.9% / 0.90 / -17.8%, 10.3% after tax, Jul 2007 - 2026-12-08.
+1. **Account placement (no backtest; read from STRATEGY.md, not edited).** Tax drag: this strategy 3.6 points a year
+   (38.8/18.8 rates); the Robinhood strategy about 8 (23.25% to 15.10%, 2015-2026, 40.8/23.8 rates); SPMO held, as the
+   IRA does, about 2.3 and only on sale. The IRA shelters the holding that needs it least. Owner's stated position
+   there (2026-09-06): gains are offset by a separate loss-harvesting account, so after-tax is not the objective.
+   Public's API serves non-IRA accounts only, so this strategy cannot be run by the agent in an IRA at Public.
+2. **Managed futures (RYMFX 2007+, AQMIX 2010+, DBMF 2019+), five roles.** Added to the rotation list: +0.0 ± 0.2,
+   +0.3 ± 0.5, +0.2 ± 0.8 a year; 2022 improves from -9.0% to -6.2 / -1.3 / -3.9%. Held as a fixed sleeve (20%, 25%,
+   or the whole rotation half): 1.0 to 5.1 a year behind on every fund. As the trend-off holding: -0.4, -0.3, +0.4.
+   Not adopted: every lead is within noise, and the only fund with a 2008 record (RYMFX) returned 0.9% a year.
+3. **Non-price signals.** Credit (HYG against IEF, 2007+ only; FRED unreachable so no older spread data): as a
+   filter on SSO -2.5 ± 1.2, half size -1.2 ± 0.6, 50-day -2.2 ± 1.6; as an early re-entry it never fired before
+   +2.5% (identical to live). Yield curve (^TNX - ^IRX): half SSO while inverted -0.7 ± 0.6 on 2007-2026 but
+   +0.4 ± 0.5 on 1963-2007; inverted in last 12 months -0.9 / -0.3; year after inversion ends -0.2 / -0.8. Rejected.
+4. **SPUU in place of SSO.** Expense ratio about 0.60% against about 0.87-0.91% (web sources, not the prospectus).
+   Since 2020 SPUU returned 0.53 a year more than SSO (0.26 to 0.74 every year 2020-2026); daily correlation 0.997.
+   Its 2014-2019 data is unreliable (2015 -4.5, 2019 +2.1 against SSO). In the strategy since Jun 2014: 13.71 against
+   13.51, +0.17 ± 0.11. Costs: median dollar volume $4.6M a day against $268M; quoted spread 2026-12-15 0.12%
+   (179.16 / 179.37) against 0.02% for SSO. At about 1.3 round trips a year the spread costs roughly 0.15% of the
+   SSO position a year, against 0.3-0.5% saved in fees. Net gain about 0.1 a year on the account. Owner's call.
+5. **Puts (model-priced: Black-Scholes at VIX x (1 + 2 x OTM), 3-month, rolled monthly, 3% cost each way).**
+   Live + 10%-out puts while holding SSO: 13.4% / -17.6% (-0.5 ± 0.8) on 2007-2026, 10.5% against 12.7% (-2.0 ± 1.1)
+   on the trend half 1990-2007. 5%-out: -2.0 and -4.6. Puts in place of the exit: -2.0 to -8.1, worst drop -65% to
+   -68% on 1990-2007. Rejected; and the prices are an estimate, not a record.
