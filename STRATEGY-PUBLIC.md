@@ -1024,3 +1024,18 @@ bar), 50 death crosses (`research_notes/death_cross.py`, `death_cross.txt`). Pri
 - The live rule (2.5% band, here on the price index) was already off at 90% of death crosses, by a median 20 sessions.
 - State as of 2026-12-15 (intraday): 50-day 1.4% above the 200-day; a cross in about 6-8 sessions if prices stay here.
 Verdict: the cross adds no information the live rule lacks; it confirms what the 200-day band said a month earlier.
+
+## Golden cross for re-entry (tested 2026-12-15): rejected
+
+Owner: "test golden cross for re-entry". Exit kept at -2.5%; five ways of using the 50/200 golden cross to get back
+in (`research_notes/golden_reentry.py`, `.txt`). Before tax CAGR / worst drop; lead over live with bootstrap s.e.
+| re-entry | 2007-2026 whole strategy | 1960-2007 trend half | 1929-1959 trend half |
+|---|---|---|---|
+| live, above +2.5% | 13.9 / -17.8 | 13.9 / -35.9 | 13.4 / -60.2 |
+| +2.5% and 50d above 200d | 14.1 / -17.8, +0.1 ± 0.5 | 13.0 / -30.4, -0.8 ± 0.7 | 12.6 / -58.5, -0.7 ± 1.1 |
+| +2.5% or golden cross | identical to live in all three: the cross never came first | | |
+| golden cross if a death cross since exit | 13.9, 0.0 ± 0.4 | 12.5, -1.2 ± 0.6 | 12.3, -1.1 ± 1.0 |
+| 50d above 200d and SPY above 200d, no band | 13.2 / -19.4, -0.7 ± 0.6 | 12.2 / -37.8, -1.5 ± 0.7 | 11.8, -1.4 ± 1.1 |
+| same, plus exit on a death cross | 13.4, -0.5 ± 0.6 | 12.2, -1.5 ± 0.7 | 12.1, -1.2 ± 1.1 |
+None ahead in more than one period; four are behind in all three or level. The golden cross comes after the +2.5%
+level, so waiting for it only delays re-entry. No change.
