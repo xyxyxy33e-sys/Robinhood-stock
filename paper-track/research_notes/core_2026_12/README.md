@@ -1,0 +1,37 @@
+# Core-leg alternatives inside the live design (2026-12-16)
+
+Owner: "Investigate other core options" (after asking about SPYM and VOO). Research only; no live change.
+
+**Method.** `core_alts.py`: the live design (harness_live, real instruments, 2015-11-03..2026-12-16, same signals,
+legs, costs and VIXY sleeve as the dashboard's yearly bars) with only the core leg swapped. Every candidate, SPMO and
+SPY included, uses Yahoo adjusted closes (total return). The core is held on 80% of sessions at 27% average weight
+(A with TQQQ, B with BOXX, C alone, the D1 rung with QLD). `core_alts_vs_spy.py`: each candidate's strategy against the
+SPY-core strategy day by day: annualized return difference with t-stat, calendar years won, and a 21-day
+block bootstrap (2,000 draws) of the Sharpe difference. Logs: `*_run.log`.
+
+**Results** (CAGR / Sharpe / max DD, 2015-11..2026-12; full table in `core_alts_run.log`):
+
+| core | full period | diff vs SPY /yr (t) | P(Sharpe > SPY) | note |
+|---|---|---|---|---|
+| SPMO (old core, now in the IRA) | 51.8% / 2.112 / -16.8% | +0.85% (0.90) | 75% | excluded: IRA wash-sale overlap |
+| **SPY (live)** | 50.6% / 2.085 / -16.7% | — | — | |
+| **VOO** | 50.7% / 2.086 / -16.8% | +0.04% (0.88) | 99% | the fee gap, nothing else |
+| IVV / VTI | 50.6% / 2.083, 2.078 | ~0 | | |
+| VTV (large value) | 50.1% / 2.136 / -16.1% | -0.50% (-0.79) | 95% | |
+| SCHD | 49.9% / 2.139 / -16.0% | -0.65% (-0.83) | 90% | |
+| SPLV / USMV (low vol) | 49.0% / 2.150, 49.1% / 2.122; -15.4% | -1.2..-1.3% | 86-91% | |
+| DIA / BRK-B / RSP | 50.3 / 50.1 / 50.0% | -0.3..-0.5% | 66-88% | |
+| QUAL / SPHQ / MTUM | 50.2 / 50.1 / 49.8% | -0.3..-0.4% (MTUM lower Sharpe) | 27-41% | |
+| VUG / SCHG / QQQ (growth) | 51.3-51.7% / 2.01-2.04 / -19.6..-20.1% | +0.7..+1.0% | 2-3% | more return, worse Sharpe and DD |
+
+**Findings.**
+- No candidate is a statistically clear improvement: every |t| is under 2, and the whole field spans about 3 pp of
+  CAGR and 0.17 of Sharpe over one decade that the design was tuned on.
+- Growth cores (VUG, SCHG, QQQ) add ~1 pp a year but deepen the max drawdown by ~3 pp and lower Sharpe; they move with
+  TQQQ (correlation 0.96-1.00 on core days), the same result as `core_and_sp_study.md` (VGT/QQQ, 2026-10-30).
+- Value and low-volatility cores (VTV, SCHD, SPLV, USMV, BRK-B) are the least correlated with TQQQ (0.35-0.63) and
+  give a slightly higher Sharpe and ~1 pp shallower drawdown, but cost 0.5-1.3 pp a year. In-sample and not significant.
+- VOO beats SPY by its fee gap in 10 of 12 years; it is the only no-cost improvement. Within the S&P 500 funds the
+  choice is fees and spread only (see the chat answer: SPYM's wider spread cancels its lower fee).
+- Recommendation: keep an S&P 500 core. VOO is a marginal, optional upgrade over SPY (~$100/yr). Nothing here justifies
+  a style tilt.
