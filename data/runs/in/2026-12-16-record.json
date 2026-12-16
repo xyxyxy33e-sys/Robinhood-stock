@@ -1,0 +1,4 @@
+{"date": "2026-12-16",
+ "closes": {"QQQ": 638.85, "QQEW": 144.09, "SPMO": 123.77, "SPY": 696.09, "TQQQ": 45.445, "QLD": 68.6791, "XLU": 41.96, "BOXX": 119.4499, "VIXY": 21.48},
+ "fills": [{"symbol":"BOXX","side":"buy","quantity":1.687387,"price":119.445}],
+ "session_lag": 0, "total_value": 676618.41}

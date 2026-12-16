@@ -214,7 +214,7 @@
   "BOXX": 201.55
  },
  "pushes": [],
- "status": "signal",
+ "status": "recorded",
  "input": {
   "date": "2026-12-16",
   "time": "15:50 ET",
@@ -292,5 +292,18 @@
   },
   "idle_cash": 201.55,
   "total_value": 677094.41
+ },
+ "record": {
+  "fills": [
+   {
+    "symbol": "BOXX",
+    "side": "buy",
+    "quantity": 1.687387,
+    "price": 119.445
+   }
+  ],
+  "nav_return": 0.00983151284667283,
+  "tier": null,
+  "session_lag": 0
  }
 }
