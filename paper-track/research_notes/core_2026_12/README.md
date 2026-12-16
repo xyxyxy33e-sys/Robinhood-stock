@@ -35,3 +35,5 @@ block bootstrap (2,000 draws) of the Sharpe difference. Logs: `*_run.log`.
   choice is fees and spread only (see the chat answer: SPYM's wider spread cancels its lower fee).
 - Recommendation: keep an S&P 500 core. VOO is a marginal, optional upgrade over SPY (~$100/yr). Nothing here justifies
   a style tilt.
+
+**Owner decision (2026-12-16): "keep spy".** The core stays SPY; no code or runbook change.
