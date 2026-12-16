@@ -40,10 +40,10 @@ LEGS6 = ('SPMO', 'TQQQ', 'QLD', 'XLU', 'VIXM', 'BOXX')   # live_target_weights_w
 from state import VIXM_INSTRUMENT  # noqa: E402  the sleeve's ticker (VIXY from 2026-11-11)
 from state import CORE_INSTRUMENT  # noqa: E402  core ticker (SPY from 2026-11-20)
 LEGS7 = (CORE_INSTRUMENT, 'TQQQ', 'QLD', 'XLU', VIXM_INSTRUMENT, 'QQQ', 'BOXX')   # live_target_weights7 order
-FIELDS = ['date', 'idle_cash', 'total_value', 'SPMO', 'TQQQ', 'QLD', 'XLU', 'BOXX', 'note', 'VIXM', 'QQQ', 'VIXY', 'SPY']
+FIELDS = ['date', 'idle_cash', 'total_value', 'SPMO', 'TQQQ', 'QLD', 'XLU', 'BOXX', 'note', 'VIXM', 'QQQ', 'VIXY', 'SPY', 'VTI']
 
 
-def plan_sweep(weights, values, idle_cash, total_value, plan_active=False):
+def plan_sweep(weights, values, idle_cash, total_value, plan_active=False, legs=None):
     """weights: the 5-tuple from live_target_weights or the 6-tuple from
     live_target_weights_with_vixm (VIXM before BOXX). values: leg -> market
     value (idle cash NOT included). Returns (orders, reason): orders is a
@@ -55,7 +55,7 @@ def plan_sweep(weights, values, idle_cash, total_value, plan_active=False):
     if idle_cash > UNEXPECTED_FRACTION * total_value:
         return {}, 'idle cash above 20% of the account: ask the owner (section 2a)'
     short = {l: max(0.0, w * total_value - values.get(l, 0.0))
-             for l, w in zip({7: LEGS7, 6: LEGS6}.get(len(weights), LEGS), weights) if w > 0}
+             for l, w in zip(legs if legs and len(legs) == len(weights) else {7: LEGS7, 6: LEGS6}.get(len(weights), LEGS), weights) if w > 0}
     short = {l: s for l, s in short.items() if s > 0}
     while short:
         tot = sum(short.values())
@@ -76,7 +76,7 @@ def log_sweep(date, idle_cash, total_value, orders, note='', path=LOG_PATH):
         with open(path) as f:
             rows = [r for r in csv.DictReader(f) if r['date'] != date]
     row = dict(date=date, idle_cash=round(idle_cash, 2), total_value=round(total_value, 2), note=note)
-    row.update({l: round(orders.get(l, 0.0), 2) for l in LEGS7})
+    row.update({l: round(orders.get(l, 0.0), 2) for l in LEGS7 + tuple(o for o in orders if o not in LEGS7 and o in FIELDS)})
     rows.append(row)
     rows.sort(key=lambda r: r['date'])
     with open(path, 'w', newline='') as f:

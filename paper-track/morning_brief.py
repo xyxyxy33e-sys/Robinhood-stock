@@ -41,6 +41,7 @@ def _desc(w):
 def _held(inp):
     q = inp['quotes']
     v = [float(inp['positions'].get(n, 0.0)) * float(q[n]['last']) if n in q else 0.0 for n in NAMES]
+    v[0] = sum(float(inp['positions'].get(n, 0.0)) * float(q[n]['last']) for n in S.CORE_CANDIDATES if n in q)   # core: SPY or VTI (rotation, 2026-12-17)
     tot = sum(v) + float(inp.get('idle_cash', 0.0))
     return tuple(x / tot for x in v) if tot > 0 else tuple(0.0 for _ in NAMES)
 

@@ -1553,3 +1553,30 @@ def check_preflight_and_fit_buys():
 
 
 check_preflight_and_fit_buys()
+
+
+def check_core_rotation():
+    """Core SPY/VTI rotation for wash sales (owner 2026-12-16, live from the 2026-12-17 session; core_rotation.py):
+    the core opens in the first candidate with no loss sale inside 30 days, stays in a held ticker, never holds both;
+    the 7-leg plumbing (targets, held, orders, sweep) follows the run's core ticker."""
+    import state as S, live_run as L, deposit_plan as DP, cash_sweep as CS, core_rotation as CR
+    assert S.CORE_CANDIDATES == ('SPY', 'VTI') and S.CORE_CANDIDATES[0] == S.CORE_INSTRUMENT
+    assert S.CORE_ROTATION_FROM_SESSION == '2026-12-17' and S.WASH_WINDOW_DAYS == 30
+    CR._test()
+    assert 'VTI' in L.SYMS and 'VTI' in CS.FIELDS
+    legs = ('VTI',) + tuple(L.LEGS[1:])
+    t = DP.dollar_targets((0.5, 0, 0, 0, 0, 0, 0.5), 1000.0, 0.0, legs=legs)
+    assert t['VTI'] == 500.0 and 'SPY' not in t
+    assert DP.dollar_targets((0.5, 0, 0, 0, 0, 0, 0.5), 1000.0, 0.0)['SPY'] == 500.0, 'default core is SPY'
+    h = DP.held_weights(dict(VTI=300.0, BOXX=700.0), 0.0, 1000.0, 0.0, with_vixm=True, with_qqq=True, core='VTI')
+    assert h[0] == 0.3 and h[-1] == 0.7
+    q = {s: dict(last=100.0, bid=99.9, ask=100.1) for s in legs}
+    o = L.plan_orders((0.5, 0, 0, 0, 0, 0, 0.5), dict(BOXX=1000.0), dict(BOXX=10.0), q, 1000.0, legs=legs)
+    assert {x['symbol'] for x in o if x['side'] == 'buy'} == {'VTI'} and not any(x['symbol'] == 'SPY' for x in o)
+    sw, _ = CS.plan_sweep((0.5, 0, 0, 0, 0, 0, 0.5), dict(VTI=400.0, BOXX=500.0), 100.0, 1000.0, legs=legs)
+    assert set(sw) == {'VTI'} and abs(sum(sw.values()) - 100.0) < 0.02, sw
+    print("OK: core rotation -- SPY, or VTI when SPY had a loss sale inside 30 days; held ticker kept; both held is a "
+          "guard; targets/held/orders/sweep follow the run's core ticker; live from 2026-12-17")
+
+
+check_core_rotation()

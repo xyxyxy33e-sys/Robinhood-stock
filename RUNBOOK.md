@@ -39,7 +39,7 @@ stop at once, fetch nothing and **write nothing** — on an early-close day `dat
 12:50 run's input and must not be overwritten. Exit 0: carry on with 1.1. (Holidays still exit 3 at 1.3.)
 
 1.1 **Fetch** (four calls, nothing else):
-- `get_equity_quotes` for `QQQ QQEW SPY TQQQ QLD XLU BOXX VIXY` (the core trades SPY from 2026-11-20, SPMO before; the volatility sleeve trades VIXY from 2026-11-11, VIXM before)
+- `get_equity_quotes` for `QQQ QQEW SPY VTI TQQQ QLD XLU BOXX VIXY` (the core trades SPY from 2026-11-20, SPMO before, and rotates to VTI for wash sales from 2026-12-17, see 2.3b-core; the volatility sleeve trades VIXY from 2026-11-11, VIXM before)
 - `get_index_quotes` for VIX, id `3b912aa2-88f9-4682-8ae3-e39520bdf4db`
 - `get_equity_positions` and `get_portfolio` for `576391551`
 - `get_equity_historicals` for `["QQQ"]`, interval `30minute`, start_time `<today>T14:30:00Z` (regular session):
@@ -52,7 +52,7 @@ stop at once, fetch nothing and **write nothing** — on an early-close day `dat
 {"date": "<today>", "time": "<HH:MM ET>",
  "quotes": {"<SYM>": {"last": <quote.last_trade_price>, "bid": <bid_price>, "ask": <ask_price>,
                       "close": <close.price>, "close_date": "<close.date>",
-                      "last_trade_date": "<date of venue_last_trade_time, ET>"}, "...": "all 8"},
+                      "last_trade_date": "<date of venue_last_trade_time, ET>"}, "...": "all 9"},
  "vix": <VIX value>,
  "qqq_high": <QQQ intraday high so far, from the historicals call>,
  "positions": {"<SYM>": <quantity>},
@@ -100,14 +100,27 @@ Only after the orders are placed: one short line to the session ("traded / no tr
 
 2.3 **Record.** Write `data/runs/in/<today>-record.json`:
 ```json
-{"date": "<today>", "closes": {"<SYM>": <last_trade_price now, for all 8: QQQ QQEW SPY TQQQ QLD XLU BOXX VIXY, plus SPMO for the shadow tracks>},
+{"date": "<today>", "closes": {"<SYM>": <last_trade_price now, for all 9: QQQ QQEW SPY VTI TQQQ QLD XLU BOXX VIXY, plus SPMO for the shadow tracks>},
  "fills": [{"symbol": "...", "side": "buy|sell", "quantity": <cumulative_quantity>, "price": <average_price>}],
+ "realized": [{"symbol": "SPY|VTI", "realized_gain": <realized_gain>}],
  "session_lag": 0, "total_value": <get_portfolio total_value>}
 ```
+- `realized` (core rotation, from 2026-12-17): on a day with any SPY or VTI sell, one row per such trade from
+  `get_pnl_trade_history(account_number='576391551', span='day', asset_classes=['equity'])`. Without it `record`
+  refuses (exit 2) and writes nothing; add it and re-run. Omit the key on days with no core sell.
 - `fills` lists every agentic order filled today. Use `session_lag` 0 when the fill was on today's signal, even after the close.
 - Run `python3 paper-track/live_run.py record data/runs/in/<today>-record.json`.
 - It logs the fills and their slippage, the NAV row and drawdown, the shadow tracks with the trim-v2 revert rule,
   and the breadth log on D days. It prints any funding push.
+
+2.3b-core **Core rotation SPY/VTI for wash sales (owner 2026-12-16, from the 2026-12-17 run; `paper-track/core_rotation.py`).**
+The core leg opens (from zero) in SPY unless SPY had a loss sale in the last 30 calendar days, then in VTI (and back to
+SPY once its window has passed). While a core ticker is held, adds and trims trade that ticker; the run never switches
+a held lot and never holds both (both held is a guard). If both had a loss sale inside 30 days the older one is used
+and the run says the buy washes. The signal prints which ticker it uses (`note: core opens in VTI: ...`) and the
+orders name it; place them as printed. Loss sales are logged in `data/core_rotation.json` by `record` from the
+`realized` rows (2.3). VTI tracks a different index (CRSP US Total Market) from SPY (S&P 500); whether the two are
+"substantially identical" has never been ruled on. Dashboard: name the held core ticker in the positions table.
 
 2.3a **Core is SPY (owner 2026-11-19, from the 2026-11-20 run).** The core leg (`state.CORE_INSTRUMENT`) is SPY.
 Any SPMO left in this account is outside the strategy: `live_run.py` raises the positions guard. Never buy SPMO here:
@@ -248,7 +261,7 @@ This is not a strategy review and changes nothing.
 ## 5. Morning brief — about 10:00, Mon–Fri (owner 2026-11-19)
 
 Read-only. Never place, modify or cancel an order, and write nothing under `data/`.
-5.1 **Fetch** the first three calls of 1.1 (quotes for all 8, SPY among them, VIX, positions/portfolio for `576391551`),
+5.1 **Fetch** the first three calls of 1.1 (quotes for all 9, SPY and VTI among them, plus SPMO, VIX, positions/portfolio for `576391551`),
     and `get_index_quotes` with symbols `["SPX"]` for the S&P 500 level. The S&P 500 is reported only, not used by the rules.
     If QQQ's last trade is not today: market closed, stop, no push.
 5.2 **Write** the 1.2 JSON (with `"time"`, SPY in `quotes`, `"spx": <SPX value>`, no `qqq_high` needed) to `/tmp/morning_<today>.json`, not `data/`.

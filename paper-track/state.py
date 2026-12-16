@@ -1777,6 +1777,12 @@ VIXM_INSTRUMENT = 'VIXY'
 # 2026-11-20 run. Inside the live design the core choice moves real 2015-26 by ~1 pp (research_notes/ira_2026_11);
 # SPY frees the owner's IRA to hold SPMO with no wash-sale overlap. Research panels keep SPMO as 'core'.
 CORE_INSTRUMENT = 'SPY'
+# Core rotation for wash sales (owner 2026-12-16, "build the SPY/VTI rotation"; core_rotation.py): from this session
+# the core OPENS in the first of CORE_CANDIDATES with no loss sale in the last WASH_WINDOW_DAYS calendar days, and stays
+# in that ticker while held. CORE_INSTRUMENT stays the leg's default name (SPY) everywhere else.
+CORE_CANDIDATES = ('SPY', 'VTI')
+CORE_ROTATION_FROM_SESSION = '2026-12-17'
+WASH_WINDOW_DAYS = 30
 VIXM_ENTRY_VIX = 18.0
 VIXM_EXIT_RATIO = 1.0
 VIXM_MIN_VOL = 0.20          # == VOL_TARGET_PA; frozen

@@ -131,7 +131,7 @@ def next_release(plan, session_dates, today):
     return (k + 1, k * plan['every_sessions'] - n)
 
 
-def held_weights(values, idle_cash, total_value, res, with_vixm=False, with_qqq=False):
+def held_weights(values, idle_cash, total_value, res, with_vixm=False, with_qqq=False, core=None):
     """values: dict SPMO/TQQQ/QLD/XLU/(VIXM/)BOXX -> market value. Returns the
     held weights of the INVESTABLE account (reserve removed from the cash leg):
     the 5-tuple, or with_vixm=True the 6-tuple in state.LIVE_LEGS order
@@ -140,7 +140,8 @@ def held_weights(values, idle_cash, total_value, res, with_vixm=False, with_qqq=
     if inv <= 0:
         raise ValueError("reserve is larger than the account")
     cash_leg = values.get('BOXX', 0.0) + idle_cash - res
-    head = (values.get(CORE_INSTRUMENT if with_qqq else 'SPMO', 0.0) / inv, values.get('TQQQ', 0.0) / inv,
+    head = (values.get((core or CORE_INSTRUMENT) if with_qqq else 'SPMO', 0.0) / inv,   # core: the rotation's ticker (2026-12-17)
+            values.get('TQQQ', 0.0) / inv,
             values.get('QLD', 0.0) / inv, values.get('XLU', 0.0) / inv)
     if with_qqq:      # 7-tuple, state.LIVE_LEGS7 order (deep-E QQQ before cash, 2026-11-11)
         return head + (values.get(VIXM_INSTRUMENT, 0.0) / inv, values.get('QQQ', 0.0) / inv, cash_leg / inv)
@@ -149,14 +150,15 @@ def held_weights(values, idle_cash, total_value, res, with_vixm=False, with_qqq=
     return head + (cash_leg / inv,)
 
 
-def dollar_targets(weights, total_value, res):
+def dollar_targets(weights, total_value, res, legs=None):
     """weights: the 5-tuple from live_target_weights, or the 6-tuple from
     live_target_weights_with_vixm (VIXM before cash). Returns dollar targets per
     leg; BOXX carries the reserve on top of its strategy weight. Sums to
     total_value, i.e. no idle cash is left."""
     inv = total_value - res
-    legs = {7: (CORE_INSTRUMENT, 'TQQQ', 'QLD', 'XLU', VIXM_INSTRUMENT, 'QQQ', 'BOXX'),
-            6: ('SPMO', 'TQQQ', 'QLD', 'XLU', 'VIXM', 'BOXX')}.get(len(weights), ('SPMO', 'TQQQ', 'QLD', 'XLU', 'BOXX'))
+    if legs is None or len(legs) != len(weights):     # legs: the run's 7 legs with the rotation's core ticker (2026-12-17)
+        legs = {7: (CORE_INSTRUMENT, 'TQQQ', 'QLD', 'XLU', VIXM_INSTRUMENT, 'QQQ', 'BOXX'),
+                6: ('SPMO', 'TQQQ', 'QLD', 'XLU', 'VIXM', 'BOXX')}.get(len(weights), ('SPMO', 'TQQQ', 'QLD', 'XLU', 'BOXX'))
     out = {l: w * inv for l, w in zip(legs, weights)}
     out['BOXX'] += res
     return out

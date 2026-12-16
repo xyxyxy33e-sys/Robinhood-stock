@@ -43,6 +43,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import state as S                 # noqa: E402
 import breadth_tracker as BT      # noqa: E402
+import core_rotation as CR        # noqa: E402
 import cash_sweep as CS           # noqa: E402
 import deposit_plan as DP         # noqa: E402
 import drawdown_tracker as DT     # noqa: E402
@@ -104,6 +105,7 @@ LEGS = LEGS7                                               # the live legs
 LEGS5 = ('SPMO', 'TQQQ', 'QLD', 'XLU', 'BOXX')             # shadow tracks / old NAV
 SYMS = ('QQQ', 'QQEW') + tuple(l for l in LEGS if l not in ('QQQ', 'QQEW'))
 SYMS = SYMS + tuple(l for l in ('VIXM', 'SPMO') if l not in SYMS)   # legacy columns: VIXM (sleeve until 2026-11-10), SPMO (core until 2026-11-19; shadow tracks)
+SYMS = SYMS + tuple(l for l in S.CORE_CANDIDATES if l not in SYMS)  # core rotation (2026-12-17): VTI alongside SPY
 # Funding-policy triggers (drawdown tiers, D/E/F -> A/B/C turn) and their margin draws:
 # OFF from 2026-10-19 (owner: "remove the funding trigger"). The drawdown log still
 # records the tiers (drawdown_tracker); nothing is pushed and nothing is borrowed.
@@ -290,12 +292,12 @@ def cents_down(x):
     return math.floor(round(x * 100, 6)) / 100
 
 
-def plan_orders(target, values, qty, quotes, tv, res=0.0):
+def plan_orders(target, values, qty, quotes, tv, res=0.0, legs=None):
     """Dollar targets -> concrete orders, sells first. Whole shares as marketable
     limits (sell at the bid, buy at the ask, capped 0.3% through the last), the
     fractional remainder as a regular-hours dollar-based market order; a leg
     going to 0% is a market sell of the full quantity."""
-    tgt = DP.dollar_targets(target, tv, res)
+    tgt = DP.dollar_targets(target, tv, res, legs=legs)
     sells, buys = [], []
     for sym in tgt:
         delta = tgt[sym] - values.get(sym, 0.0)
@@ -350,8 +352,8 @@ def _draw_push(led, got, msg, tv, today):
             f"{led['first_draw']}")
 
 
-def _fmt_w(w):
-    return ' / '.join(f'{l} {x * 100:.1f}%' for l, x in zip(LEGS7 if len(w) == 7 else LEGS6, w))
+def _fmt_w(w, legs=None):
+    return ' / '.join(f'{l} {x * 100:.1f}%' for l, x in zip((legs or LEGS7) if len(w) == 7 else LEGS6, w))
 
 
 def _ser(x):
@@ -425,10 +427,25 @@ def cmd_signal(inp, write=True):
                  {d: v for d, v in qqew.items() if d != today}, prev, qqq_high=hi.get(prev))
     vx, vx_prev, vnote = vixm_pair(dates, qqq, today, prev, float(inp['vix']), notes)
 
+    # core rotation (2026-12-17, core_rotation.py): the core leg trades the held candidate, or opens in the first
+    # candidate (SPY, then VTI) with no loss sale inside the wash window
+    core_err = None
+    try:
+        core, core_note = CR.choose(inp['positions'], today)
+    except ValueError as e:
+        core, core_note, core_err = S.CORE_INSTRUMENT, '', str(e)
+    if core not in q:
+        core_err = core_err or (f"no {core} quote in the input: the quotes must include "
+                                f"{' and '.join(S.CORE_CANDIDATES)} (RUNBOOK 1.1)")
+        core = S.CORE_INSTRUMENT
+    legs = (core,) + tuple(LEGS[1:])
+    if core_note:
+        notes.append(core_note)
+
     # account
-    qty = {s: float(inp['positions'].get(s, 0.0)) for s in LEGS}
-    extra = {s: v for s, v in inp['positions'].items() if s not in LEGS and float(v) > 0}
-    values = {s: qty[s] * float(q[s]['last']) for s in LEGS}
+    qty = {s: float(inp['positions'].get(s, 0.0)) for s in legs}
+    extra = {s: v for s, v in inp['positions'].items() if s not in legs and float(v) > 0}
+    values = {s: qty[s] * float(q[s]['last']) for s in legs}
     idle, tv = float(inp['idle_cash']), float(inp['total_value'])
     implied = sum(values.values()) + idle
     plan = DP.load()
@@ -436,11 +453,13 @@ def cmd_signal(inp, write=True):
     led = MF.load()
     led_dirty = False
 
-    out = dict(date=today, time=inp.get('time'), prev=prev, notes=notes, reading=_ser(r), prev_reading=_ser(rp),
+    out = dict(date=today, time=inp.get('time'), prev=prev, notes=notes, legs=list(legs), core_note=core_note, reading=_ser(r), prev_reading=_ser(rp),
                vixm=_ser(vx), vixm_prev=_ser(vx_prev), vixm_note=vnote, quotes=q, positions=inp['positions'],
                idle_cash=idle, total_value=tv)
     code = 0
     try:
+        if core_err:
+            raise Guard(core_err)
         if extra:
             raise Guard(f'positions outside the strategy legs: {extra} -- ask the owner (XLU/IAU dust is sold by '
                         f'the band; anything else is not this strategy)')
@@ -494,8 +513,8 @@ def cmd_signal(inp, write=True):
         hold_all = hold + net_plan['hold']
         w_eff = w6
         if net_plan['T'] or net_plan['hold'] or net_plan['gap']:
-            nd = MF.net_dollar_targets(w6, LEGS, tv - hold_all, imag, net_plan)
-            w_eff = tuple(nd[s] / (tv - hold_all) for s in LEGS)
+            nd = MF.net_dollar_targets(w6, legs, tv - hold_all, imag, net_plan)
+            w_eff = tuple(nd[s] / (tv - hold_all) for s in legs)
             lines.append(f"margin netting: BOXX {w6[-1]*100:.1f}% of the imaginary account ${imag:,.0f} -> "
                          f"${net_plan['T']:,.0f} netted against the loan, BOXX held ${nd['BOXX']:,.0f}"
                          + (f", ${net_plan['hold']:,.0f} kept as cash for the transfer" if net_plan['hold'] else '')
@@ -507,14 +526,14 @@ def cmd_signal(inp, write=True):
                 raise Guard('deposit plan active and idle cash present: follow STRATEGY.md "Staged deposit" '
                             'arrival step by hand, then re-run')
             res = DP.reserve(plan, sess, today)
-            held = DP.held_weights(values, idle, tv, res, with_vixm=True, with_qqq=True)
+            held = DP.held_weights(values, idle, tv, res, with_vixm=True, with_qqq=True, core=core)
             lines.append(DP.summary_line(plan, sess, today))
         else:
             res = 0.0
             inv = tv - hold_all
             if inv <= 0:
                 raise Guard(f'margin repay hold ${hold_all:,.0f} >= account ${tv:,.0f}')
-            held = tuple(values[s] / inv for s in LEGS[:-1]) + ((values['BOXX'] + idle - hold_all) / inv,)
+            held = tuple(values[s] / inv for s in legs[:-1]) + ((values['BOXX'] + idle - hold_all) / inv,)
         w6_prev = weights7(rp, vx_prev)
         changed = []
         if r['eff'] != rp['eff']:
@@ -545,11 +564,11 @@ def cmd_signal(inp, write=True):
         if net_plan['hold'] and idle < hold_all:
             changed.append(f"margin netting: keep ${net_plan['hold']:,.0f} of the BOXX leg as cash")
         do, drift, why = S.needs_rebalance(w_eff, held, bool(changed))
-        orders = plan_orders(w_eff, values, qty, q, tv - hold_all, res) if do else []
+        orders = plan_orders(w_eff, values, qty, q, tv - hold_all, res, legs=legs) if do else []
         sweep = {}
         if not do:
-            sweep, swhy = CS.plan_sweep(w_eff, {s: values[s] for s in LEGS}, idle - hold_all, tv - hold_all,
-                                        plan_active=plan_active)
+            sweep, swhy = CS.plan_sweep(w_eff, {s: values[s] for s in legs}, idle - hold_all, tv - hold_all,
+                                        plan_active=plan_active, legs=legs)
             if sweep:
                 lines.append(f'idle-cash sweep (${idle:,.2f}): ' + ', '.join(f'{k} ${v:,.2f}' for k, v in sweep.items()))
         # push events (RUNBOOK: exactly these)
@@ -561,8 +580,8 @@ def cmd_signal(inp, write=True):
                           f"suggested deposit ${amt:,.0f}")
             dd = DT.current_drawdown()
             led, got, msg = MF.request_draw(led, today, 'turn', amt, tv, dd[1], dd[2], dd[4],
-                                            weights=dict(zip(LEGS, w6)),
-                                            prices={s: float(q[s]['last']) for s in LEGS})
+                                            weights=dict(zip(legs, w6)),
+                                            prices={s: float(q[s]['last']) for s in legs})
             led_dirty = True
             pushes.append(_draw_push(led, got, msg, tv, today))
         if repay_new:
@@ -642,10 +661,10 @@ def cmd_signal(inp, write=True):
         print(f"\nGUARD TRIPPED -- DO NOT TRADE: {out['guard']}")
         return code
     print(f"\naccount ${tv:,.2f} (positions+cash ${implied:,.2f}, breaker ok)")
-    print(f"target: {_fmt_w(out['target'])}")
+    print(f"target: {_fmt_w(out['target'], legs)}")
     if out.get('target_net'):
-        print(f"netted: {_fmt_w(out['target_net'])}  (of the account less holds; BOXX nets the margin loan)")
-    print(f"held:   {_fmt_w(out['held'])}")
+        print(f"netted: {_fmt_w(out['target_net'], legs)}  (of the account less holds; BOXX nets the margin loan)")
+    print(f"held:   {_fmt_w(out['held'], legs)}")
     print(f"L1 drift {drift*100:.2f}%; regime change: {', '.join(changed) or 'none'}")
     if do:
         print(f"\nDECISION: TRADE ({why}). Place in this order, sells first:")
@@ -691,6 +710,14 @@ def cmd_record(inp):
     date = inp['date']
     run = _load_run(date)
     closes = {s: float(v) for s, v in inp['closes'].items()}
+    # core rotation (2026-12-17): every core sell needs its realized gain, before anything is written
+    core_sells = sorted({f['symbol'] for f in inp.get('fills', []) if f['side'] == 'sell' and f['symbol'] in S.CORE_CANDIDATES})
+    missing = [s for s in core_sells if s not in {x['symbol'] for x in inp.get('realized', [])}]
+    if missing and date >= S.CORE_ROTATION_FROM_SESSION:
+        print(f"CORE ROTATION: {', '.join(missing)} sold today but the record input has no `realized` row for it. Add "
+              f"\"realized\": [{{\"symbol\": ..., \"realized_gain\": ...}}] from get_pnl_trade_history span 'day' "
+              f"(RUNBOOK 2.3) and re-run record. Nothing was written.")
+        return 2
     lag = int(inp.get('session_lag', 0))
     out_lines, pushes = [], []
     # 1. fills
@@ -722,8 +749,12 @@ def cmd_record(inp):
         vx = run['vixm_prev'] if run and run.get('vixm_prev') else S.vixm_unavailable('no run file')
         w_prev = list(weights7(rp, vx))
         out_lines.append(f'NAV weights for {prev} recomputed (no run file)')
-    rets = {s: closes[s] / c[s][prev] - 1 for s in LEGS if c[s].get(prev)}
-    daily = sum(w * rets.get(s, 0.0) for w, s in zip(w_prev, LEGS))
+    pl = tuple((pr or {}).get('legs') or LEGS)          # the core ticker held into today (core rotation, 2026-12-17)
+    rets = {s: closes[s] / c[s][prev] - 1 for s in pl if s in closes and c[s].get(prev)}
+    miss = [s for s, w in zip(pl, w_prev) if w > 0 and s not in rets]
+    if miss:
+        out_lines.append(f"WARNING: no close-to-close return for {miss} (add them to the record closes); counted as 0")
+    daily = sum(w * rets.get(s, 0.0) for w, s in zip(w_prev, pl))
     before = DT.load_log()
     after = DT.record_return(date, daily)
     dd = DT.current_drawdown(after)
@@ -777,6 +808,15 @@ def cmd_record(inp):
             BT.fill_next_returns(prev, rets['QLD'], closes['QQQ'] / c['QQQ'][prev] - 1)
     except FileNotFoundError:
         pass
+    if inp.get('realized') is not None or core_sells:
+        led = CR.record_sales(CR.load(), date, inp.get('realized'))
+        if any(f['side'] == 'buy' and f['symbol'] in S.CORE_CANDIDATES for f in inp.get('fills', [])) and \
+                (run or {}).get('core_note', '').startswith('core opens'):
+            led = CR.note_open(led, date, run['legs'][0], run['core_note'])
+        CR.save(led)
+        new = [x for x in led['loss_sales'] if x['date'] == date]
+        out_lines.append('core rotation: ' + ('; '.join(f"{x['symbol']} loss {x['realized']:,.2f} logged (wash window to "
+                         f"{CR.blocked_until(led, x['symbol'], date)})" for x in new) if new else 'no core loss sale today'))
     if run:
         run['status'] = 'recorded'
         run['record'] = dict(fills=inp.get('fills', []), nav_return=daily, tier=tier, session_lag=lag)
