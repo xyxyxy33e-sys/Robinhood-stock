@@ -1093,3 +1093,14 @@ The strategy is ahead after tax only from the 2007 start (the one window holding
 start the S&P held is ahead by 0.1 to 1.7 a year before any harvesting. Harvesting adds 0 to 1.5 a year, all of it
 from crash years (2008, 2020, 2022); nothing was harvested from 2012 or 2014 starts. The strategy's worst drop is
 -18 to -20% against -25 to -56%.
+
+## Other funds in VTI's rotation seat (tested 2026-12-17): no change
+
+Owner: "Switch vti from the rotation with other candidates". Fourteen replacements named first
+(`research_notes/vti_swap.py`, `.txt`); Jul 2007 - 2026-12-08, everything else as live. Live: 13.9% / 0.90 / -17.8%,
+10.3% after tax, halves 11.7 / 15.8. Lead over live a year, bootstrap s.e., share of resamples ahead:
+DVY +0.39 ± 0.44 (82%; 14.4%, halves 11.9 / 16.4), RSP +0.16 ± 0.39 (66%; 12.4 / 15.6), VGK +0.06 ± 0.55,
+VUG -0.01 ± 0.49 (worst drop -23.2%), VTV -0.11, IWM -0.20 (2026 -8.2% against -3.6%), MDY -0.24 (-20.3%),
+VNQ -0.32, none -0.33 (halves 10.5 / 16.1), VIG -0.33, EWJ -0.38, LQD -0.38, TIP -0.45, IEF -0.55 ± 0.62.
+Nothing is one standard error ahead, and the best of 14 tries would be expected to show about this much by luck.
+The bond funds and "none" give up 1.0 to 1.6 a year in 2007-2015. VTI stays.
