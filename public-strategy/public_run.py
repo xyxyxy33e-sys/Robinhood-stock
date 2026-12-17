@@ -783,7 +783,7 @@ def main(argv):
     print("VIX PANIC: " + (out['vix_note'] or (f"VIX {out['vix']:.2f}, latch {'ON' if out['vix_panic'] else 'off'} "
           f"(on at {PANIC_ON:.0f}, off below {PANIC_OFF:.0f}) -> " + (f'{PANIC_SHARE:.0%} of the trend half in 1x S&P' if out['panic_leg'] else
           ('no effect while the trend is on' if out['vix_panic'] else 'no panic leg')))))
-    print(f"ROTATION (6 months to {out['rotation_asof']}, re-ranked every other Friday, next {(dt.date.fromisoformat(rotation_friday(inp['date'])) + dt.timedelta(days=14)).isoformat()}; hurdle {out['hurdle']:+.2%}): " +
+    print(f"ROTATION (6 months to {out['rotation_asof']}, re-ranked every other Friday, next {ROT_ANCHOR + ' (owner picks held until then)' if inp['date'] < ROT_ANCHOR else (dt.date.fromisoformat(rotation_friday(inp['date'])) + dt.timedelta(days=14)).isoformat()}; hurdle {out['hurdle']:+.2%}): " +
           ', '.join(f"{x} {m:+.1%}" for x, m in out['momentum']) + f" -> {out['picks']}")
     print(f"target: {describe(out['target'])}")
     if 'held' in out:
