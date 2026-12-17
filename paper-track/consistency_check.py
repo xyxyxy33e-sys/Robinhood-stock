@@ -1557,7 +1557,19 @@ def check_preflight_and_fit_buys():
     assert L.final_sweep(197.849, 690000.0) == (197.84, 'leftover cash to BOXX')
     assert L.final_sweep(0.99, 690000.0)[0] == 0.0, 'under the $1 minimum'
     assert L.final_sweep(150000.0, 690000.0)[0] == 0.0, 'over 20% left means an unfilled order: never swept blind'
-    print('preflight and fit-buys and final sweep OK')
+    # 15:54 reprice (owner 2026-12-17): limits to the fresh touch, capped 0.3% from the 15:50 last; quantities unchanged
+    q50 = dict(QQQ=dict(last=664.30, bid=664.29, ask=664.32), SPY=dict(last=716.70, bid=716.68, ask=716.70))
+    od = [dict(symbol='QQQ', side='sell', kind='limit', quantity=532, limit=664.29, dollars=0),
+          dict(symbol='QQQ', side='sell', kind='market_qty', quantity=0.818474, note='stub'),
+          dict(symbol='SPY', side='buy', kind='limit', quantity=440, limit=716.70, dollars=0),
+          dict(symbol='SPY', side='buy', kind='market_dollars', dollars=600.80)]
+    new, ch = L.reprice_orders(od, q50, dict(QQQ=dict(last=665.2, bid=665.18, ask=665.25), SPY=dict(last=717.3, bid=717.27, ask=717.28)))
+    assert [o.get('limit') for o in new] == [665.18, None, 717.28, None] and new[2]['quantity'] == 440 and len(ch) == 2, new
+    new, _ = L.reprice_orders(od, q50, dict(SPY=dict(last=725.0, bid=724.9, ask=725.0)))   # ran away: held at the cap
+    assert new[2]['limit'] == 718.85 and new[0]['limit'] == 664.29, new                      # 716.70 x 1.003; no QQQ quote: kept
+    new, _ = L.reprice_orders(od, q50, dict(QQQ=dict(last=650.0, bid=649.9, ask=650.1)))    # sell into a drop: never below the cap
+    assert new[0]['limit'] == 662.31, new                                                     # 664.30 x 0.997, cents up
+    print('preflight and fit-buys and final sweep and reprice OK')
 
 
 check_preflight_and_fit_buys()

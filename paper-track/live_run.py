@@ -15,6 +15,7 @@ the record step. RUNBOOK.md is the procedure; STRATEGY.md the design.
     python3 paper-track/live_run.py preflight                          # before writing the input: exit 3 if the market is closed now
     python3 paper-track/live_run.py fit-buys <buying_power> [<date>]   # resize today's printed buys to the cash the sells left
     python3 paper-track/live_run.py final-sweep <buying_power> [<date>]  # LAST step of a trade: leftover cash -> BOXX (owner 2026-12-17)
+    python3 paper-track/live_run.py reprice data/runs/in/<date>-reprice.json  # 15:54: limits to the fresh touch (owner 2026-12-17)
 
 Exit codes: 0 ok, 2 GUARD tripped (do not trade), 3 market closed (stop).
 
@@ -914,7 +915,7 @@ def cmd_fit_buys(buying_power, date=None):
     if not run:
         print(f'{date}: NO RUN FILE')
         return 1
-    buys, same = fit_buys(run.get('orders', []), buying_power)
+    buys, same = fit_buys(run.get('orders_repriced') or run.get('orders', []), buying_power)   # the 15:54 limits if repriced
     print(f"buying power ${buying_power:,.2f}: " + ('the printed buys fit; place them as printed' if same
           else 'the printed buys do NOT fit; place these instead:'))
     for o in buys:
@@ -922,6 +923,58 @@ def cmd_fit_buys(buying_power, date=None):
             print(f"  BUY  {o['symbol']:5} {o['quantity']:>9} sh  LIMIT {o['limit']:.2f}  (~${o['quantity'] * o['limit']:,.2f})")
         else:
             print(f"  BUY  {o['symbol']:5} ${o['dollars']:,.2f}  MARKET dollar-based (regular hours)")
+    return 0
+
+
+def reprice_orders(orders, q_signal, q_now):
+    """Owner 2026-12-17 ("add the 3:54 reprice step"): the signal prices limits from the 15:50 quotes, but they are
+    placed at 15:54; on a trending day a buy limit is already behind the market (2026-12-17: SPY missed, one chase).
+    Re-set every LIMIT to the fresh touch -- a sell at the current bid, a buy at the current ask -- capped LIMIT_BAND
+    (0.3%) from the SIGNAL's last price, exactly as plan_orders caps it, so the decision and its price bound stay the
+    15:50 ones. Quantities, market and dollar-based lines are unchanged (fit-buys resizes buys to the cash).
+    A symbol without a fresh quote keeps its printed limit. Returns (new_orders, changes)"""
+    out, changes = [], []
+    for o in orders:
+        o = dict(o)
+        if o.get('kind') == 'limit' and o['symbol'] in q_now and o['symbol'] in q_signal:
+            last = float(q_signal[o['symbol']]['last'])
+            qn = q_now[o['symbol']]
+            if o['side'] == 'sell':
+                touch = float(qn.get('bid') or qn['last'])
+                px = cents_up(max(touch, last * (1 - LIMIT_BAND)))
+            else:
+                touch = float(qn.get('ask') or qn['last'])
+                px = cents_down(min(touch, last * (1 + LIMIT_BAND)))
+            if abs(px - o['limit']) >= 0.005:
+                capped = (px != round(touch, 2))
+                changes.append(f"{o['side']} {o['symbol']} limit {o['limit']:.2f} -> {px:.2f}"
+                               + (f" (touch {touch:.2f}; held at the 0.3% cap from the 15:50 price {last:.2f})" if capped else ''))
+            o['limit'] = px
+            o['dollars'] = round(o['quantity'] * px, 2)
+        out.append(o)
+    return out, changes
+
+
+def cmd_reprice(inp):
+    """inp: {"date", "time", "quotes": {SYM: {last, bid, ask}}} -- fresh get_equity_quotes for the order symbols."""
+    date = inp['date']
+    run = _load_run(date)
+    if not run or not run.get('decision') or not run.get('orders'):
+        print(f'{date}: no trade in the run file -- nothing to reprice')
+        return 1
+    new, changes = reprice_orders(run['orders'], run['quotes'], inp['quotes'])
+    run['orders_repriced'] = new
+    run['reprice'] = dict(time=inp.get('time'), quotes=inp['quotes'], changes=changes)
+    json.dump(_ser(run), open(_run_path(date), 'w'), indent=1)
+    print(f"reprice at {inp.get('time', '?')}: " + ('; '.join(changes) if changes else 'limits unchanged'))
+    print('Place in this order, sells first (then fit-buys after the sells fill, then final-sweep):')
+    for o in new:
+        if o['kind'] == 'limit':
+            print(f"  {o['side'].upper():4} {o['symbol']:5} {o['quantity']:>8} sh  LIMIT {o['limit']:.2f}  (~${o['dollars']:,.2f})")
+        elif o['kind'] == 'market_dollars':
+            print(f"  {o['side'].upper():4} {o['symbol']:5} ${o['dollars']:,.2f}  MARKET dollar-based (regular hours)")
+        else:
+            print(f"  SELL {o['symbol']:5} {o['quantity']} sh  MARKET (regular hours) -- {o['note']}")
     return 0
 
 
@@ -959,7 +1012,7 @@ def cmd_final_sweep(buying_power, date=None):
 def main(argv):
     os.chdir(ROOT)                # tracker logs use repo-relative paths
     if len(argv) < 2 or argv[1] not in ('signal', 'check', 'record', 'status', 'draw-orders', 'preflight', 'fit-buys',
-                                        'final-sweep'):
+                                        'final-sweep', 'reprice'):
         print(__doc__)
         return 1
     if argv[1] == 'preflight':
@@ -975,6 +1028,8 @@ def main(argv):
     inp = json.load(open(argv[2]))
     if argv[1] == 'record':
         return cmd_record(inp)
+    if argv[1] == 'reprice':
+        return cmd_reprice(inp)
     return cmd_signal(inp, write=(argv[1] == 'signal'))
 
 

@@ -64,6 +64,13 @@ It prints the readings, the target, the held weights, the drift, the decision an
 the orders. It also writes `data/runs/<today>.json`, which every later step reads.
 
 1.4 **If `DECISION: TRADE`:** place the printed orders, in the printed order (sells first).
+- **Reprice at 15:54 first** (owner 2026-12-17). At 15:54 (12:54 on early-close days), before placing anything:
+  `get_equity_quotes` for the symbols in the orders, write `data/runs/in/<today>-reprice.json` =
+  `{"date": "<today>", "time": "<HH:MM ET>", "quotes": {"<SYM>": {"last": .., "bid": .., "ask": ..}}}` and run
+  `python3 paper-track/live_run.py reprice data/runs/in/<today>-reprice.json`. It resets each LIMIT to the fresh
+  touch (sells at the bid, buys at the ask), capped 0.3% from the 15:50 price; quantities stay as printed. **Place
+  the orders it prints instead of the signal's.** `fit-buys` then uses the repriced buys. If the quote call fails,
+  place the signal's orders as printed.
 - `LIMIT` lines are whole-share marketable limits. Never chase more than 0.3% beyond the printed limit.
 - `MARKET dollar-based` and `MARKET` stub lines are regular-hours market orders.
 - If a buy exceeds buying power, wait for the sells to fill.
