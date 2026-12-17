@@ -1104,3 +1104,11 @@ VUG -0.01 ± 0.49 (worst drop -23.2%), VTV -0.11, IWM -0.20 (2026 -8.2% against 
 VNQ -0.32, none -0.33 (halves 10.5 / 16.1), VIG -0.33, EWJ -0.38, LQD -0.38, TIP -0.45, IEF -0.55 ± 0.62.
 Nothing is one standard error ahead, and the best of 14 tries would be expected to show about this much by luck.
 The bond funds and "none" give up 1.0 to 1.6 a year in 2007-2015. VTI stays.
+
+## RSP and DVY together in the rotation (tested 2026-12-17): rejected
+
+Owner: "test RSP and DVY together in the rotation" (`research_notes/rsp_dvy.py`, `.txt`). Live 13.9% / -17.8%, 10.3%
+after tax. RSP+DVY in place of VTI: 13.2% / -18.3%, 9.7% after tax, -0.65 ± 0.51 (ahead in 10% of resamples).
+VTI+RSP+DVY: 13.0%, 9.3%, -0.81 ± 0.48. VTI+DVY -0.44 ± 0.38; VTI+RSP -0.51 ± 0.43. Cause: with two or three US
+stock funds in the list both rotation slots go to US stock in 22 to 37 of 233 months (never with one), next to SSO;
+2016-2026 falls from 15.8% to 13.7-14.9% and 2022 from -9.0% to as low as -12.7%. One US stock fund in the list is the limit.
