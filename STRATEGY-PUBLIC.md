@@ -1212,3 +1212,9 @@ withdrawn before it ever traded; `public_run.py` ranks at the last completed mon
 the first 15:50 run of the new month. On the Nov 30 ranking the target is DVY 25% / BOXX 75% (owner the same day:
 "buy dvy today"), bought at the 2026-12-17 run. Next check: the Dec 31 close, trading Mon 2027-01-04.
 `backtest.py` and `better.py` were never changed and match the live rule.
+
+Fix 2026-12-17 (owner: "fix the tax lot rounding"): the order lines printed quantities with six significant digits,
+so the BOXX sale planned as 138.1313 shares printed, and was placed, as 138.131, and Public refused the lot
+instruction because the lots summed to 138.1313. Quantities are now printed in full (`qf`) on the order lines, in
+realized.csv, the weekly review and the guard messages. The lot arithmetic itself was right. Effect of the bug on
+the day: 0.0003 BOXX and 0.0001 DVY fewer than planned, and the sale went by Public's default lots.
