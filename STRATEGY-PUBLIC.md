@@ -1133,3 +1133,15 @@ gap (+5.4 against -2.6) is sector mix: XLK -15.1, XLF +11.0, XLE +12.0, XLP +11.
 since 2004 but 0.37 over the last 252 sessions (beta 0.29). In the rotation it helps only because it leads in
 different months than SSO does. On the Jun 30 window that the Dec 31 check will use, DVY is -3.0% so far against a
 +2.0% hurdle: bought today, it would most likely be sold again at the first January run.
+
+## Sector SPDRs in the rotation (tested 2026-12-17): rejected, not applied
+
+Owner: "included all state streets sector etf into this, all the xl" (`research_notes/sectors_rot.py`, `.txt`).
+Baseline live (DVY list): 14.4% / 0.94 / -17.6%, 10.6% after tax. XLU is reserved, so only the 8-sector lists
+could go live. Lead over live a year ± bootstrap s.e. (share of resamples ahead):
++9 sectors 11.3% / -24.9%, -2.7 ± 1.2 (1%); +8 without XLU 11.7%, -2.3 ± 1.1 (2%); +8 with at most one US stock
+pick 12.2% / -22.9%, -1.9 ± 0.9 (2%); 8 in DVY's place 11.8%, -2.3 ± 1.1; same capped 12.2%, -1.9 ± 0.9;
++10 (XLRE, XLC) capped 12.3%, -1.8 ± 0.9; sectors only 12.0% / -28.8%, -2.1 ± 1.7 (2008 -14.7%).
+With sectors a US stock fund is held in 181-188 of 233 months (89 now) and both slots are US stock in 94-98 unless
+capped; months below -5% rise from 15 to 23-27; 2026 goes from -1.8% to about -12%. A sector nearly always tops
+the 6-month ranking, so the rotation stops diversifying the SSO half. Behind by two standard errors: a real loss.
