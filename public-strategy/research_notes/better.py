@@ -16,7 +16,7 @@ Pre-registered candidates (written before any was run):
 import os, sys, datetime as dt
 _bt = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'backtest.py'); src = open(_bt).read()
 exec(src[:src.index("def run(start, mode='P', tax=False):")].replace('os.path.abspath(__file__)', repr(_bt)))
-QUAL = {'VTI', 'SPY', 'SSO', 'EFA', 'EEM', 'GLD', 'DBC'}
+QUAL = {'VTI', 'DVY', 'SPY', 'SSO', 'EFA', 'EEM', 'GLD', 'DBC'}
 DY = {}
 for s in SY:
     ev = (_dl(s).get('events') or {}).get('dividends') or {}; raw = _raw(s); rd = sorted(raw); a = np.zeros(n)

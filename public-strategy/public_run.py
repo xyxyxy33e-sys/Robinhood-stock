@@ -20,7 +20,7 @@ DESIGN (owner request 2026-11-19; STRATEGY-PUBLIC.md). ETFs only, none shared wi
                        min(1, 30% / (2 x S&P vol)) in quarter steps (floor one quarter), S&P vol = the larger of the
                        10- and 30-session figures; the rest of the trend half sits in BOXX. A step change trades;
                        a step holds until the reading is 0.025 past its boundary (no flicker).
-  ROTATION sleeve 50%: the 2 strongest of VTI EFA EEM TLT GLD DBC (VNQ dropped 2026-12-08, owner) by 6-month total return at the last completed
+  ROTATION sleeve 50%: the 2 strongest of DVY EFA EEM TLT GLD DBC (VNQ dropped 2026-12-08; DVY in VTI's place 2026-12-17, owner) by 6-month total return at the last completed
                        month-end close, 25% each; a pick that does not beat T-bills over the same 6 months is held
                        in BOXX instead. Changes take effect at the first 15:50 run of the new month.
   TRADE when a target holding is missing, a non-target holding is still held, or L1 drift exceeds 20%.
@@ -50,10 +50,10 @@ FRIDAY_CASH_MIN = 5.0           # owner 2026-12-11 ("every Friday, buy the cash 
                                 # strategy's idle cash of $5 or more is bought into the target holding furthest below target
                                 # (BOXX whenever the strategy is in BOXX); buys only, never the autopilot's $100
 WEEKLY = os.path.join(ROOT, 'data', 'public', 'weekly.csv')
-ROT = ('VTI', 'EFA', 'EEM', 'TLT', 'GLD', 'DBC')   # owner 2026-12-08: "drop vnq from rotation"
+ROT = ('DVY', 'EFA', 'EEM', 'TLT', 'GLD', 'DBC')   # owner 2026-12-08: "drop vnq from rotation"; 2026-12-17: "dvy for vti"
 CASH = 'BOXX'    # cash slot (owner 2026-11-19: BOXX, not SGOV -- its return is a capital gain that losses can offset)
 UNIVERSE = ('SSO', 'IEF') + ROT + (CASH,)
-FORBIDDEN = ('SPY', 'TQQQ', 'QLD', 'QQQ', 'VIXY', 'VIXM', 'XLU', 'SPMO')   # the other two strategies (BOXX is shared on purpose)
+FORBIDDEN = ('SPY', 'TQQQ', 'QLD', 'QQQ', 'VIXY', 'VIXM', 'XLU', 'SPMO', 'VTI')   # the other two strategies (BOXX is shared on purpose)
 HYST, DRIFT_BAND, DUST, LIMIT_BAND = 0.025, 0.20, 0.005, 0.003   # HYST: 2.5% since 2026-12-09 (owner); 2% from 2026-11-20; 1% before
 QTY_DP = 4                      # order quantities: fractional shares to 4 decimals
 PANIC_ON, PANIC_OFF, PANIC_SHARE = 30.0, 25.0, 0.50      # share 25% -> 50% (owner 2026-11-24)
@@ -410,18 +410,18 @@ def tax_table(year=None):
     t = {s: dict(short=0.0, long=0.0, unknown=0.0, proceeds=0.0, sales=0, last='') for s in UNIVERSE}
     if os.path.exists(REALIZED):
         for r in csv.DictReader(open(REALIZED)):
-            if r['date'][:4] == year and r['symbol'] in t:
-                x = t[r['symbol']]; x[r['term'].lower()] += float(r['gain']); x['proceeds'] += float(r['proceeds'])
+            if r['date'][:4] == year:        # a fund that has left the universe (VTI, 2026-12-17) keeps its row
+                x = t.setdefault(r['symbol'], dict(short=0.0, long=0.0, unknown=0.0, proceeds=0.0, sales=0, last='')); x[r['term'].lower()] += float(r['gain']); x['proceeds'] += float(r['proceeds'])
                 x['sales'] += 1; x['last'] = max(x['last'], r['date'])
     rows = [['etf', 'tax_year', 'sales', 'proceeds', 'short_term', 'long_term', 'unclassified', 'realized', 'last_sale']]
-    for s in UNIVERSE:
+    for s in t:
         x = t[s]
         rows.append([s, year, x['sales'], f"{x['proceeds']:.2f}", f"{x['short']:.2f}", f"{x['long']:.2f}",
                      f"{x['unknown']:.2f}", f"{x['short'] + x['long'] + x['unknown']:.2f}", x['last']])
     return rows
 
 
-NAMES = {'SSO': '2x S&P 500', 'IEF': '7-10 year Treasuries', 'VTI': 'US total market', 'EFA': 'Developed international',
+NAMES = {'SSO': '2x S&P 500', 'IEF': '7-10 year Treasuries', 'VTI': 'US total market', 'DVY': 'US high-dividend stocks', 'EFA': 'Developed international',
          'EEM': 'Emerging markets', 'TLT': 'Long Treasuries', 'GLD': 'Gold', 'DBC': 'Commodities', 'VNQ': 'Real estate',
          'BOXX': 'T-bill-like cash fund'}
 
@@ -531,7 +531,7 @@ def tbill_6m(sgov, a, b):
 
 def rotation(series, sgov, today):
     """Picks from the last completed month-end close before today's month."""
-    ds = [d for d in sorted(series['VTI']) if d < today]
+    ds = [d for d in sorted(series[ROT[0]]) if d < today]
     ends = [d for i, d in enumerate(ds[:-1]) if d[:7] != ds[i + 1][:7]]
     if ds and ds[-1][:7] != today[:7]:
         ends.append(ds[-1])

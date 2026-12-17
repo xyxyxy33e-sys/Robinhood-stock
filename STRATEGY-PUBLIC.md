@@ -10,7 +10,7 @@ Robinhood Agentic strategy (STRATEGY.md) and the IRA (buy-and-hold SPMO).
   month-end beats T-bills, the same test the rotation uses; otherwise the trend half sits in BOXX.
   **(Share raised from 25% to 50% on 2026-11-24, see the last section.)** **VIX-panic leg (owner 2026-11-20):** while the trend is off and the VIX latch is on (a close at or above 30 turns it
   on, a close below 25 off), 25% of the trend half is 1x S&P: SSO 6.25% of the strategy, fallback 37.5%, BOXX 6.25%.
-- **Rotation sleeve, 50%.** The 2 strongest of VTI, EFA, EEM, TLT, GLD, DBC by 6-month total return (VNQ dropped 2026-12-08, owner; see the last section) at the
+- **Rotation sleeve, 50%.** The 2 strongest of DVY, EFA, EEM, TLT, GLD, DBC by 6-month total return (VNQ dropped 2026-12-08; DVY took VTI's place 2026-12-17, owner; see the last sections) at the
   last completed month-end close, 25% each. A pick that does not beat T-bills (BOXX) over those 6 months is held in
   BOXX. Changes trade at the first 15:50 run of the new month.
 - **Trading.** Trade only when a target holding is missing, a non-target holding is still held, or L1 drift is
@@ -19,7 +19,7 @@ Robinhood Agentic strategy (STRATEGY.md) and the IRA (buy-and-hold SPMO).
   (the existing individual stocks) is ignored. `max_capital` in the config caps what it deploys.
 
 ## No wash-sale overlap
-Its tickers (SSO IEF VTI EFA EEM TLT GLD DBC BOXX; VNQ until 2026-12-08) share none with the Robinhood strategy (SPY TQQQ QLD QQQ
+Its tickers (SSO IEF DVY EFA EEM TLT GLD DBC BOXX; VNQ until 2026-12-08, VTI until 2026-12-17, when the Robinhood side took VTI and it became reserved here) share none with the Robinhood strategy (SPY TQQQ QLD QQQ VTI
 VIXY XLU; SPMO until 2026-11-19) or the IRA (SPMO), except **BOXX, the cash fund, shared on purpose** (owner
 2026-11-19): BOXX almost never sells at a loss, a washed loss between two taxable accounts is only deferred, and
 its return is a capital gain that the owner's capital losses can offset (T-bill interest cannot be, beyond $3,000 a
@@ -1112,3 +1112,15 @@ after tax. RSP+DVY in place of VTI: 13.2% / -18.3%, 9.7% after tax, -0.65 ± 0.5
 VTI+RSP+DVY: 13.0%, 9.3%, -0.81 ± 0.48. VTI+DVY -0.44 ± 0.38; VTI+RSP -0.51 ± 0.43. Cause: with two or three US
 stock funds in the list both rotation slots go to US stock in 22 to 37 of 233 months (never with one), next to SSO;
 2016-2026 falls from 15.8% to 13.7-14.9% and 2022 from -9.0% to as low as -12.7%. One US stock fund in the list is the limit.
+
+## Owner decision 2026-12-17: DVY takes VTI's place in the rotation
+
+Owner: "dvy for vti" (and, in the Robinhood chat the same day, "I will switch public": the Robinhood strategy now
+uses VTI, so VTI must not trade here). Rotation list: DVY EFA EEM TLT GLD DBC. VTI is added to the reserved tickers
+in `public_run.py`; its last sales here (2026-12-01) were gains, so no wash sale is open. Evidence as measured: DVY
+in VTI's seat +0.39 ± 0.44 a year, not distinguishable from luck (best of 14 tried). Backtest with DVY, its
+dividends taxed yearly: 14.4% / 0.94 / -17.6%, 10.6% after tax (Jul 2007 - 2026-12-08). "Live" in the research
+scripts now means this list; earlier entries were measured against the VTI list.
+**Immediate effect:** DVY's 6-month return at the 2026-11-30 month-end is +5.4%, above the +2.07% hurdle, so the
+rotation target becomes DVY 25% / BOXX 75% and the first 15:50 run after the change buys about $16,500 of DVY.
+Public: DVY fractional trading BUY_AND_SELL. The tax table keeps a row for any fund with sales this year (VTI).
