@@ -20,7 +20,7 @@ DESIGN (owner request 2026-11-19; STRATEGY-PUBLIC.md). ETFs only, none shared wi
                        min(1, 30% / (2 x S&P vol)) in quarter steps (floor one quarter), S&P vol = the larger of the
                        10- and 30-session figures; the rest of the trend half sits in BOXX. A step change trades;
                        a step holds until the reading is 0.025 past its boundary (no flicker).
-  ROTATION sleeve 50%: (owner 2026-12-17: re-ranked EVERY OTHER FRIDAY from 2026-12-18 on the 126 sessions to the close before that Friday;
+  ROTATION sleeve 50%: (owner 2026-12-17: re-ranked EVERY OTHER FRIDAY from 2027-01-01 (DVY + BOXX held until then) on the 126 sessions to the close before that Friday;
                        the IEF fallback test uses the same window; "month-end" below describes the rule before that date)
                        the 2 strongest of DVY EFA EEM TLT GLD DBC (VNQ dropped 2026-12-08; DVY in VTI's place 2026-12-17, owner) by 6-month total return at the last completed
                        month-end close, 25% each; a pick that does not beat T-bills over the same 6 months is held
@@ -531,7 +531,8 @@ def tbill_6m(sgov, a, b):
     return sgov[b] / sgov[a] - 1
 
 
-ROT_ANCHOR = '2026-12-18'   # owner 2026-12-17: "Do it every other Friday" -- the rotation is re-ranked on this Friday and every 14 days after
+ROT_ANCHOR = '2027-01-01'   # owner 2026-12-17: "Do it every other Friday" -- the rotation is re-ranked on this Friday and every 14 days after
+ROT_BEFORE = ('DVY', CASH)  # owner 2026-12-17: "buy dvy today and let's see for the next two wks" -- held until the first rotation Friday
 ROT_WINDOW = 126            # sessions in the 6-month ranking window
 
 
@@ -553,8 +554,8 @@ def rotation(series, sgov, today):
     hurdle = tbill_6m(sgov, s, e)
     mom = sorted(((series[x][e] / series[x][s] - 1, x) for x in ROT), reverse=True)
     picks = [(x if m > hurdle else CASH) for m, x in mom[:2]]
-    if today < ROT_ANCHOR:      # the schedule starts on its first Friday; until then the rotation stays as it was held (all BOXX)
-        picks = [CASH, CASH]
+    if today < ROT_ANCHOR:      # the schedule starts on its first Friday; until then the owner's picks stand
+        picks = list(ROT_BEFORE)
     return picks, mom, hurdle, e, s
 
 

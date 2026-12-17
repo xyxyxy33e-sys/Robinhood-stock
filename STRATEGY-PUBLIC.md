@@ -1173,3 +1173,7 @@ Friday. The IEF fallback test now uses the same window. A rotation Friday that i
 next run. Until the first rotation Friday the rotation stays as held (all BOXX), so the DVY buy that the Nov 30
 month-end ranking called for on 2026-12-17 is not made. `backtest.py` and `research_notes/better.py` still model the
 monthly rule until they are updated.
+**Amended the same day (owner: "buy dvy today and let's see for the next two wks"):** the first rotation Friday is
+2027-01-01, not 2026-12-18. Until then the rotation is fixed at DVY 25% + BOXX 25% (`ROT_BEFORE`), bought at the
+2026-12-17 run. 2027-01-01 is a market holiday, so the first re-rank trades on Mon 2027-01-04 on the window ending
+2026-12-31; rotation Fridays then run 01-15, 01-29, ...

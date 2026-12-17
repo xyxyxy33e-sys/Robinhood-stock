@@ -48,7 +48,7 @@ autopilot's $100 becomes the strategy's); commit `flows.csv`, `ledger.json` and 
 (over $500 unexplained): report it to the owner, add nothing.
 
 **Rotation schedule (owner 2026-12-17: "Do it every other Friday").** The rotation is re-ranked every other Friday,
-starting 2026-12-18 (then 2027-01-01, 01-15, ...), on the 126 sessions ending at the close before that Friday; the
+starting 2027-01-01 (then 01-15, 01-29, ...; until then the rotation holds DVY + BOXX, owner 2026-12-17), on the 126 sessions ending at the close before that Friday; the
 script works the date out itself and prints it on the ROTATION line. The ranking holds until the next rotation
 Friday. If the market is closed on a rotation Friday (2027-01-01 is), the new ranking trades at the next run.
 
