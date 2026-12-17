@@ -1177,3 +1177,21 @@ monthly rule until they are updated.
 2027-01-01, not 2026-12-18. Until then the rotation is fixed at DVY 25% + BOXX 25% (`ROT_BEFORE`), bought at the
 2026-12-17 run. 2027-01-01 is a market holiday, so the first re-rank trades on Mon 2027-01-04 on the window ending
 2026-12-31; rotation Fridays then run 01-15, 01-29, ...
+
+## Every 1 / 2 / 3 / 4 Fridays (tested 2026-12-17): all behind the month-end rule
+
+Owner: "continue the Friday rebalancing test, every 1/2/3/4 Friday rebalancing" (`research_notes/rot_fridays.py`,
+`.txt`). Modeled as the live rule: ranked on the 126 sessions to the Thursday close, traded at the Friday close;
+every starting week (phase) run. Month-end rule: 14.4% / 0.94 / -17.6%, 10.6% after tax, 5.3 changes a year.
+| every | CAGR (phase average) | worst drop | after tax | vs month-end ± s.e. | changes / yr |
+|---|---|---|---|---|---|
+| 1 Friday | 12.9% | -24.2% | 9.4% | -1.3 ± 0.8 | 13.1 |
+| 2 Fridays | 13.1% | -25.0% | 9.6% | -1.1 ± 0.7 | 8.5 |
+| 3 Fridays | 13.1% | -25.0% | 9.6% | -1.2 ± 0.7 | 6.5 |
+| 4 Fridays | 12.8% | -25.2% | 9.5% | -1.4 ± 0.7 | 5.5 |
+All ten schedules are behind (-0.5 to -1.9), every one with a worst drop of -20% to -29%. The live schedule
+(2 Fridays, phase A) is 13.1% / -25.2%, -1.1 ± 0.8. Frequency is not the cause: every 4 Fridays changes the
+rotation as often as monthly and is 1.4 behind. Nor is the one-day lag (Friday's own close: -1.2 and -1.4). A
+month-end ranking on the same 126-session window is +0.3 ± 0.5 traded that day and 0.0 ± 0.6 a day later. The gap
+is month-end against any other day, as in the 2026-11 day-of-month study. On this evidence the month-end rule is
+better than any Friday schedule by about one and a half standard errors; the owner's biweekly decision stands.
