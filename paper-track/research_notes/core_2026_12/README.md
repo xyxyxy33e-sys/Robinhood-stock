@@ -54,3 +54,7 @@ Fail in both halves. SPY's lower vol means a bigger core in exactly the choppy p
 QQQ-driven signals are least reliable: deeper drawdown, lower Sharpe, no extra return. QQQ vol works as a regime-risk
 reading, not as a per-instrument risk budget; SPY vol at 15% (≈ QQQ vol x 0.75) only reproduces the live sizing.
 Owner told: keep the QQQ multiplier. No live change.
+
+Same test with VTI (the rotation partner) as the core and VTI's own volatility (`spy_vol.py <dir> VTI`, `spy_vol_vti_run.log`):
+QQQ vol (live) 50.6% / 2.078 / -16.8%; VTI vol 20% 49.9% / 2.031 / -18.6%; 15% 50.0% / 2.066 / -16.8%;
+25% 50.0% / 2.021 / -19.2% (2022: -0.7 / -3.5 / -0.8 / -4.5%). Same verdict: keep the QQQ multiplier for either core ticker.
