@@ -56,6 +56,12 @@ UNIVERSE = ('SSO', 'IEF') + ROT + (CASH,)
 FORBIDDEN = ('SPY', 'TQQQ', 'QLD', 'QQQ', 'VIXY', 'VIXM', 'XLU', 'SPMO', 'VTI')   # the other two strategies (BOXX is shared on purpose)
 HYST, DRIFT_BAND, DUST, LIMIT_BAND = 0.025, 0.20, 0.005, 0.003   # HYST: 2.5% since 2026-12-09 (owner); 2% from 2026-11-20; 1% before
 QTY_DP = 4                      # order quantities: fractional shares to 4 decimals
+
+
+def qf(x):
+    """A share quantity in full. ':g' keeps 6 significant digits, so 138.1313 printed as 138.131 and the order no
+    longer matched its tax lots (2026-12-17)."""
+    return f'{float(x):.6f}'.rstrip('0').rstrip('.') or '0'
 PANIC_ON, PANIC_OFF, PANIC_SHARE = 30.0, 25.0, 0.50      # share 25% -> 50% (owner 2026-11-24)
 VOL_TARGET = 0.30      # owner 2026-11-20: SSO volatility target; None switches it off
 VT_BUFFER = 0.025      # owner 2026-11-20: buffer on the volatility-target steps (0 = none)
@@ -310,7 +316,7 @@ def dividend_watch(today, days=12):
         for v in ((r.get('events') or {}).get('dividends') or {}).values():
             ex = dt.datetime.utcfromtimestamp(v['date'] + (r['meta'].get('gmtoffset', 0) or 0)).date()
             if (t0 - ex).days <= days:
-                out.append(f"{s} ex-date {ex.isoformat()} ${v['amount']:.4f} a share x {sh:g} = about ${v['amount'] * sh:,.2f}")
+                out.append(f"{s} ex-date {ex.isoformat()} ${v['amount']:.4f} a share x {qf(sh)} = about ${v['amount'] * sh:,.2f}")
     return out
 
 
@@ -377,10 +383,10 @@ def record(path):
                     t = min(float(x['quantity']), left); left -= t
                     if t > 1e-6:
                         days = (dt.date.fromisoformat(today) - dt.date.fromisoformat(x['open_date'])).days
-                        rows.append([today, s, f'{t:g}', f'{t * px:.2f}', f'{t * x["unit_cost"]:.2f}',
+                        rows.append([today, s, qf(t), f'{t * px:.2f}', f'{t * x["unit_cost"]:.2f}',
                                      f'{t * (px - x["unit_cost"]):.2f}', 'LONG' if days > 365 else 'SHORT', 'lots'])
             else:
-                rows.append([today, s, f'{qty:g}', f'{qty * px:.2f}', f'{qty * avg:.2f}', f'{qty * (px - avg):.2f}',
+                rows.append([today, s, qf(qty), f'{qty * px:.2f}', f'{qty * avg:.2f}', f'{qty * (px - avg):.2f}',
                              'UNKNOWN', 'average'])
         led['positions'][s] = round(held + sgn * qty, 6)
         led['cash'] = round(led['cash'] - sgn * qty * px, 2)
@@ -590,7 +596,7 @@ def compute(inp, need_account=True):
     pos = {s: float(led['positions'].get(s, 0.0)) for s in UNIVERSE}
     if 'cash' in inp and float(led['cash']) > float(inp['cash']) + 0.01:
         raise Guard(f"the strategy's cash ${led['cash']:,.2f} is more than the account's cash ${float(inp['cash']):,.2f} (never margin)")
-    short = [f"{s}: ledger {pos[s]:g}, account {acct.get(s, 0.0):g}" for s in UNIVERSE if pos[s] > acct.get(s, 0.0) + 1e-6]
+    short = [f"{s}: ledger {qf(pos[s])}, account {qf(acct.get(s, 0.0))}" for s in UNIVERSE if pos[s] > acct.get(s, 0.0) + 1e-6]
     if short:
         raise Guard(f'account holds fewer shares than the strategy ledger ({"; ".join(short)})')
     val = {s: pos[s] * float(q[s]['last']) for s in UNIVERSE}
@@ -698,7 +704,7 @@ def review(inp):
         if f.endswith('.json') and since < f[:-5] <= today:
             o = json.load(open(os.path.join(RUNS, f))).get('orders') or []
             if o:
-                n += len(o); days.append(f"{f[5:-5]} " + ', '.join(f"{x['side'].lower()} {x['quantity']:g} {x['symbol']}" for x in o))
+                n += len(o); days.append(f"{f[5:-5]} " + ', '.join(f"{x['side'].lower()} {qf(x['quantity'])} {x['symbol']}" for x in o))
     print(f"ORDERS PRINTED THIS WEEK: {n}" + (' | ' + ' | '.join(days) if days else ''))
     rw = ry = 0.0
     if os.path.exists(REALIZED):
@@ -776,7 +782,7 @@ def main(argv):
         print(f"held:   {describe(out['held']) or 'nothing'}; strategy capital ${out['total']:,.2f} (cash ${out['cash']:,.2f})")
     print(f"DECISION: {'TRADE' if out['decision'] else 'NO TRADE'} ({out['why']})")
     for o in out['orders']:
-        print(f"  {o['side']:4s} {o['symbol']:5s} {o['quantity']:g} sh  LIMIT {o['limit']:.2f}  (~${o['dollars']:,.2f})")
+        print(f"  {o['side']:4s} {o['symbol']:5s} {qf(o['quantity'])} sh  LIMIT {o['limit']:.2f}  (~${o['dollars']:,.2f})")
         if o.get('tax_lots'):
             print('       tax_lot_matching_instructions: ' +
                   json.dumps([{'tax_lot_id': x['tax_lot_id'], 'quantity': x['quantity']} for x in o['tax_lots']]))
