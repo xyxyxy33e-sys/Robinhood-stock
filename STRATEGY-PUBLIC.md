@@ -1204,3 +1204,11 @@ half), sessions 17-19 and 1-2 13.4-13.6%, sessions 8-14 12.2-13.1% with worst dr
 13.1%) and month-end is the outlier. The U shape around the turn of the month looks like a calendar effect; the
 extra 1.2 of the last session over its neighbours may be luck (rank correlation of the 20 days between the halves
 -0.06). Mechanism not established. A fair forward estimate for month-end is between 13.1% and 14.8%.
+
+## Owner decision 2026-12-17: back to the month-end rotation
+
+Owner: "go back to month-end", after the Friday and day-of-month tests above. The every-other-Friday schedule is
+withdrawn before it ever traded; `public_run.py` ranks at the last completed month-end again and trades a change at
+the first 15:50 run of the new month. On the Nov 30 ranking the target is DVY 25% / BOXX 75% (owner the same day:
+"buy dvy today"), bought at the 2026-12-17 run. Next check: the Dec 31 close, trading Mon 2027-01-04.
+`backtest.py` and `better.py` were never changed and match the live rule.

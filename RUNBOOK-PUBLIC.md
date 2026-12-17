@@ -47,11 +47,6 @@ On Fridays `signal` first prints `FRIDAY CASH: $x ... added to the strategy` (ow
 autopilot's $100 becomes the strategy's); commit `flows.csv`, `ledger.json` and `config.json` with the run. `FRIDAY CASH NOT ADDED`
 (over $500 unexplained): report it to the owner, add nothing.
 
-**Rotation schedule (owner 2026-12-17: "Do it every other Friday").** The rotation is re-ranked every other Friday,
-starting 2027-01-01 (then 01-15, 01-29, ...; until then the rotation holds DVY + BOXX, owner 2026-12-17), on the 126 sessions ending at the close before that Friday; the
-script works the date out itself and prints it on the ROTATION line. The ranking holds until the next rotation
-Friday. If the market is closed on a rotation Friday (2027-01-01 is), the new ranking trades at the next run.
-
 ## 2. Morning brief — about 10:00, Mon–Fri (read-only)
 `python3 public-strategy/public_run.py brief /tmp/public_<today>.json`, then ONE push with its `PUSH:` line, as printed.
 The chat summary (not the push) gives the printed `BALANCE:` line: the strategy's value, its percentage change since
