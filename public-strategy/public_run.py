@@ -449,7 +449,7 @@ def dash_files(inp, outdir):
     cost = load_ledger(cfg).get('cost', {}); tax = tax_table(out['date'][:4])
     tax[0] += ['cost_basis', 'market_value', 'unrealized', 'unrealized_pct']
     for r in tax[1:]:
-        c, v = float(cost.get(r[0], 0.0)), out['values'][r[0]]
+        c, v = float(cost.get(r[0], 0.0)), out['values'].get(r[0], 0.0)   # a fund no longer in the universe has no holding
         r += [f'{c:.2f}', f'{v:.2f}', f'{v - c:.2f}', f'{(v / c - 1) * 100:.2f}' if c > 0 else '']
     w('tax.csv', tax)
     w('value.csv', value_rows(out['date'], out['total'], float(inp['quotes']['SPY']['last']), str(inp.get('time', '')) >= '16:00'))
