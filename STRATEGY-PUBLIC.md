@@ -1145,3 +1145,10 @@ pick 12.2% / -22.9%, -1.9 ± 0.9 (2%); 8 in DVY's place 11.8%, -2.3 ± 1.1; same
 With sectors a US stock fund is held in 181-188 of 233 months (89 now) and both slots are US stock in 94-98 unless
 capped; months below -5% rise from 15 to 23-27; 2026 goes from -1.8% to about -12%. A sector nearly always tops
 the 6-month ranking, so the rotation stops diversifying the SSO half. Behind by two standard errors: a real loss.
+
+XLU in the rotation (2026-12-17, owner: "Include xlu, robinhood don't need it anymore"; `research_notes/xlu_rot.py`,
+`.txt`). Against live (DVY list, 14.4% / -17.6%, 10.6% after tax): live + XLU 13.7% / -20.1%, -0.6 ± 0.5 (7% of
+resamples ahead); live + XLU with at most one US stock pick 14.2%, -0.15 ± 0.43; XLU in DVY's place 13.5%,
+-0.75 ± 0.60; all nine sectors -2.7 ± 1.2, capped at one US pick -2.0 ± 0.9. No version ahead; not applied.
+XLU stays on the reserved list in `public_run.py` only because nothing here trades it; the owner has said the
+Robinhood side no longer uses it (its E state is 100% BOXX), so it can come off if XLU is ever adopted here.
