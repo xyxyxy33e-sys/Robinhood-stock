@@ -1152,3 +1152,13 @@ resamples ahead); live + XLU with at most one US stock pick 14.2%, -0.15 ± 0.43
 -0.75 ± 0.60; all nine sectors -2.7 ± 1.2, capped at one US pick -2.0 ± 0.9. No version ahead; not applied.
 XLU stays on the reserved list in `public_run.py` only because nothing here trades it; the owner has said the
 Robinhood side no longer uses it (its E state is 100% BOXX), so it can come off if XLU is ever adopted here.
+
+## Re-ranking the rotation more often (tested 2026-12-17): rejected
+
+Owner: "What about a biweekly rotation rebalancing" (`research_notes/rot_freq.py`, `.txt`). Each re-rank uses the
+126 sessions to that day. Live (monthly): 14.4% / 0.94 / -17.6%, 10.6% after tax, 5.3 rotation changes a year.
+Every 21 sessions (same pace, off the calendar) 13.9% / -20.5%, -0.4 ± 0.5; twice a month 13.5% / -23.1%, 9.8%
+after tax, -0.8 ± 0.7; every 10 sessions 13.5% / -25.0%, 9.9%, -0.8 ± 0.8 (8.1 changes a year); weekly 13.2%,
+9.5%, -1.1 ± 0.8; daily 12.5%, 9.0%, -1.6 ± 0.8 (30 changes a year). Return falls and the worst drop grows with
+every step up in frequency; 2016-2026 loses 1.6 to 2.0 a year. Faster re-ranking would have helped in 2026
+(+1.4 to +3.2 against -1.8) and is otherwise whipsaw. Consistent with the Nov 2026 day-of-month study (month-end best).
