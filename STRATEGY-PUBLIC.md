@@ -1195,3 +1195,12 @@ rotation as often as monthly and is 1.4 behind. Nor is the one-day lag (Friday's
 month-end ranking on the same 126-session window is +0.3 ± 0.5 traded that day and 0.0 ± 0.6 a day later. The gap
 is month-end against any other day, as in the 2026-11 day-of-month study. On this evidence the month-end rule is
 better than any Friday schedule by about one and a half standard errors; the owner's biweekly decision stands.
+
+Why month-end (2026-12-17, owner: "Why is that.."; `research_notes/rot_dayofmonth.py`, `.txt`). Ranked once a month
+on the k-th session, same 126-session window, traded that day: last session 14.8% (first of 20 overall and in each
+half), sessions 17-19 and 1-2 13.4-13.6%, sessions 8-14 12.2-13.1% with worst drops of -26% to -31% against -20% to
+-22% near the turn of the month. Mean of the 20 days 13.1%, st.dev. 0.58. Every 21 sessions at the 21 offsets:
+11.8% to 14.6%, mean 13.0%, st.dev. 0.71. So an arbitrary day earns about 13.0-13.1% (the Friday schedules: 12.8-
+13.1%) and month-end is the outlier. The U shape around the turn of the month looks like a calendar effect; the
+extra 1.2 of the last session over its neighbours may be luck (rank correlation of the 20 days between the halves
+-0.06). Mechanism not established. A fair forward estimate for month-end is between 13.1% and 14.8%.
