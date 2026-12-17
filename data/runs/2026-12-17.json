@@ -277,7 +277,7 @@
  ],
  "sweep": {},
  "pushes": [],
- "status": "signal",
+ "status": "recorded",
  "input": {
   "date": "2026-12-17",
   "time": "15:50 ET",
@@ -363,5 +363,48 @@
   },
   "idle_cash": 0.0,
   "total_value": 689702.53
+ },
+ "record": {
+  "fills": [
+   {
+    "symbol": "QQQ",
+    "side": "sell",
+    "quantity": 532,
+    "price": 665.23
+   },
+   {
+    "symbol": "QQQ",
+    "side": "sell",
+    "quantity": 0.818474,
+    "price": 665.2317
+   },
+   {
+    "symbol": "SPY",
+    "side": "buy",
+    "quantity": 440,
+    "price": 717.3599
+   },
+   {
+    "symbol": "SPY",
+    "side": "buy",
+    "quantity": 0.837797,
+    "price": 717.1184
+   },
+   {
+    "symbol": "BOXX",
+    "side": "buy",
+    "quantity": 318,
+    "price": 119.44
+   },
+   {
+    "symbol": "BOXX",
+    "side": "buy",
+    "quantity": 0.172391,
+    "price": 119.4374
+   }
+  ],
+  "nav_return": 0.022336410836048315,
+  "tier": null,
+  "session_lag": 0
  }
 }
