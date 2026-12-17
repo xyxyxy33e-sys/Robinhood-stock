@@ -985,14 +985,14 @@ def check_cash_sweep():
     import os, tempfile, csv, cash_sweep as CS
     vals = dict(SPMO=257183.20, TQQQ=258563.37, QLD=0.0, XLU=0.0, BOXX=0.0)
     tv = sum(vals.values()) + 224.06
-    o, why = CS.plan_sweep((0.5, 0.5, 0, 0, 0), vals, 224.06, tv)
+    o, why = CS.plan_sweep((0.5, 0.5, 0, 0, 0), vals, 224.06, tv, all_to_boxx=False)
     assert set(o) == {'SPMO'} and abs(o['SPMO'] - 224.06) < 0.01, (o, why)  # SPMO is the short leg
     assert sum(o.values()) <= 224.06
-    o, _ = CS.plan_sweep((0.5, 0.5, 0, 0, 0), dict(SPMO=1000.0, TQQQ=1000.0), 150.0, 2150.0)
+    o, _ = CS.plan_sweep((0.5, 0.5, 0, 0, 0), dict(SPMO=1000.0, TQQQ=1000.0), 150.0, 2150.0, all_to_boxx=False)
     assert o == {'SPMO': 75.0, 'TQQQ': 75.0}, o
-    assert CS.plan_sweep((0.5, 0.5, 0, 0, 0), vals, 99.0, tv)[0] == {}
+    assert CS.plan_sweep((0.5, 0.5, 0, 0, 0), vals, 0.99, tv)[0] == {}, 'under the $1 order minimum waits'
     # trim held: TQQQ target 0 -> a TQQQ dividend is not reinvested into TQQQ
-    o, _ = CS.plan_sweep((0.4167, 0, 0, 0, 0.5833), dict(SPMO=41000.0, TQQQ=500.0, BOXX=58000.0), 500.0, 100000.0)
+    o, _ = CS.plan_sweep((0.4167, 0, 0, 0, 0.5833), dict(SPMO=41000.0, TQQQ=500.0, BOXX=58000.0), 500.0, 100000.0, all_to_boxx=False)
     assert 'TQQQ' not in o and abs(sum(o.values()) - 500.0) < 0.02, o
     o, _ = CS.plan_sweep((0, 0, 0, 0, 1.0), dict(BOXX=99000.0), 1000.0, 100000.0)
     assert o == {'BOXX': 1000.0}, o
@@ -1003,7 +1003,12 @@ def check_cash_sweep():
         CS.log_sweep('2026-09-30', 224.06, tv, {'SPMO': 224.06}, path=path)
         CS.log_sweep('2026-09-30', 224.06, tv, {'SPMO': 224.06}, path=path)
         assert len(list(csv.DictReader(open(path)))) == 1
-    print("OK: cash sweep -- under $100 waits, dividend cash fills under-target legs by shortfall, "
+    # owner 2026-12-17: the live sweep puts ALL idle cash into BOXX, down to the $1 minimum
+    o, _ = CS.plan_sweep((0.458, 0, 0, 0, 0, 0, 0.542), dict(SPY=317000.0, BOXX=373700.0), 197.84, 690900.0)
+    assert o == {'BOXX': 197.84}, o
+    o, _ = CS.plan_sweep((0.458, 0, 0, 0, 0, 0, 0.542), dict(SPY=317000.0, BOXX=373700.0), 99.0, 690800.0)
+    assert o == {'BOXX': 99.0}, o
+    print("OK: cash sweep -- live: ALL idle cash >= $1 to BOXX (owner 2026-12-17); research paths: shortfall split, "
           "zero-target legs get nothing, E/F cash to BOXX, deposit plan and the 20% rule take precedence")
 
 
@@ -1172,7 +1177,7 @@ def check_vixm_overlay():
     assert DP.held_weights(vals, 0.0, 100000.0, 0.0, with_vixm=True) == (0, 0, 0, 0, 0.75, 0.25)
     dt = DP.dollar_targets((0, 0, 0, 0, 0.75, 0.25), 100000.0, 0.0)
     assert dt['VIXM'] == 75000.0 and dt['BOXX'] == 25000.0
-    o, _ = CS.plan_sweep((0, 0, 0, 0, 0.75, 0.25), dict(VIXM=74000.0, BOXX=25000.0), 1000.0, 100000.0)
+    o, _ = CS.plan_sweep((0, 0, 0, 0, 0.75, 0.25), dict(VIXM=74000.0, BOXX=25000.0), 1000.0, 100000.0, all_to_boxx=False)
     assert set(o) == {'VIXM'} and abs(o['VIXM'] - 1000.0) < 0.01, o
     print("OK: VIXM sleeve -- latch on VIX<18 / off on VIX>VIX3M, only with QQQ vol >= 20%, 25% fade blocks "
           "until stress resets, VIXY at 35% of cash (VIXM 75% until 2026-11-10), off in ungated D2 (2026-10-22), strict live entry point, 6-leg validator/rebalance/deposit/sweep paths")
@@ -1423,7 +1428,7 @@ def check_deep_e():
     orders = L.plan_orders((0, 0, 0, 0, 0, 0.5, 0.5), dict(BOXX=1000.0), dict(BOXX=10.0), q, 1000.0)
     assert [o['symbol'] for o in orders if o['side'] == 'sell'] == ['BOXX'] and \
         any(o['symbol'] == 'QQQ' and o['side'] == 'buy' for o in orders)
-    sw, _ = CS.plan_sweep((0, 0, 0, 0, 0, 0.5, 0.5), dict(QQQ=4000.0, BOXX=4800.0), 200.0, 9000.0)
+    sw, _ = CS.plan_sweep((0, 0, 0, 0, 0, 0.5, 0.5), dict(QQQ=4000.0, BOXX=4800.0), 200.0, 9000.0, all_to_boxx=False)
     assert set(sw) == {'QQQ'} and abs(sum(sw.values()) - 200.0) < 0.02, sw
     do, _, why = S.needs_rebalance((0, 0, 0, 0, 0, 0.0, 1.0), (0, 0, 0, 0, 0, 0.02, 0.98), False)
     assert do and 'qqq' in why, "a leftover QQQ stub after deep-E ends is sold"
@@ -1573,7 +1578,7 @@ def check_core_rotation():
     q = {s: dict(last=100.0, bid=99.9, ask=100.1) for s in legs}
     o = L.plan_orders((0.5, 0, 0, 0, 0, 0, 0.5), dict(BOXX=1000.0), dict(BOXX=10.0), q, 1000.0, legs=legs)
     assert {x['symbol'] for x in o if x['side'] == 'buy'} == {'VTI'} and not any(x['symbol'] == 'SPY' for x in o)
-    sw, _ = CS.plan_sweep((0.5, 0, 0, 0, 0, 0, 0.5), dict(VTI=400.0, BOXX=500.0), 100.0, 1000.0, legs=legs)
+    sw, _ = CS.plan_sweep((0.5, 0, 0, 0, 0, 0, 0.5), dict(VTI=400.0, BOXX=500.0), 100.0, 1000.0, legs=legs, all_to_boxx=False)
     assert set(sw) == {'VTI'} and abs(sum(sw.values()) - 100.0) < 0.02, sw
     print("OK: core rotation -- SPY, or VTI when SPY had a loss sale inside 30 days; held ticker kept; both held is a "
           "guard; targets/held/orders/sweep follow the run's core ticker; live from 2026-12-17")

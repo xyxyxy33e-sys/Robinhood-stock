@@ -24,6 +24,11 @@ sum(target) = total = sum(positions) + cash, the positive shortfalls always
 add up to at least the idle cash, so filling them moves the book toward
 target and never away from it.
 
+OWNER RULE 2026-12-17 ("make sure to buy into boxx with all cash"): from the 2026-12-18 run the sweep puts ALL
+idle cash into BOXX, down to the $1 dollar-order minimum (SWEEP_MIN $1, was $100), instead of splitting it across
+under-target legs. Any resulting drift is left to the 5% band. The deposit-plan and 20%-of-account (ask the owner)
+rules still come first. The shortfall rule above is kept for the old 5/6-leg research paths only (all_to_boxx=False).
+
 The NAV index stays price-return (it never counted dividends; neither do the
 split-adjusted backtests it is compared with), so a sweep needs no NAV
 adjustment. Each sweep is logged to data/cash_sweeps.csv.
@@ -32,7 +37,8 @@ import csv
 import os
 
 LOG_PATH = os.path.join(os.path.dirname(__file__), '..', 'data', 'cash_sweeps.csv')
-SWEEP_MIN = 100.0            # dollars; below this idle cash waits for the next band trade
+SWEEP_MIN = 1.0              # dollars (owner 2026-12-17: all idle cash to BOXX; was $100)
+ALL_TO_BOXX = True           # owner 2026-12-17: every swept dollar buys BOXX
 MIN_ORDER = 1.0              # Robinhood's dollar-based order minimum
 UNEXPECTED_FRACTION = 0.20   # daily prompt 2a: ask the owner above this
 LEGS = ('SPMO', 'TQQQ', 'QLD', 'XLU', 'BOXX')
@@ -43,7 +49,7 @@ LEGS7 = (CORE_INSTRUMENT, 'TQQQ', 'QLD', 'XLU', VIXM_INSTRUMENT, 'QQQ', 'BOXX') 
 FIELDS = ['date', 'idle_cash', 'total_value', 'SPMO', 'TQQQ', 'QLD', 'XLU', 'BOXX', 'note', 'VIXM', 'QQQ', 'VIXY', 'SPY', 'VTI']
 
 
-def plan_sweep(weights, values, idle_cash, total_value, plan_active=False, legs=None):
+def plan_sweep(weights, values, idle_cash, total_value, plan_active=False, legs=None, all_to_boxx=None):
     """weights: the 5-tuple from live_target_weights or the 6-tuple from
     live_target_weights_with_vixm (VIXM before BOXX). values: leg -> market
     value (idle cash NOT included). Returns (orders, reason): orders is a
@@ -54,6 +60,9 @@ def plan_sweep(weights, values, idle_cash, total_value, plan_active=False, legs=
         return {}, f'idle cash ${idle_cash:,.2f} below ${SWEEP_MIN:,.0f}'
     if idle_cash > UNEXPECTED_FRACTION * total_value:
         return {}, 'idle cash above 20% of the account: ask the owner (section 2a)'
+    if ALL_TO_BOXX if all_to_boxx is None else all_to_boxx:
+        amt = int(idle_cash * 100) / 100           # round down to cents so the buy never exceeds the cash
+        return ({'BOXX': amt}, 'sweep: all idle cash to BOXX (owner 2026-12-17)') if amt >= MIN_ORDER else ({}, 'under $1')
     short = {l: max(0.0, w * total_value - values.get(l, 0.0))
              for l, w in zip(legs if legs and len(legs) == len(weights) else {7: LEGS7, 6: LEGS6}.get(len(weights), LEGS), weights) if w > 0}
     short = {l: s for l, s in short.items() if s > 0}

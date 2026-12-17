@@ -76,7 +76,7 @@ the orders. It also writes `data/runs/<today>.json`, which every later step read
 - **VIXY trades in regular hours only on Robinhood (like VIXM before it).** It must fill in this window; if it cannot, it waits for the next open; report that.
 - **Gross cap 2.0x (2026-11-11):** `live_run.py` already applies it; trade the printed orders as they are.
 
-**If `NO TRADE`** and an idle-cash sweep is printed, place those dollar-based buys. Otherwise do nothing.
+**If `NO TRADE`** and an idle-cash sweep is printed, place those dollar-based buys. Otherwise do nothing. The sweep puts ALL idle cash of $1 or more into BOXX (owner 2026-12-17; `cash_sweep.py`), unless a deposit plan is active or the cash is over 20% of the account (then ask the owner).
 
 1.5 **Stop.** Fills, records, report and push all belong to the post-close run.
 Only after the orders are placed: one short line to the session ("traded / no trade, why").
