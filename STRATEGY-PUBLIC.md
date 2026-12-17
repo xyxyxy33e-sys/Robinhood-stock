@@ -1124,3 +1124,12 @@ scripts now means this list; earlier entries were measured against the VTI list.
 **Immediate effect:** DVY's 6-month return at the 2026-11-30 month-end is +5.4%, above the +2.07% hurdle, so the
 rotation target becomes DVY 25% / BOXX 75% and the first 15:50 run after the change buys about $16,500 of DVY.
 Public: DVY fractional trading BUY_AND_SELL. The tax table keeps a row for any fund with sales this year (VTI).
+
+DVY against VTI (2026-12-17, owner "investigate dvy, why it's so much different to vti"; Yahoo adjusted prices).
+DVY is about 100 high-yield US stocks weighted by dividend: financials ~25%, utilities ~22%, consumer staples ~14%,
+almost no technology. Alone it is the weaker fund: 8.3% a year against 10.5% since 2004, worst drop -62.6% against
+-55.5% (2008: -32.9 / -37.0, 2020: -4.9 / +21.1, 2023: +1.1 / +26.0, 2022: +1.8 / -19.5). The May 29 - Nov 30 2026
+gap (+5.4 against -2.6) is sector mix: XLK -15.1, XLF +11.0, XLE +12.0, XLP +11.5. Daily correlation with VTI 0.87
+since 2004 but 0.37 over the last 252 sessions (beta 0.29). In the rotation it helps only because it leads in
+different months than SSO does. On the Jun 30 window that the Dec 31 check will use, DVY is -3.0% so far against a
++2.0% hurdle: bought today, it would most likely be sold again at the first January run.
