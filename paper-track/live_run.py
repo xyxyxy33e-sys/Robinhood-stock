@@ -14,6 +14,7 @@ the record step. RUNBOOK.md is the procedure; STRATEGY.md the design.
     python3 paper-track/live_run.py draw-orders                        # whole-share buys for the latest margin draw
     python3 paper-track/live_run.py preflight                          # before writing the input: exit 3 if the market is closed now
     python3 paper-track/live_run.py fit-buys <buying_power> [<date>]   # resize today's printed buys to the cash the sells left
+    python3 paper-track/live_run.py final-sweep <buying_power> [<date>]  # LAST step of a trade: leftover cash -> BOXX (owner 2026-12-17)
 
 Exit codes: 0 ok, 2 GUARD tripped (do not trade), 3 market closed (stop).
 
@@ -924,13 +925,47 @@ def cmd_fit_buys(buying_power, date=None):
     return 0
 
 
+def final_sweep(buying_power, total_value=None):
+    """Owner 2026-12-17 ("Last step should always be filled boxx with whatever cash is left"): after every order of a
+    trade run has filled, the cash left (fills away from the 15:50 prices, chase re-prices, fit-buys rounding) buys BOXX
+    as one dollar-based market order. Returns (dollars, reason); dollars 0.0 = nothing to place."""
+    amt = int(float(buying_power) * 100) / 100          # round down to cents: never more than the cash
+    if amt < CS.MIN_ORDER:
+        return 0.0, f'${amt:,.2f} left: under the ${CS.MIN_ORDER:g} order minimum'
+    if total_value and amt > CS.UNEXPECTED_FRACTION * float(total_value):
+        return 0.0, (f'${amt:,.2f} left is over {CS.UNEXPECTED_FRACTION:.0%} of the account: an order did not fill or cash '
+                     f'arrived -- do NOT sweep; report it (the next run trades it to target)')
+    return amt, 'leftover cash to BOXX'
+
+
+def cmd_final_sweep(buying_power, date=None):
+    date = date or datetime.date.today().isoformat()
+    run = _load_run(date)
+    tv = (run or {}).get('total_value')
+    amt, why = final_sweep(buying_power, tv)
+    if not amt:
+        print(f'final sweep: nothing to place ({why})')
+        return 0
+    print(f'final sweep ({why}): place this LAST, regular hours, before 15:59 ET:')
+    print(f'  BUY  BOXX  ${amt:,.2f}  MARKET dollar-based (regular hours)')
+    print('  then add its fill to the record step\'s fills')
+    if run is not None:
+        run['final_sweep'] = dict(dollars=amt, buying_power=float(buying_power))
+        json.dump(_ser(run), open(_run_path(date), 'w'), indent=1)
+        CS.log_sweep(date, float(buying_power), float(tv or 0), {'BOXX': amt}, note='post-trade leftover (final sweep)')
+    return 0
+
+
 def main(argv):
     os.chdir(ROOT)                # tracker logs use repo-relative paths
-    if len(argv) < 2 or argv[1] not in ('signal', 'check', 'record', 'status', 'draw-orders', 'preflight', 'fit-buys'):
+    if len(argv) < 2 or argv[1] not in ('signal', 'check', 'record', 'status', 'draw-orders', 'preflight', 'fit-buys',
+                                        'final-sweep'):
         print(__doc__)
         return 1
     if argv[1] == 'preflight':
         return cmd_preflight()
+    if argv[1] == 'final-sweep':
+        return cmd_final_sweep(float(argv[2]), argv[3] if len(argv) > 3 else None)
     if argv[1] == 'fit-buys':
         return cmd_fit_buys(float(argv[2]), argv[3] if len(argv) > 3 else None)
     if argv[1] == 'draw-orders':

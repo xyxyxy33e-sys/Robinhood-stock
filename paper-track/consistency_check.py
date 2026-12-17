@@ -1554,7 +1554,10 @@ def check_preflight_and_fit_buys():
     b, same = L.fit_buys(orders, 329961.37)          # 2026-11-30: the QQQ sale filled $0.98 under its limit
     tot = sum(o['quantity'] * o['limit'] if o['kind'] == 'limit' else o['dollars'] for o in b)
     assert not same and tot <= 329961.37 and 329961.37 - tot < 2.0 and b[0]['quantity'] == 2765, b
-    print('preflight and fit-buys OK')
+    assert L.final_sweep(197.849, 690000.0) == (197.84, 'leftover cash to BOXX')
+    assert L.final_sweep(0.99, 690000.0)[0] == 0.0, 'under the $1 minimum'
+    assert L.final_sweep(150000.0, 690000.0)[0] == 0.0, 'over 20% left means an unfilled order: never swept blind'
+    print('preflight and fit-buys and final sweep OK')
 
 
 check_preflight_and_fit_buys()

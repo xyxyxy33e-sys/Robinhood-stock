@@ -73,6 +73,10 @@ the orders. It also writes `data/runs/<today>.json`, which every later step read
   filled under its limit, e.g. after a re-placed limit inside the chase, leaves less cash than the signal assumed).
 - Target 15:54–15:57; never place after 15:59. **Early-close days** (13:00 close, `live_run.EARLY_CLOSES`):
   the trade run fires at 12:50 instead; target 12:54–12:57, never after 12:59. The 15:50 run then exits 3.
+- **Last step: leftover cash to BOXX** (owner 2026-12-17). Once every order has filled (or been finally cancelled),
+  read `buying_power` (`get_portfolio`) and run `python3 paper-track/live_run.py final-sweep <buying_power>`. Place the
+  one dollar-based BOXX buy it prints, before 15:59 (it prints nothing under $1, and refuses when over 20% of the
+  account is left: that means an order did not fill, so report it instead). Add its fill to the record step's fills.
 - **VIXY trades in regular hours only on Robinhood (like VIXM before it).** It must fill in this window; if it cannot, it waits for the next open; report that.
 - **Gross cap 2.0x (2026-11-11):** `live_run.py` already applies it; trade the printed orders as they are.
 
