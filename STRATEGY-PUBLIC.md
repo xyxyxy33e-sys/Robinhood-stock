@@ -1162,3 +1162,14 @@ after tax, -0.8 ± 0.7; every 10 sessions 13.5% / -25.0%, 9.9%, -0.8 ± 0.8 (8.1
 9.5%, -1.1 ± 0.8; daily 12.5%, 9.0%, -1.6 ± 0.8 (30 changes a year). Return falls and the worst drop grows with
 every step up in frequency; 2016-2026 loses 1.6 to 2.0 a year. Faster re-ranking would have helped in 2026
 (+1.4 to +3.2 against -1.8) and is otherwise whipsaw. Consistent with the Nov 2026 day-of-month study (month-end best).
+
+## Owner decision 2026-12-17: the rotation is re-ranked every other Friday
+
+Owner: "Do it every other Friday", after the test above (every 10 sessions: 13.5% / -25.0%, -0.8 ± 0.8 a year
+against monthly; logged as rejected on the evidence, adopted on the owner's call). Live rule in `public_run.py`:
+rotation Fridays are 2026-12-18 and every 14 days after; the ranking uses the 126 sessions ending at the last
+completed close before that Friday, with the T-bill hurdle over the same days, and holds until the next rotation
+Friday. The IEF fallback test now uses the same window. A rotation Friday that is a market holiday trades at the
+next run. Until the first rotation Friday the rotation stays as held (all BOXX), so the DVY buy that the Nov 30
+month-end ranking called for on 2026-12-17 is not made. `backtest.py` and `research_notes/better.py` still model the
+monthly rule until they are updated.

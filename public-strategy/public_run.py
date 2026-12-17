@@ -20,7 +20,9 @@ DESIGN (owner request 2026-11-19; STRATEGY-PUBLIC.md). ETFs only, none shared wi
                        min(1, 30% / (2 x S&P vol)) in quarter steps (floor one quarter), S&P vol = the larger of the
                        10- and 30-session figures; the rest of the trend half sits in BOXX. A step change trades;
                        a step holds until the reading is 0.025 past its boundary (no flicker).
-  ROTATION sleeve 50%: the 2 strongest of DVY EFA EEM TLT GLD DBC (VNQ dropped 2026-12-08; DVY in VTI's place 2026-12-17, owner) by 6-month total return at the last completed
+  ROTATION sleeve 50%: (owner 2026-12-17: re-ranked EVERY OTHER FRIDAY from 2026-12-18 on the 126 sessions to the close before that Friday;
+                       the IEF fallback test uses the same window; "month-end" below describes the rule before that date)
+                       the 2 strongest of DVY EFA EEM TLT GLD DBC (VNQ dropped 2026-12-08; DVY in VTI's place 2026-12-17, owner) by 6-month total return at the last completed
                        month-end close, 25% each; a pick that does not beat T-bills over the same 6 months is held
                        in BOXX instead. Changes take effect at the first 15:50 run of the new month.
   TRADE when a target holding is missing, a non-target holding is still held, or L1 drift exceeds 20%.
@@ -529,18 +531,30 @@ def tbill_6m(sgov, a, b):
     return sgov[b] / sgov[a] - 1
 
 
+ROT_ANCHOR = '2026-12-18'   # owner 2026-12-17: "Do it every other Friday" -- the rotation is re-ranked on this Friday and every 14 days after
+ROT_WINDOW = 126            # sessions in the 6-month ranking window
+
+
+def rotation_friday(today):
+    """The most recent rotation Friday on or before today (ROT_ANCHOR plus or minus a multiple of 14 days)."""
+    a = dt.date.fromisoformat(ROT_ANCHOR); t = dt.date.fromisoformat(today)
+    return (a + dt.timedelta(days=14 * ((t - a).days // 14))).isoformat()
+
+
 def rotation(series, sgov, today):
-    """Picks from the last completed month-end close before today's month."""
-    ds = [d for d in sorted(series[ROT[0]]) if d < today]
-    ends = [d for i, d in enumerate(ds[:-1]) if d[:7] != ds[i + 1][:7]]
-    if ds and ds[-1][:7] != today[:7]:
-        ends.append(ds[-1])
-    if len(ends) < 7:
-        raise Guard('rotation: fewer than 7 month-ends of history')
-    e, s = ends[-1], ends[-7]
+    """Picks from the 126 sessions ending at the last completed close BEFORE the most recent rotation Friday (every
+    other Friday from ROT_ANCHOR), so the ranking is fixed from that Friday's run until the next one and the trade
+    lands on the Friday (or on the next session if the market is closed that Friday). Monthly until 2026-12-17."""
+    fri = rotation_friday(today)
+    ds = [d for d in sorted(series[ROT[0]]) if d < fri and d < today]
+    if len(ds) < ROT_WINDOW + 1:
+        raise Guard('rotation: fewer than 127 sessions of history')
+    e, s = ds[-1], ds[-1 - ROT_WINDOW]
     hurdle = tbill_6m(sgov, s, e)
     mom = sorted(((series[x][e] / series[x][s] - 1, x) for x in ROT), reverse=True)
     picks = [(x if m > hurdle else CASH) for m, x in mom[:2]]
+    if today < ROT_ANCHOR:      # the schedule starts on its first Friday; until then the rotation stays as it was held (all BOXX)
+        picks = [CASH, CASH]
     return picks, mom, hurdle, e, s
 
 
@@ -768,7 +782,7 @@ def main(argv):
     print("VIX PANIC: " + (out['vix_note'] or (f"VIX {out['vix']:.2f}, latch {'ON' if out['vix_panic'] else 'off'} "
           f"(on at {PANIC_ON:.0f}, off below {PANIC_OFF:.0f}) -> " + (f'{PANIC_SHARE:.0%} of the trend half in 1x S&P' if out['panic_leg'] else
           ('no effect while the trend is on' if out['vix_panic'] else 'no panic leg')))))
-    print(f"ROTATION (month-end {out['rotation_asof']}, hurdle {out['hurdle']:+.2%}): " +
+    print(f"ROTATION (6 months to {out['rotation_asof']}, re-ranked every other Friday, next {(dt.date.fromisoformat(rotation_friday(inp['date'])) + dt.timedelta(days=14)).isoformat()}; hurdle {out['hurdle']:+.2%}): " +
           ', '.join(f"{x} {m:+.1%}" for x, m in out['momentum']) + f" -> {out['picks']}")
     print(f"target: {describe(out['target'])}")
     if 'held' in out:
