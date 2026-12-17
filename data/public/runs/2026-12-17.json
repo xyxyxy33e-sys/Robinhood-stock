@@ -1,0 +1,125 @@
+{
+ "date": "2026-12-17",
+ "time": "15:51",
+ "trend_on": false,
+ "gap200": -0.02308603731944381,
+ "spy_sma200_adj": 733.6521202270508,
+ "picks": [
+  "DVY",
+  "BOXX"
+ ],
+ "rotation_asof": "2026-11-30",
+ "momentum": [
+  [
+   "DVY",
+   0.053676254055251116
+  ],
+  [
+   "DBC",
+   -0.0037312993456913857
+  ],
+  [
+   "EFA",
+   -0.026533901171765795
+  ],
+  [
+   "TLT",
+   -0.026785557500160984
+  ],
+  [
+   "EEM",
+   -0.12433506417302409
+  ],
+  [
+   "GLD",
+   -0.2037063727832833
+  ]
+ ],
+ "hurdle": 0.02070504667357942,
+ "target": {
+  "SSO": 0.0,
+  "IEF": 0.0,
+  "DVY": 0.25,
+  "EFA": 0.0,
+  "EEM": 0.0,
+  "TLT": 0.0,
+  "GLD": 0.0,
+  "DBC": 0.0,
+  "BOXX": 0.75
+ },
+ "ief_mom": -0.01185573116574834,
+ "ief_ok": false,
+ "fallback": "BOXX",
+ "trend_holding": "BOXX",
+ "vix": 20.39,
+ "sso_scale": 0.5,
+ "spy_vol": 0.29344283923793,
+ "vix_panic": false,
+ "panic_leg": false,
+ "vix_note": null,
+ "enabled": true,
+ "values": {
+  "SSO": 0.0,
+  "IEF": 0.0,
+  "DVY": 0.0,
+  "EFA": 0.0,
+  "EEM": 0.0,
+  "TLT": 0.0,
+  "GLD": 0.0,
+  "DBC": 0.0,
+  "BOXX": 66066.6041728
+ },
+ "cash": 26.16,
+ "total": 66092.7641728,
+ "held": {
+  "SSO": 0.0,
+  "IEF": 0.0,
+  "DVY": 0.0,
+  "EFA": 0.0,
+  "EEM": 0.0,
+  "TLT": 0.0,
+  "GLD": 0.0,
+  "DBC": 0.0,
+  "BOXX": 0.9996041926778609
+ },
+ "drift": 0.49960419267786094,
+ "decision": true,
+ "why": "target not held: ['DVY']",
+ "orders": [
+  {
+   "side": "SELL",
+   "symbol": "BOXX",
+   "quantity": 138.1313,
+   "limit": 119.43,
+   "dollars": 16497.021159000004,
+   "tax_lots": [
+    {
+     "tax_lot_id": "BOXX;2026-12-11;119.41900000;3.46940-OS0000000000J1qyAb",
+     "quantity": "3.4694",
+     "unit_cost": 119.4183,
+     "open_date": "2026-12-11"
+    },
+    {
+     "tax_lot_id": "BOXX;2026-12-01;119.27820000;84.21700-OS0000000000IzgBSN",
+     "quantity": "84.217",
+     "unit_cost": 119.2782,
+     "open_date": "2026-12-01"
+    },
+    {
+     "tax_lot_id": "BOXX;2026-12-01;119.27820000;194.00000-OS0000000000IzgBSx",
+     "quantity": "50.4449",
+     "unit_cost": 119.2782,
+     "open_date": "2026-12-01"
+    }
+   ],
+   "lots_note": null
+  },
+  {
+   "side": "BUY",
+   "symbol": "DVY",
+   "quantity": 111.4481,
+   "limit": 148.25,
+   "dollars": 16522.180825
+  }
+ ]
+}
