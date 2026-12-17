@@ -37,3 +37,20 @@ block bootstrap (2,000 draws) of the Sharpe difference. Logs: `*_run.log`.
   a style tilt.
 
 **Owner decision (2026-12-16): "keep spy".** The core stays SPY; no code or runbook change.
+
+## Size the core on SPY's volatility? (2026-12-17) — `spy_vol.py`
+
+Owner: "What about use spy volatility if it's buying spy". SPY core in every arm; only the core's vol multiplier changes
+(TQQQ/QLD keep QQQ's). Real 2015-11..2026-12 (`spy_vol_run.log`):
+
+| core multiplier | CAGR / Sharpe / max DD | 2015-20 | 2021-now | 2022 |
+|---|---|---|---|---|
+| **QQQ vol, 20% (live)** | **50.6% / 2.085 / -16.7%** | 50.7% / 2.15 | 50.5% / 2.03 | -0.7% |
+| SPY vol, 20% | 49.9% / 2.036 / -18.9% | 50.3% / 2.12 | 49.4% / 1.97 | -3.7% |
+| SPY vol, 15% | 50.1% / 2.072 / -16.8% | 50.4% / 2.14 | 49.9% / 2.01 | -1.1% |
+| SPY vol, 25% | 49.9% / 2.024 / -19.5% | 50.6% / 2.11 | 49.3% / 1.96 | -4.7% |
+
+Fail in both halves. SPY's lower vol means a bigger core in exactly the choppy post-selloff stretches (C/B) where the
+QQQ-driven signals are least reliable: deeper drawdown, lower Sharpe, no extra return. QQQ vol works as a regime-risk
+reading, not as a per-instrument risk budget; SPY vol at 15% (≈ QQQ vol x 0.75) only reproduces the live sizing.
+Owner told: keep the QQQ multiplier. No live change.
