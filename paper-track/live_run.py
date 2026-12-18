@@ -62,7 +62,8 @@ LEGS6 = ('SPMO', 'TQQQ', 'QLD', 'XLU', 'VIXM', 'BOXX')     # == state.LIVE_LEGS 
 LEGS7 = (S.CORE_INSTRUMENT, 'TQQQ', 'QLD', 'XLU', S.VIXM_INSTRUMENT, 'QQQ', 'BOXX')   # == state.LIVE_LEGS7 order; core ticker = state.CORE_INSTRUMENT (SPY from 2026-11-20, SPMO before), sleeve = state.VIXM_INSTRUMENT (VIXY from 2026-11-11)
 # NYSE early closes (13:00 ET): the trade run fires at 12:50 on these days (RUNBOOK 4); the regular 15:50 run
 # exits 3. Source: NYSE Group 2026-2028 holiday and early-closings calendar. Add each new year's dates here.
-EARLY_CLOSES = {'2026-11-27': '13:00', '2026-12-24': '13:00', '2027-11-26': '13:00'}
+EARLY_CLOSES = {'2026-11-27': '13:00', '2026-12-24': '13:00', '2027-11-26': '13:00',
+                '2028-07-03': '13:00', '2028-11-24': '13:00'}   # 2028 added 2026-12-18 (NYSE Group 2026-2028 calendar)
 
 # Pre-committed rules (owner, 2026-11-19; research_notes/stop_rules_2026_11):
 #  1. RISK BRAKE: strategy NAV drawdown <= -40% -> every non-BOXX leg at half size; back to full once the
@@ -752,6 +753,20 @@ def cmd_record(inp):
         return 2
     lag = int(inp.get('session_lag', 0))
     out_lines, pushes = [], []
+    # split guard (2026-12-18 operations review): leveraged ETFs reverse-split often (SQQQ, TQQQ). A raw close-to-close
+    # return beyond +/-40% on a held leg is a split or a bad print, not a market move (3x QQQ's worst day is about -36%):
+    # stop BEFORE anything is written and have the owner check the split-adjusted closes.
+    c0 = load_closes()
+    prev0 = max((d for d in c0['QQQ'] if d < date), default=None)
+    pr0 = _load_run(prev0) if prev0 else None
+    if pr0 and pr0.get('target'):
+        w0 = list(pr0['target']); pl0 = tuple(pr0.get('legs') or {8: LEGS8, 7: LEGS7, 6: LEGS6}.get(len(w0), LEGS))
+        bad = {s: closes[s] / c0[s][prev0] - 1 for w, s in zip(w0, pl0)
+               if w > 0 and s in closes and s in c0 and c0[s].get(prev0) and abs(closes[s] / c0[s][prev0] - 1) > 0.40}
+        if bad:
+            print(f"SPLIT/BAD PRINT CHECK: {', '.join(f'{s} {r*100:+.0f}%' for s, r in bad.items())} close-to-close on a held leg. "
+                  f"Check for a split; put split-adjusted prior closes in data/live_closes.csv and re-run record. Nothing was written.")
+            return 2
     # 1. fills
     for f in inp.get('fills', []):
         row = FQ.record_fill(date, f['symbol'], f['side'], float(f['quantity']), float(f['price']),

@@ -1,0 +1,10 @@
+== 1. Current design (SPY core on real; SQQQ 25% on breadth-gated D, either-or)
+  real 2015-26       before SQQQ  50.9% / 2.093 / -16.7%   CURRENT  53.0% / 2.137 / -16.7%   trades/yr 46   worst day -6.97%   days SQQQ 1.8%
+  proxy 2010-26      before SQQQ  44.8% / 1.764 / -20.1%   CURRENT  47.0% / 1.818 / -20.1%   trades/yr 43   worst day -6.98%   days SQQQ 2.1%
+  untouched 2001-10  before SQQQ  17.0% / 0.904 / -22.1%   CURRENT  18.1% / 0.945 / -22.1%   trades/yr 42   worst day -8.28%   days SQQQ 2.1%
+  real, by year (current): 2015:-10.9% 2016:+14.8% 2017:+77.3% 2018:+79.8% 2019:+64.0% 2020:+69.3% 2021:+79.6% 2022:+3.6% 2023:+91.6% 2024:+78.3% 2025:+29.9% 2026:+50.4%
+  real, last 5 years:  45.7% / 1.829 / -16.7%; month-level stdev 5.9%
+== 2a. SQQQ tail rule: skip SQQQ when QQQ already rose >= X% on the signal day (dSharpe vs the current design)
+  real 2015-26       X=1%: +0.009  X=2%: -0.002  X=3%: +0.000   | QQQ next day while SQQQ held: worst +2.53%, best for SQQQ -5.01%, mean -0.42% (n 51)
+  proxy 2010-26      X=1%: +0.006  X=2%: -0.002  X=3%: +0.000   | QQQ next day while SQQQ held: worst +3.04%, best for SQQQ -5.01%, mean -0.33% (n 143)
+  untouched 2001-10  X=1%: +0.027  X=2%: +0.017  X=3%: -0.004   | QQQ next day while SQQQ held: worst +3.04%, best for SQQQ -5.01%, mean -0.33% (n 143)

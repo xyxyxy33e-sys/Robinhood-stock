@@ -1650,3 +1650,29 @@ def check_sqqq_gate():
 
 
 check_sqqq_gate()
+
+
+def check_split_guard():
+    """Operations review 2026-12-18: record refuses a held leg's +/-40% close-to-close move (reverse split / bad print)
+    before writing anything."""
+    import os, json, shutil, tempfile, live_run as L
+    root = tempfile.mkdtemp()
+    try:
+        shutil.copytree(os.path.join(L.ROOT, 'data'), os.path.join(root, 'data'))
+        old = (L.CLOSES_CSV, L.RUNS_DIR)
+        L.CLOSES_CSV = os.path.join(root, 'data', 'live_closes.csv'); L.RUNS_DIR = os.path.join(root, 'data', 'runs')
+        try:
+            c = L.load_closes(); prev = max(c['QQQ']); run = L._load_run(prev)
+            legs = run.get('legs') or L.LEGS7; held = [s for w, s in zip(run['target'], legs) if w > 0][0]
+            day = '2099-01-02'; closes = {s: c[s][prev] for s in c if prev in c[s]}; closes[held] = c[held][prev] * 4
+            before = open(L.CLOSES_CSV).read()
+            assert L.cmd_record(dict(date=day, closes=closes, fills=[], session_lag=0, total_value=1.0)) == 2
+            assert open(L.CLOSES_CSV).read() == before, 'nothing written'
+        finally:
+            L.CLOSES_CSV, L.RUNS_DIR = old
+    finally:
+        shutil.rmtree(root)
+    print("OK: split guard -- a held leg's x4 close-to-close move stops record before anything is written")
+
+
+check_split_guard()
