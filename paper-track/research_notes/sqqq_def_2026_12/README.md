@@ -104,3 +104,19 @@ Does the breadth trigger also work in E/F? dSharpe vs live, real 2015-26 | proxy
 (10% sizes in the log: same signs, smaller.) **No E/F version works.** In E/F weak breadth comes after the fall, inside
 bear-market rallies (2001-02, 2008-09: max DD 9 pp deeper). In D it comes at the top of the decline, before it. SQQQ stays a
 D-only rule.
+
+## Other E/F triggers: "sell the rally" (2026-12-18, owner "Find other trigger in e and f") — `ef2.py`, `ef2.log`
+Pass bar set before running: >= +0.02 Sharpe on all three windows at 25%, no deeper max DD, >= +0.01 on all three one session late.
+| SQQQ 25% trigger | real | proxy | 2001-10 | one session late |
+|---|---|---|---|---|
+| E/F, 5-day rally >= +4% | +0.033 | +0.027 | +0.044 | +0.002 / -0.005 / -0.026 |
+| E/F, 5-day rally >= +6% | +0.033 | +0.015 | +0.027 | -0.003 / -0.002 / -0.032 |
+| E/F, back within 2% under the 50-day | +0.004 | -0.001 | +0.080 | +0.016 / +0.004 / +0.009 |
+| E/F, above the 20-day, under the 50-day | +0.018 | +0.010 | +0.040 | -0.011 / -0.010 / -0.063 |
+| F, rallied to 3-8% under the 200-day | +0.036 | -0.005 | +0.014 | +0.056 / +0.005 / +0.111 |
+| F, first 5 sessions of F | +0.055 | +0.019 | +0.110 | -0.004 / -0.015 / +0.105 |
+| RSI14 >= 55 / 60 in E/F | almost never true | | | |
+| excluding days with a QQQ leg held | weaker | | | |
+**0 of 10 pass.** Fading 5-day rallies is positive on all three windows on the same close, but the edge is a one-day reversal:
+traded one session late it disappears. The live run trades at 15:50 on the same reading, so it is implementable, but a missed run
+or a fallback after the close would lose it. Other arms are era-dependent (the 2001-10 bear market carries them). No new E/F trigger.
