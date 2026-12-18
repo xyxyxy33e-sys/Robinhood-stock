@@ -1,0 +1,4 @@
+QQQ leg to cash in the first N days of F: dSharpe (dCAGR pp, dMaxDD pp) real | proxy | untouched 2001-10
+  first  3 days: +0.012 (+0.3, -0.0) | +0.009 (+0.2, +0.1) | +0.000 (-0.0, +0.4)
+  first  5 days: +0.033 (+0.8, -0.0) | +0.018 (+0.5, +0.1) | -0.002 (-0.1, +0.2)
+  first 10 days: -0.003 (-0.5, -0.0) | -0.010 (-0.5, +0.1) | +0.023 (+0.4, +3.6)

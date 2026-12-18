@@ -120,3 +120,17 @@ Pass bar set before running: >= +0.02 Sharpe on all three windows at 25%, no dee
 **0 of 10 pass.** Fading 5-day rallies is positive on all three windows on the same close, but the edge is a one-day reversal:
 traded one session late it disappears. The live run trades at 15:50 on the same reading, so it is implementable, but a missed run
 or a fallback after the close would lose it. Other arms are era-dependent (the 2001-10 bear market carries them). No new E/F trigger.
+
+## First N days of F (2026-12-18, owner "What about the first 5 days in f") — `fentry.py`, `fentry2.py`, logs
+| SQQQ 25% | real | proxy | 2001-10 | one session late |
+|---|---|---|---|---|
+| first 3 days of F | +0.028 | +0.018 | +0.088 | +0.052 / +0.013 / +0.135 |
+| first 5 days of F | +0.055 | +0.019 | +0.110 | -0.004 / -0.015 / +0.105 |
+| first 10 days of F | +0.023 | -0.014 | +0.194 | +0.005 / -0.031 / +0.176 |
+| first 5, only when no QQQ leg is held | +0.004 | -0.010 | +0.111 | |
+QQQ after the 53 F entries since 2000: 2001-10 (26) -1.3% at 5 sessions, -2.8% at 10, -3.0% at 20 (65-69% down); 2010-26 (18)
+-0.7% at 5 (67% down), then +0.1% at 10 and +2.8% at 20 (33% down). **Reading:** in 2001-10 F entries kept falling (bear
+markets) and any SQQQ window wins; since 2010 there is a small dip over 3-5 sessions and then a rebound. The post-2010 SQQQ gain
+came only on days the deep-E / VIX-panic QQQ leg was held, i.e. the SQQQ was cancelling that long; on clean days it is nil.
+Moving the QQQ leg to cash for the first N days instead: +0.012 / +0.009 / 0.000 (N 3), +0.033 / +0.018 / -0.002 (N 5),
+-0.003 / -0.010 / +0.023 (N 10): small and mixed. Not adopted. (The live F entry of 2026-12-15 was followed by +4.5% on 12-17.)
