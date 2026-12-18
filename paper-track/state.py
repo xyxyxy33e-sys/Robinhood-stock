@@ -1737,7 +1737,7 @@ def circuit_breaker_check(actual_total_value, implied_total_value, tol=0.02):
 # share of the cash leg is held as VIXM (ProShares VIX Mid-Term Futures, months
 # 4-7) instead of BOXX:
 #
-#   latch  ON  when VIX closes below VIXM_ENTRY_VIX (18) and VIX <= VIX3M;
+#   latch  ON  when VIX closes below VIXM_ENTRY_VIX (18.5) and VIX <= VIX3M;
 #          OFF when VIX closes above VIX3M (the futures curve has inverted:
 #          the spike has arrived -- take it). Stays ON in between, even with
 #          VIX above 18: insurance bought cheap is kept until the spike pays.
@@ -1788,7 +1788,7 @@ CORE_BACKUPS = ('IWB', 'SCHX', 'VV', 'VONE', 'ITOT', 'SCHB')
 CORE_CANDIDATES = CORE_PRIMARY + CORE_BACKUPS
 CORE_ROTATION_FROM_SESSION = '2026-12-17'
 WASH_WINDOW_DAYS = 30
-VIXM_ENTRY_VIX = 18.0         # 2026-12-18: owner tried 19 ("Do 19") and went back the same day ("back to 18"); research_notes/vixy_entry_2026_12
+VIXM_ENTRY_VIX = 18.5         # 2026-12-18: owner tried 19 ("Do 19"), went back to 18, then "change to 18.5" the same day; research_notes/vixy_entry_2026_12 (18.5: 52.3% / 2.12 / -16.8%)
 VIXM_EXIT_RATIO = 1.0
 VIXM_MIN_VOL = 0.20          # == VOL_TARGET_PA; frozen
 VIXM_CASH_SHARE = 0.35          # 2026-11-11: VIXY at 35% (was VIXM at 75%)
