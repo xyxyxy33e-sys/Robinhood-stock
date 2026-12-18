@@ -133,7 +133,7 @@ orders name it; place them as printed. Loss sales are logged in `data/core_rotat
 `realized` rows (2.3). VTI tracks a different index (CRSP US Total Market) from SPY (S&P 500); whether the two are
 "substantially identical" has never been ruled on. Dashboard: name the held core ticker in the positions table.
 Wash sales count across all the owner's accounts: VTI must not be traded elsewhere. The Public strategy's rotation
-sleeve held VTI until the owner switches it (owner 2026-12-17: "I will switch public"); its last VTI sales (2026-12-01)
+sleeve traded VTI until 2026-12-17, when the owner swapped it for DVY ("dvy for vti"); its last VTI sales (2026-12-01)
 were gains, so nothing is open.
 
 2.3a **Core is SPY (owner 2026-11-19, from the 2026-11-20 run).** The core leg (`state.CORE_INSTRUMENT`) is SPY.
