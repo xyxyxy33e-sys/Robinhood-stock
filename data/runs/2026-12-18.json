@@ -275,7 +275,7 @@
  ],
  "sweep": {},
  "pushes": [],
- "status": "signal",
+ "status": "recorded",
  "input": {
   "date": "2026-12-18",
   "time": "15:50",
@@ -432,5 +432,54 @@
  "final_sweep": {
   "dollars": 5.28,
   "buying_power": 5.28
+ },
+ "record": {
+  "fills": [
+   {
+    "symbol": "BOXX",
+    "side": "sell",
+    "quantity": 1250.0,
+    "price": 119.455
+   },
+   {
+    "symbol": "BOXX",
+    "side": "sell",
+    "quantity": 0.80177,
+    "price": 119.4536
+   },
+   {
+    "symbol": "SPY",
+    "side": "buy",
+    "quantity": 38.0,
+    "price": 726.58
+   },
+   {
+    "symbol": "SPY",
+    "side": "buy",
+    "quantity": 0.360905,
+    "price": 726.7
+   },
+   {
+    "symbol": "VIXY",
+    "side": "buy",
+    "quantity": 6516.0,
+    "price": 18.5493
+   },
+   {
+    "symbol": "VIXY",
+    "side": "buy",
+    "quantity": 40.156376,
+    "price": 18.545
+   },
+   {
+    "symbol": "BOXX",
+    "side": "buy",
+    "quantity": 0.044197,
+    "price": 119.465
+   }
+  ],
+  "nav_return": 0.005392166338511186,
+  "tier": null,
+  "session_lag": 0
  }
 }
