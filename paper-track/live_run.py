@@ -573,7 +573,7 @@ def cmd_signal(inp, write=True):
         vp, vp_prev = S.vix_panic_active(vx, r['date']), S.vix_panic_active(vx_prev, rp['date'])
         if vp != vp_prev:
             changed.append(f"VIX-panic QQQ {'in' if vp else 'out'}")
-        sq_on, sq_prev = (S.sqqq_gate_active(x['state'], x['eff'], x.get('breadth_pct'), x['date']) for x in (r, rp))
+        sq_on, sq_prev = w6[6] > 0, w6_prev[6] > 0          # the SQQQ actually targeted (either-or with the long legs)
         if sq_on != sq_prev:
             changed.append(f"breadth-gate SQQQ {'in' if sq_on else 'out'}")
         if brake_flip:

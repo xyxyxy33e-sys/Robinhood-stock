@@ -126,7 +126,7 @@ Only after the orders are placed: one short line to the session ("traded / no tr
 
 2.3c **SQQQ on breadth-gated D days (owner 2026-12-18, from the 2026-12-18 run; `state.sqqq_gate_active`).** On a
 day whose macro and effective state are both D and whose breadth pct is under 0.20 (the breadth half of the D gate),
-25% of the account moves from BOXX into SQQQ; it leaves when that stops being true. The signal handles it (8 legs,
+25% of the account moves from BOXX into SQQQ; it leaves when that stops being true. **Either-or** (owner 2026-12-18): SQQQ is never held with a long equity leg (core, TQQQ, QLD, XLU, QQQ); if one is on, the longs win and SQQQ is 0. The VIXY sleeve and BOXX are not long equity legs. The signal handles it (8 legs,
 SQQQ before BOXX; a change counts as a regime change, so it always trades); place the orders as printed. SQQQ trades
 in extended hours too, but follow the normal window. Dashboard: add an SQQQ row when it is first held.
 

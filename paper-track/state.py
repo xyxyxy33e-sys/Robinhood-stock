@@ -2105,9 +2105,14 @@ def sqqq_gate_active(state, eff, breadth_pct, session):
 
 
 def to_live8(w7, sqqq_on):
-    """live_target_weights7 output -> the 8-leg live target (LIVE_LEGS8): SQQQ before cash, taken from the cash leg."""
+    """live_target_weights7 output -> the 8-leg live target (LIVE_LEGS8): SQQQ before cash, taken from the cash leg.
+    Owner 2026-12-18 ("sqqq shouldn't be hold along with qqq or other positive positions, it's either or"): SQQQ is held
+    only when the target holds NO long equity leg (core, TQQQ, QLD, XLU, QQQ); if any is on (e.g. the VIX-panic QQQ leg on
+    a gate day) the longs win and SQQQ is 0. Backtest of the exclusive rule: real +0.044 / proxy +0.054 / 2001-10 +0.041
+    Sharpe vs live (research_notes/sqqq_def_2026_12)."""
     core, tqqq, qld, xlu, vixm, qqq, cash = w7
-    s = min(SQQQ_GATE_SHARE, max(cash, 0.0)) if sqqq_on else 0.0
+    longs = max(core, tqqq, qld, xlu, qqq) > 1e-9
+    s = min(SQQQ_GATE_SHARE, max(cash, 0.0)) if sqqq_on and not longs else 0.0
     return (core, tqqq, qld, xlu, vixm, qqq, s, cash - s)
 
 
@@ -2117,6 +2122,8 @@ def validate_weights_live8(state, core, tqqq, qld, xlu, vixm, qqq, sqqq, cash, t
         raise WeightSanityError(f"sqqq {sqqq!r} outside [0, {SQQQ_GATE_SHARE}]")
     if sqqq > tol and state != 'D':
         raise WeightSanityError(f"sqqq {sqqq:.4f} outside macro D (state {state})")
+    if sqqq > tol and max(core, tqqq, qld, xlu, qqq) > tol:
+        raise WeightSanityError("sqqq held together with a long equity leg (owner rule: either SQQQ or longs, never both)")
 
 
 def validate_weights_live7(state, core, tqqq, qld, xlu, vixm, qqq, cash, tol=0.005):

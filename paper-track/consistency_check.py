@@ -1617,9 +1617,11 @@ def check_sqqq_gate():
     w = S.to_live8((0, 0, 0, 0, 0, 0, 1.0), True)
     assert w == (0, 0, 0, 0, 0, 0, 0.25, 0.75), w
     S.validate_weights_live8('D', *w)
-    assert S.to_live8((0, 0, 0, 0, 0, 0.25, 0.10), True)[6:] == (0.10, 0.0), 'never more than the cash leg'
+    assert [round(x, 9) for x in S.to_live8((0, 0, 0, 0, 0.3, 0, 0.7), True)[6:]] == [0.25, 0.45], 'VIXY sleeve is not a long equity leg'
+    assert S.to_live8((0, 0, 0, 0, 0, 0.25, 0.75), True)[6:] == (0.0, 0.75), 'either-or: a QQQ leg on means no SQQQ'
+    assert S.to_live8((0.1, 0, 0, 0, 0, 0, 0.9), True)[6:] == (0.0, 0.9), 'either-or: core on means no SQQQ'
     assert S.to_live8((0.5, 0, 0.5, 0, 0, 0, 0), False) == (0.5, 0, 0.5, 0, 0, 0, 0.0, 0)
-    for bad in (('E', (0, 0, 0, 0, 0, 0, 0.25, 0.75)), ('D', (0, 0, 0, 0, 0, 0, 0.40, 0.60))):
+    for bad in (('E', (0, 0, 0, 0, 0, 0, 0.25, 0.75)), ('D', (0, 0, 0, 0, 0, 0, 0.40, 0.60)), ('D', (0, 0, 0, 0, 0, 0.1, 0.25, 0.65))):
         try:
             S.validate_weights_live8(bad[0], *bad[1])
         except S.WeightSanityError:
