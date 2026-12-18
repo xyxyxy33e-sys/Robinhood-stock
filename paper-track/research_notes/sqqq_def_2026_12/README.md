@@ -89,3 +89,18 @@ Lag-1 Sharpe tracks the same-day one within 0.01 up to 40%. Sharpe peaks at 30-5
 the drawdown deepens and Sharpe falls. The cost is single-day gap risk: the worst historical SQQQ day scales linearly (about -4%
 of NAV at 30%), and a +10% QQQ day on a gate day (none in this history; +7% happened on 2026-11-23, not a gate day) would cost
 about 9% of NAV at 30%. Any size from 10% to 40% is defensible; 20-25% takes most of the gain with a third of the 40% tail.
+
+## LIVE from 2026-12-18 (owner "Live 25%"): SQQQ 25% on breadth-gated D days. Then E and F (`ef.py`, `ef.log`)
+Does the breadth trigger also work in E/F? dSharpe vs live, real 2015-26 | proxy 2010-26 | untouched 2001-10 (dCAGR pp, dMaxDD pp):
+| trigger, SQQQ 25% | real | proxy | 2001-10 |
+|---|---|---|---|
+| D gate breadth (live) | +0.057 (+2.8, 0) | +0.069 (+2.8, 0) | +0.024 (+0.7, 0) |
+| E, breadth < 0.20 | -0.004 | -0.003 | -0.033 |
+| F, breadth < 0.20 | 0.000 (never on) | -0.023 | **-0.155 (-3.0, -9.1)** |
+| E/F, breadth < 0.20 | -0.004 | -0.026 | -0.186 (-3.6, -9.1) |
+| E/F, breadth < 0.10 / < 0.30 | -0.035 / -0.046 | -0.026 / -0.060 | -0.077 / +0.006 |
+| E/F, breadth < 0.20, no QQQ leg held | +0.010 | +0.010 | -0.037 |
+| D gate + E/F breadth | +0.053 | +0.044 | -0.160 (-9.1 DD) |
+(10% sizes in the log: same signs, smaller.) **No E/F version works.** In E/F weak breadth comes after the fall, inside
+bear-market rallies (2001-02, 2008-09: max DD 9 pp deeper). In D it comes at the top of the decline, before it. SQQQ stays a
+D-only rule.
