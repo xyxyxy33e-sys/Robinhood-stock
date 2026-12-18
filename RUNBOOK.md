@@ -264,8 +264,14 @@ This is not a strategy review and changes nothing.
 - **Report.**
   - Gap within about 1.5pp per month or 3pp cumulative, and nothing material: one paragraph.
   - Otherwise: find the dates, check the Routines' `last_run`, and report the cause. Change nothing.
-- **Pause on a tracking breach (owner 2026-11-19).** If live trails the model (what the rules say the account
-  should have earned on the same prices) by **3 pp or more cumulative**, write
+- **Pause on a tracking breach (owner 2026-11-19; reworded 2026-12-18, owner "reword").** "The model" is
+  `data/live_nav_index.csv`: the return of the targets each run actually computed, on the 4pm closes. It is fixed at
+  the time and never re-run, so later design changes do not move it (the research backtests do; they are not this
+  benchmark). "Live" is the account's time-weighted return with deposits and withdrawals removed
+  (`data/transfers.csv`). Each check records the month's gap (live minus model, in pp) in the report; the
+  **cumulative gap** is the sum of those monthly gaps from the December 2026 month on (first measured at the
+  2027-01-01 check). The gap is costs, fills away from the closes, idle cash and missed or late trades. If the
+  cumulative gap reaches **−3 pp or worse**, write
   `data/trading_paused.json` = `{"since": "<today>", "reason": "tracking breach: live <x>% vs model <y>% since <date>"}`,
   commit it, and push "TRADING PAUSED: tracking breach …". The owner investigates and deletes the file to resume.
 - **Strategy review flag (owner 2026-11-19).** Once 3 years of live NAV exist (from 2029-09), report the rolling
