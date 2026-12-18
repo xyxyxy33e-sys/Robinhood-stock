@@ -1,0 +1,30 @@
+== real 2015-26
+  SQQQ   0%:  51.7% / 2.106 /  -16.8%   worst SQQQ day +0.00% of NAV   lag-1 Sharpe 2.106
+  SQQQ  10%:  52.7% / 2.136 /  -16.8%   worst SQQQ day -1.42% of NAV   lag-1 Sharpe 2.136
+  SQQQ  20%:  53.9% / 2.157 /  -16.8%   worst SQQQ day -2.85% of NAV   lag-1 Sharpe 2.153
+  SQQQ  25%:  54.4% / 2.163 /  -16.8%   worst SQQQ day -3.56% of NAV   lag-1 Sharpe 2.156
+  SQQQ  30%:  55.0% / 2.165 /  -16.8%   worst SQQQ day -4.27% of NAV   lag-1 Sharpe 2.156
+  SQQQ  40%:  56.0% / 2.163 /  -16.8%   worst SQQQ day -5.70% of NAV   lag-1 Sharpe 2.148
+  SQQQ  50%:  57.0% / 2.150 /  -17.5%   worst SQQQ day -7.12% of NAV   lag-1 Sharpe 2.128
+  SQQQ  75%:  59.3% / 2.088 /  -20.1%   worst SQQQ day -10.69% of NAV   lag-1 Sharpe 2.045
+  SQQQ 100%:  61.0% / 2.070 /  -22.2%   worst SQQQ day -10.69% of NAV   lag-1 Sharpe 2.007
+== proxy 2010-26
+  SQQQ   0%:  44.8% / 1.764 /  -20.1%   worst SQQQ day +0.00% of NAV   lag-1 Sharpe 1.764
+  SQQQ  10%:  45.9% / 1.796 /  -20.1%   worst SQQQ day -1.42% of NAV   lag-1 Sharpe 1.798
+  SQQQ  20%:  47.1% / 1.823 /  -20.1%   worst SQQQ day -2.85% of NAV   lag-1 Sharpe 1.826
+  SQQQ  25%:  47.7% / 1.833 /  -20.1%   worst SQQQ day -3.56% of NAV   lag-1 Sharpe 1.836
+  SQQQ  30%:  48.2% / 1.840 /  -20.1%   worst SQQQ day -4.27% of NAV   lag-1 Sharpe 1.843
+  SQQQ  40%:  49.3% / 1.852 /  -20.1%   worst SQQQ day -5.70% of NAV   lag-1 Sharpe 1.853
+  SQQQ  50%:  50.4% / 1.854 /  -20.1%   worst SQQQ day -7.12% of NAV   lag-1 Sharpe 1.854
+  SQQQ  75%:  52.9% / 1.835 /  -21.0%   worst SQQQ day -10.69% of NAV   lag-1 Sharpe 1.827
+  SQQQ 100%:  54.8% / 1.834 /  -23.2%   worst SQQQ day -10.69% of NAV   lag-1 Sharpe 1.817
+== untouched 2001-10
+  SQQQ   0%:  17.0% / 0.904 /  -22.1%   worst SQQQ day +0.00% of NAV   lag-1 Sharpe 0.904
+  SQQQ  10%:  17.3% / 0.916 /  -22.1%   worst SQQQ day -1.24% of NAV   lag-1 Sharpe 0.912
+  SQQQ  20%:  17.6% / 0.924 /  -22.1%   worst SQQQ day -2.47% of NAV   lag-1 Sharpe 0.919
+  SQQQ  25%:  17.7% / 0.927 /  -22.1%   worst SQQQ day -3.09% of NAV   lag-1 Sharpe 0.921
+  SQQQ  30%:  17.9% / 0.929 /  -22.1%   worst SQQQ day -3.71% of NAV   lag-1 Sharpe 0.921
+  SQQQ  40%:  18.2% / 0.933 /  -22.1%   worst SQQQ day -4.94% of NAV   lag-1 Sharpe 0.923
+  SQQQ  50%:  18.4% / 0.931 /  -22.1%   worst SQQQ day -6.18% of NAV   lag-1 Sharpe 0.919
+  SQQQ  75%:  18.9% / 0.915 /  -23.1%   worst SQQQ day -9.27% of NAV   lag-1 Sharpe 0.900
+  SQQQ 100%:  19.9% / 0.908 /  -27.0%   worst SQQQ day -9.27% of NAV   lag-1 Sharpe 0.893

@@ -71,3 +71,21 @@ Matched controls equal the arm in every row: the sign is SQQQ's. **Reading:** th
 "Fast F anywhere in D/E/F" is a bear-market bet: big in 2001-10 (+0.099), negative since. The fresh-turn trigger is positive
 only at exactly 5 sessions (3 and 10 lose), so the union with breadth rests on a fitted window. The breadth gate alone remains
 the only robust SQQQ signal found.
+
+## Size of the breadth-gate SQQQ position (2026-12-18, owner "does higher percentage sqqq works?") — `size.py`, `size.log`
+CAGR / Sharpe / max DD (worst SQQQ day as % of NAV):
+| SQQQ | real 2015-26 | proxy 2010-26 | untouched 2001-10 |
+|---|---|---|---|
+| 0% | 51.7 / 2.106 / -16.8 | 44.8 / 1.764 / -20.1 | 17.0 / 0.904 / -22.1 |
+| 10% | 52.7 / 2.136 / -16.8 (-1.4) | 45.9 / 1.796 / -20.1 | 17.3 / 0.916 / -22.1 |
+| 20% | 53.9 / 2.157 / -16.8 (-2.9) | 47.1 / 1.823 / -20.1 | 17.6 / 0.924 / -22.1 |
+| 25% | 54.4 / 2.163 / -16.8 (-3.6) | 47.7 / 1.833 / -20.1 | 17.7 / 0.927 / -22.1 |
+| 30% | 55.0 / **2.165** / -16.8 (-4.3) | 48.2 / 1.840 / -20.1 | 17.9 / 0.929 / -22.1 |
+| 40% | 56.0 / 2.163 / -16.8 (-5.7) | 49.3 / 1.852 / -20.1 | 18.2 / **0.933** / -22.1 |
+| 50% | 57.0 / 2.150 / -17.5 (-7.1) | 50.4 / **1.854** / -20.1 | 18.4 / 0.931 / -22.1 |
+| 75% | 59.3 / 2.088 / -20.1 (-10.7) | 52.9 / 1.835 / -21.0 | 18.9 / 0.915 / -23.1 |
+| 100% | 61.0 / 2.070 / -22.2 (-10.7) | 54.8 / 1.834 / -23.2 | 19.9 / 0.908 / -27.0 |
+Lag-1 Sharpe tracks the same-day one within 0.01 up to 40%. Sharpe peaks at 30-50% and max DD is unchanged up to 40%; above 50%
+the drawdown deepens and Sharpe falls. The cost is single-day gap risk: the worst historical SQQQ day scales linearly (about -4%
+of NAV at 30%), and a +10% QQQ day on a gate day (none in this history; +7% happened on 2026-11-23, not a gate day) would cost
+about 9% of NAV at 30%. Any size from 10% to 40% is defensible; 20-25% takes most of the gain with a third of the 40% tail.
