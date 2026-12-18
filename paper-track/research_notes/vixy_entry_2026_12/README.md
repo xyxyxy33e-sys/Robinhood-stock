@@ -20,3 +20,24 @@ at 17 and below the max DD jumps to -20.5%, at 20 and above Sharpe falls and DD 
 but almost all of that is 2026 (+52.7% vs +42.8%): VIX closed 18.38 on 2 Dec 2026, which 18.5 would have caught and 18 missed
 before the mid-December VIX rise. That is one live month chosen in hindsight, not evidence. The 17 Nov sweep (before that month)
 had 18 as the local peak with 19 at -0.046. **Verdict: keep 18**; the rule is not fragile within about ±0.5-1 point.
+
+## Stepped entry (2026-12-18) — `step.py`, `step.log`
+
+Owner: "Look into stepping buy" (after moving the entry to 19). The 35% sleeve split into equal tranches, each with its own
+entry level and the live exit/fade/vol floor; built by averaging single-level weight paths (other legs identical).
+
+| arm | CAGR / Sharpe / max DD | 2021-now | days on | avg sleeve wt when on | trades/yr | 2022 | 2026 |
+|---|---|---|---|---|---|---|---|
+| 18 (one step) | 51.7% / 2.106 / -16.8% | 51.5 / 2.02 | 8.5% | 15.8% | 46.2 | +3.1% | +42.8% |
+| 19 (one step, live since 18 Dec) | 51.4% / 2.087 / -16.8% | 51.5 / 2.00 | 10.5% | 16.1% | 46.9 | +1.4% | +52.7% |
+| **1/2 at 19, 1/2 at 18** | **51.5% / 2.103 / -16.8%** | 51.4 / 2.02 | 11.2% | 13.6% | 47.3 | +2.1% | +47.6% |
+| 1/2 at 20, 1/2 at 18 | 51.3% / 2.098 / -18.0% | 51.5 / 2.02 | 14.4% | 12.2% | 47.9 | +7.6% | +45.1% |
+| 1/2 at 19, 1/2 at 17 | 50.4% / 2.074 / -18.7% | 49.4 / 1.97 | 11.2% | 11.4% | 47.0 | +2.1% | +42.1% |
+| 1/3 at 19, 18, 17 | 50.8% / 2.087 / -18.0% | 50.1 / 1.99 | 11.2% | 11.6% | 47.5 | +2.5% | +42.3% |
+| 1/3 at 20, 19, 18 | 51.3% / 2.098 / -17.6% | 51.5 / 2.02 | 15.1% | 11.5% | 48.7 | +5.5% | +47.5% |
+| 1/4 at 20, 19, 18, 17 | 50.9% / 2.089 / -18.3% | 50.5 / 2.00 | 15.1% | 10.0% | 49.0 | +4.9% | +43.5% |
+
+**Reading.** Nothing beats the single 18 step on Sharpe. Half at 19 / half at 18 gets almost all of it (2.103 vs 2.106, same
+max DD -16.8%) while catching half of the 19-only episodes (Mar 2022, Dec 2026) and paying the higher 19 price on only half
+the sleeve; cost about one more order a year. Any tranche at 17 adds the 17-and-below cliff (max DD -18..-19%). Wider ladders
+just dilute the sleeve. Best compromises: 18 alone, or 19/18 halves.
