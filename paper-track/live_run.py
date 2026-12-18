@@ -24,7 +24,7 @@ signal input (all numbers straight from the MCP tools; see RUNBOOK.md):
    "time": "15:51",                           # ET wall clock of the snapshot
    "quotes": {SYM: {"last": x, "bid": x, "ask": x,
                     "close": x, "close_date": "YYYY-MM-DD",   # official prior close
-                    "last_trade_date": "YYYY-MM-DD"}}         # for QQQ QQEW SPY TQQQ QLD XLU BOXX VIXY (SPMO core until 2026-11-19, VIXM until 2026-11-10)
+                    "last_trade_date": "YYYY-MM-DD"}}         # for QQQ QQEW SPY VTI TQQQ QLD BOXX VIXY SQQQ (XLU retired 2026-12-18)
    "vix": x,                                  # get_index_quotes VIX value
    "positions": {SYM: qty},                   # get_equity_positions quantity (0s may be omitted)
    "idle_cash": x, "total_value": x}          # get_portfolio cash / total_value
@@ -104,7 +104,8 @@ def brake_step(st, dd_live, nav_rows, boxx, share=RISK_BRAKE_SHARE):
         return dict(on=False, released=st['last']), 'off'
     return st, None
 LEGS8 = LEGS7[:6] + ('SQQQ',) + LEGS7[6:]                 # == state.LIVE_LEGS8: SQQQ on breadth-gated D days (2026-12-18)
-LEGS = LEGS8                                               # the live legs
+LEGS_NOW = tuple(l for l in LEGS8 if l != 'XLU')          # == state.LIVE_LEGS_NOW: XLU retired 2026-12-18 (owner)
+LEGS = LEGS_NOW                                            # the live legs
 LEGS5 = ('SPMO', 'TQQQ', 'QLD', 'XLU', 'BOXX')             # shadow tracks / old NAV
 SYMS = ('QQQ', 'QQEW') + tuple(l for l in LEGS if l not in ('QQQ', 'QQEW'))
 SYMS = SYMS + tuple(l for l in ('VIXM', 'SPMO') if l not in SYMS)   # legacy columns: VIXM (sleeve until 2026-11-10), SPMO (core until 2026-11-19; shadow tracks)
@@ -259,6 +260,11 @@ def weights8(r, vx):
     return S.to_live8(weights7(r, vx), S.sqqq_gate_active(r['state'], r['eff'], r.get('breadth_pct'), r['date']))
 
 
+def weights_live(r, vx):
+    """The live book from 2026-12-18: weights8 with the retired XLU slot removed (LEGS_NOW order)."""
+    return S.drop_xlu(weights8(r, vx))
+
+
 def to8(w):
     """A stored target in LEGS8 order: 6-leg (to 2026-11-10) and 7-leg (to 2026-12-17) run files padded with zeros."""
     w = to7(w)
@@ -367,7 +373,7 @@ def _draw_push(led, got, msg, tv, today):
 
 
 def _fmt_w(w, legs=None):
-    return ' / '.join(f'{l} {x * 100:.1f}%' for l, x in zip(legs if legs and len(legs) == len(w) else {8: LEGS8, 7: LEGS7}.get(len(w), LEGS6), w))
+    return ' / '.join(f'{l} {x * 100:.1f}%' for l, x in zip(legs if legs and len(legs) == len(w) else {8: LEGS8, 7: LEGS_NOW}.get(len(w), LEGS6), w))
 
 
 def _ser(x):
@@ -478,14 +484,15 @@ def cmd_signal(inp, write=True):
         if core_err:
             raise Guard(core_err)
         if extra:
-            raise Guard(f'positions outside the strategy legs: {extra} -- ask the owner (XLU/IAU dust is sold by '
+            raise Guard(f'positions outside the strategy legs: {extra} -- ask the owner (old dust such as XLU/IAU is not '
                         f'the band; anything else is not this strategy)')
         S.circuit_breaker_check(tv, implied)
         if os.path.exists(PAUSE_PATH):
             raise Guard(f'TRADING PAUSED by data/trading_paused.json ({json.load(open(PAUSE_PATH)).get("reason", "")}) '
                         f'-- the owner deletes the file to resume (RUNBOOK 0.8)')
-        w6 = weights8(r, vx)          # 8 legs from 2026-12-18 (name kept: the code below is leg-count agnostic)
-        S.validate_weights_live8(r['state'], *w6)
+        w8 = weights8(r, vx)          # 8 legs incl. the retired XLU slot, validated, then XLU dropped (7 live legs)
+        S.validate_weights_live8(r['state'], *w8)
+        w6 = S.drop_xlu(w8)           # name kept: the code below is leg-count agnostic
         brake_flip = None
         if RISK_BRAKE_ENABLED:
             bst = json.load(open(RISK_BRAKE_PATH)) if os.path.exists(RISK_BRAKE_PATH) else None
@@ -544,7 +551,7 @@ def cmd_signal(inp, write=True):
                             'arrival step by hand, then re-run')
             res = DP.reserve(plan, sess, today)
             h7 = DP.held_weights(values, idle, tv, res, with_vixm=True, with_qqq=True, core=core)
-            held = h7[:6] + (values.get('SQQQ', 0.0) / (tv - res),) + h7[6:]
+            held = h7[:3] + h7[4:6] + (values.get('SQQQ', 0.0) / (tv - res),) + h7[6:]   # no XLU
             lines.append(DP.summary_line(plan, sess, today))
         else:
             res = 0.0
@@ -552,7 +559,7 @@ def cmd_signal(inp, write=True):
             if inv <= 0:
                 raise Guard(f'margin repay hold ${hold_all:,.0f} >= account ${tv:,.0f}')
             held = tuple(values[s] / inv for s in legs[:-1]) + ((values['BOXX'] + idle - hold_all) / inv,)
-        w6_prev = weights8(rp, vx_prev)
+        w6_prev = weights_live(rp, vx_prev)
         changed = []
         if r['eff'] != rp['eff']:
             changed.append(f"effective state {rp['eff']}->{r['eff']}")
@@ -573,7 +580,8 @@ def cmd_signal(inp, write=True):
         vp, vp_prev = S.vix_panic_active(vx, r['date']), S.vix_panic_active(vx_prev, rp['date'])
         if vp != vp_prev:
             changed.append(f"VIX-panic QQQ {'in' if vp else 'out'}")
-        sq_on, sq_prev = w6[6] > 0, w6_prev[6] > 0          # the SQQQ actually targeted (either-or with the long legs)
+        si = list(LEGS).index('SQQQ')
+        sq_on, sq_prev = w6[si] > 0, w6_prev[si] > 0        # the SQQQ actually targeted (either-or with the long legs)
         if sq_on != sq_prev:
             changed.append(f"breadth-gate SQQQ {'in' if sq_on else 'out'}")
         if brake_flip:
@@ -584,7 +592,7 @@ def cmd_signal(inp, write=True):
             changed.append(f"margin repay: raise ${hold:,.0f} cash")
         if net_plan['hold'] and idle < hold_all:
             changed.append(f"margin netting: keep ${net_plan['hold']:,.0f} of the BOXX leg as cash")
-        do, drift, why = S.needs_rebalance(w_eff, held, bool(changed))
+        do, drift, why = S.needs_rebalance(w_eff, held, bool(changed), legs=tuple(l.lower() for l in legs))
         orders = plan_orders(w_eff, values, qty, q, tv - hold_all, res, legs=legs) if do else []
         sweep = {}
         if not do:
@@ -715,6 +723,9 @@ def _shadow_closes(closes, c, date):
     record input if given, else the closes cache, else Yahoo."""
     out = {}
     for s in LEGS5:
+        if s == 'XLU':                  # retired 2026-12-18: weight 0 in every shadow design, so a flat price is exact
+            out[s] = 1.0
+            continue
         v = closes.get(s) or c.get(s, {}).get(date)
         if v is None:
             try:
@@ -768,9 +779,9 @@ def cmd_record(inp):
         dts = sorted(qqq)
         rp = reading(dts, qqq, qqew, prev)
         vx = run['vixm_prev'] if run and run.get('vixm_prev') else S.vixm_unavailable('no run file')
-        w_prev = list(weights8(rp, vx))
+        w_prev = list(weights_live(rp, vx))
         out_lines.append(f'NAV weights for {prev} recomputed (no run file)')
-    pl = tuple((pr or {}).get('legs') or {8: LEGS8, 7: LEGS7, 6: LEGS6}.get(len(w_prev), LEGS))   # the run's own legs (core rotation 12-17, SQQQ 12-18)
+    pl = tuple((pr or {}).get('legs') or (LEGS if not pr else {8: LEGS8, 7: LEGS7, 6: LEGS6}.get(len(w_prev), LEGS)))   # the run's own legs
     rets = {s: closes[s] / c[s][prev] - 1 for s in pl if s in closes and c[s].get(prev)}
     miss = [s for s, w in zip(pl, w_prev) if w > 0 and s not in rets]
     if miss:

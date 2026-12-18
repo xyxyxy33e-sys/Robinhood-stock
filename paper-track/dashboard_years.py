@@ -48,26 +48,9 @@ def _history(sym):
 
 VC.history = _history
 
-# The research harness extends the real-panel price files from data/live_closes.csv, but not xlu_long_history.csv, which bounds
-# the proxy panel; when live_closes is ahead of the Yahoo files (the usual case at 16:10) the two panels end on different
-# days and the run fails. Extend xlu_long_history.csv from the same live XLU closes the real panel already uses.
-import csv
-import monte_carlo as MC
-_orig_load = MC._load
-_LC = list(csv.DictReader(open(os.path.join(DATA, 'live_closes.csv'))))
+import monte_carlo as MC  # noqa: F401
 
-
-def _load(name, dcol='d', ccol='c'):
-    out = _orig_load(name, dcol, ccol)
-    if name == 'xlu_long_history.csv':
-        last = max(out)
-        for row in _LC:
-            if row['date'] > last and row.get('XLU'):
-                out[row['date']] = float(row['XLU'])
-    return out
-
-
-MC._load = _load
+# (XLU extension patch removed 2026-12-18: XLU retired; monte_carlo.load_panel carries it flat past its file end)
 warnings.simplefilter('ignore')
 import harness_live as HL
 

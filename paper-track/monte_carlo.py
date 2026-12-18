@@ -141,8 +141,14 @@ def load_panel(kind):
     tb = _load('dgs3mo_full.csv', 'observation_date', 'DGS3MO')
     qqew = _load('QQEW_daily_ext.csv'); surv = _load('ndx_survivor_ew_daily.csv')
     xlu = _load('xlu_ohlc.csv') if kind == 'real' else _load('xlu_long_history.csv')
+    # XLU retired 2026-12-18 (owner): no longer refreshed; its weight is 0 in every design since 2026-09-19, so past its
+    # file end it is carried FLAT (0% return) and never truncates the panel. Studies of pre-2026-09-19 designs end earlier.
+    _xlu_end = max(xlu)
+    for d in qqq:
+        if d > _xlu_end:
+            xlu[d] = xlu[_xlu_end]
     # panel end = last date common to every price input used (truncation is allowed, silent substitution is not)
-    end = min(max(qqq), max(spy), max(qqew), max(xlu))
+    end = min(max(qqq), max(spy), max(qqew))
     if kind == 'real':
         spmo, tq, ql = _load('spmo_ohlc.csv'), _load('tqqq_ohlc.csv'), _load('qld_ohlc.csv')
         end = min(end, max(spmo), max(tq), max(ql))

@@ -835,7 +835,7 @@ def weight_drift(target, held):
 
 
 def needs_rebalance(target, held, regime_changed, band=REBALANCE_DRIFT_BAND,
-                    zero_leg_eps=ZERO_LEG_EPS):
+                    zero_leg_eps=ZERO_LEG_EPS, legs=None):
     """Should a trigger rebalance right now?
 
     Rebalance if the regime changed (ALWAYS -- a state transition is never
@@ -856,7 +856,7 @@ def needs_rebalance(target, held, regime_changed, band=REBALANCE_DRIFT_BAND,
         stubs = [i for i, (t, h) in enumerate(zip(target, held))
                  if t == 0.0 and h > zero_leg_eps]
         if stubs:
-            legs = {8: LIVE_LEGS8, 7: LIVE_LEGS7, 6: LIVE_LEGS}.get(len(target), TARGET_WEIGHT_LEGS)
+            legs = legs or {8: LIVE_LEGS8, 7: LIVE_LEGS7, 6: LIVE_LEGS}.get(len(target), TARGET_WEIGHT_LEGS)
             names = ', '.join(f'{legs[i]} {held[i]*100:.2f}%' for i in stubs)
             return True, drift, (f'zero-target leg held: {names} '
                                  f'(drift {drift*100:.1f}% was within band)')
@@ -2114,6 +2114,20 @@ def to_live8(w7, sqqq_on):
     longs = max(core, tqqq, qld, xlu, qqq) > 1e-9
     s = min(SQQQ_GATE_SHARE, max(cash, 0.0)) if sqqq_on and not longs else 0.0
     return (core, tqqq, qld, xlu, vixm, qqq, s, cash - s)
+
+
+# XLU RETIRED -- owner 2026-12-18 ("Delete everything relate to xlu"). XLU's target has been 0 in every state since
+# 2026-09-19 (E -> 100% BOXX). The live book drops the slot: LIVE_LEGS_NOW is LIVE_LEGS8 without 'xlu', and
+# drop_xlu() removes it after the 8-leg validator has run (it refuses a non-zero XLU weight). The internal weight
+# functions keep their historical tuple shapes so every research study still reproduces.
+LIVE_LEGS_NOW = ('core', 'tqqq', 'qld', 'vixm', 'qqq', 'sqqq', 'cash')
+
+
+def drop_xlu(w8, tol=1e-9):
+    """8-leg live target (LIVE_LEGS8) -> the 7-leg book without XLU (LIVE_LEGS_NOW)."""
+    if abs(w8[3]) > tol:
+        raise WeightSanityError(f"XLU weight {w8[3]!r} is non-zero but XLU is retired (2026-12-18)")
+    return tuple(w8[:3]) + tuple(w8[4:])
 
 
 def validate_weights_live8(state, core, tqqq, qld, xlu, vixm, qqq, sqqq, cash, tol=0.005):

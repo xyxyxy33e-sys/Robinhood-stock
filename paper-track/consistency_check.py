@@ -1417,7 +1417,8 @@ def check_deep_e():
     else:
         raise AssertionError("validate_weights_live7 accepted QQQ above 75% of the cash leg (deep-E 50% + VIX-panic 25%)")
     assert L.LEGS7 == ('SPY', 'TQQQ', 'QLD', 'XLU', 'VIXY', 'QQQ', 'BOXX') and S.CORE_INSTRUMENT == 'SPY'  # core SPY from 2026-11-20 (owner)
-    assert L.LEGS == L.LEGS8 == ('SPY', 'TQQQ', 'QLD', 'XLU', 'VIXY', 'QQQ', 'SQQQ', 'BOXX')   # SQQQ leg from 2026-12-18
+    assert L.LEGS8 == ('SPY', 'TQQQ', 'QLD', 'XLU', 'VIXY', 'QQQ', 'SQQQ', 'BOXX')   # SQQQ leg from 2026-12-18
+    assert L.LEGS == L.LEGS_NOW == ('SPY', 'TQQQ', 'QLD', 'VIXY', 'QQQ', 'SQQQ', 'BOXX') and 'XLU' not in L.SYMS   # XLU retired 2026-12-18
     assert 'SPMO' in L.SYMS, 'legacy SPMO closes column kept for the shadow tracks'
     assert 'VIXM' in L.SYMS, "keep the VIXM closes column (sleeve until 2026-11-10)"
     assert L.to7([0.1, 0.2, 0.3, 0.0, 0.25, 0.15]) == [0.1, 0.2, 0.3, 0.0, 0.25, 0.0, 0.15], "old 6-leg run files"
@@ -1637,6 +1638,13 @@ def check_sqqq_gate():
     assert {x['symbol'] for x in o if x['side'] == 'sell'} == {'BOXX'} and {x['symbol'] for x in o if x['side'] == 'buy'} == {'SQQQ'}
     do, _, why = S.needs_rebalance((0, 0, 0, 0, 0, 0, 0, 1.0), (0, 0, 0, 0, 0, 0, 0.02, 0.98), False)
     assert do and 'sqqq' in why, 'a leftover SQQQ stub is sold'
+    assert S.drop_xlu((0.4, 0.1, 0, 0, 0, 0, 0, 0.5)) == (0.4, 0.1, 0, 0, 0, 0, 0.5)
+    try:
+        S.drop_xlu((0.4, 0, 0, 0.1, 0, 0, 0, 0.5))
+    except S.WeightSanityError:
+        pass
+    else:
+        raise AssertionError('drop_xlu accepted a non-zero XLU weight')
     print("OK: SQQQ gate -- 25% of the account from cash on breadth-gated D days (macro D, effective D, pct < 0.20) from "
           "2026-12-18; never in E/F or when the fast overlay lifts D; 8-leg targets/orders/stub-sale; old run files padded")
 

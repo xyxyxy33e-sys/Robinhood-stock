@@ -29,10 +29,8 @@ YAHOO_FILES = {
     'spmo_ohlc.csv':         ('SPMO', ['d', 'o', 'h', 'l', 'c']),
     'tqqq_ohlc.csv':         ('TQQQ', ['d', 'o', 'h', 'l', 'c']),
     'qld_ohlc.csv':          ('QLD',  ['d', 'o', 'h', 'l', 'c']),
-    'xlu_ohlc.csv':          ('XLU',  ['d', 'o', 'h', 'l', 'c']),
     'QQEW_daily_ext.csv':    ('QQEW', ['d', 'c']),
     'spy_long_history.csv':  ('SPY',  ['d', 'c']),
-    'xlu_long_history.csv':  ('XLU',  ['d', 'c']),
     'vixm_daily.csv':        ('VIXM', ['d', 'c']),
 }
 FRED_FILES = {   # file -> FRED series id

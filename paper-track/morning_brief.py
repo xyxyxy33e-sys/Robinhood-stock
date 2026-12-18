@@ -30,7 +30,7 @@ NAMES = L.LEGS
 
 
 def _target(r, vx):
-    return tuple(round(float(x), 4) for x in L.weights8(r, vx))
+    return tuple(round(float(x), 4) for x in L.weights_live(r, vx))
 
 
 def _desc(w):

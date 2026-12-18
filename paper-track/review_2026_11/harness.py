@@ -24,7 +24,7 @@ import monte_carlo as MC, state as S, vol_curve as VC
 
 LC = list(csv.DictReader(open(os.path.join(MC.DATA, 'live_closes.csv'))))
 EXT = {'qqq_long_history.csv': 'QQQ', 'QQEW_daily_ext.csv': 'QQEW', 'spmo_ohlc.csv': 'SPMO', 'tqqq_ohlc.csv': 'TQQQ',
-       'qld_ohlc.csv': 'QLD', 'xlu_ohlc.csv': 'XLU', 'vixm_daily.csv': 'VIXM'}
+       'qld_ohlc.csv': 'QLD', 'vixm_daily.csv': 'VIXM'}   # XLU retired 2026-12-18 (carried flat by load_panel)
 _orig = MC._load
 def _load(name, dcol='d', ccol='c'):
     out = _orig(name, dcol, ccol)
