@@ -1780,7 +1780,12 @@ CORE_INSTRUMENT = 'SPY'
 # Core rotation for wash sales (owner 2026-12-16, "build the SPY/VTI rotation"; core_rotation.py): from this session
 # the core OPENS in the first of CORE_CANDIDATES with no loss sale in the last WASH_WINDOW_DAYS calendar days, and stays
 # in that ticker while held. CORE_INSTRUMENT stays the leg's default name (SPY) everywhere else.
-CORE_CANDIDATES = ('SPY', 'VTI')
+CORE_PRIMARY = ('SPY', 'VTI')
+# Ranked backups (owner 2026-12-18, "rank these as backup"; research_notes/core_2026_12/README.md): used only when SPY and
+# VTI are both blocked. Order: a third index family first (IWB Russell 1000), then Dow Jones (SCHX), CRSP Large Cap (VV),
+# VONE (same index as IWB), ITOT (S&P family), SCHB (near-identical to VTI). All ~51% / 2.09 / -16.8% as the core.
+CORE_BACKUPS = ('IWB', 'SCHX', 'VV', 'VONE', 'ITOT', 'SCHB')
+CORE_CANDIDATES = CORE_PRIMARY + CORE_BACKUPS
 CORE_ROTATION_FROM_SESSION = '2026-12-17'
 WASH_WINDOW_DAYS = 30
 VIXM_ENTRY_VIX = 18.0         # 2026-12-18: owner tried 19 ("Do 19") and went back the same day ("back to 18"); research_notes/vixy_entry_2026_12

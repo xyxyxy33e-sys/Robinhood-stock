@@ -1582,7 +1582,10 @@ def check_core_rotation():
     the core opens in the first candidate with no loss sale inside 30 days, stays in a held ticker, never holds both;
     the 7-leg plumbing (targets, held, orders, sweep) follows the run's core ticker."""
     import state as S, live_run as L, deposit_plan as DP, cash_sweep as CS, core_rotation as CR
-    assert S.CORE_CANDIDATES == ('SPY', 'VTI') and S.CORE_CANDIDATES[0] == S.CORE_INSTRUMENT
+    assert S.CORE_PRIMARY == ('SPY', 'VTI') and S.CORE_CANDIDATES[0] == S.CORE_INSTRUMENT
+    assert S.CORE_CANDIDATES == ('SPY', 'VTI', 'IWB', 'SCHX', 'VV', 'VONE', 'ITOT', 'SCHB')
+    assert L.quote_list('2027-01-15', {'SPY': 1}) == list(L.QUOTE_BASE) and 'IWB' not in L.QUOTE_BASE
+    assert L.quote_list('2027-01-15', {'VTI': 1})[-1] in S.CORE_BACKUPS
     assert S.CORE_ROTATION_FROM_SESSION == '2026-12-17' and S.WASH_WINDOW_DAYS == 30
     CR._test()
     assert 'VTI' in L.SYMS and 'VTI' in CS.FIELDS

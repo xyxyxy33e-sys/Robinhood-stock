@@ -3,7 +3,7 @@
 The core leg (state.CORE_INSTRUMENT, SPY) is often sold at a loss and bought back within 30 days: in the
 2015-2026 backtest 24 of 50 full exits were losses and 21 of those were re-bought inside 30 days, so the loss
 was washed (deferred into the new lot). From state.CORE_ROTATION_FROM_SESSION the core OPENS (from zero) in
-the first ticker of state.CORE_CANDIDATES (SPY, then VTI) that has had no loss sale in the last
+the first ticker of state.CORE_CANDIDATES (SPY, then VTI, then the ranked backups IWB SCHX VV VONE ITOT SCHB) that has had no loss sale in the last
 state.WASH_WINDOW_DAYS calendar days. VTI tracks a different index (CRSP US Total Market) from SPY (S&P 500),
 the safer footing on "substantially identical" than VOO/SPYM (same index). Research: core_2026_12/ (VTI as the core
 50.6% / 2.078 / -16.8% vs SPY 50.6% / 2.085 / -16.7%, 2015-11..2026-12).
@@ -89,6 +89,31 @@ def choose(positions, today, led=None):
                f'{s} (oldest, {last_loss(led, s, today)}) is used and the buy washes that loss')
 
 
+def quote_extras(today, led=None, positions=None):
+    """Backup tickers the runs must quote today (owner 2026-12-18: "when vti is active, bring it to quote list").
+    Empty while the core lives in SPY. Once the rotation is active -- SPY inside a wash window, VTI (or a backup)
+    held, or the last core open was not SPY -- the held backup (if any) plus the first ranked backup that is not
+    blocked are quoted, so its closes build up before it is ever needed. If every backup is blocked, the one
+    choose() would use is quoted."""
+    led = load() if led is None else led
+    positions = positions or {}
+    if today < S.CORE_ROTATION_FROM_SESSION:
+        return []
+    held = [s for s in S.CORE_CANDIDATES if float(positions.get(s, 0.0) or 0.0) > 0]
+    opens = sorted(led.get('opens', []), key=lambda x: x['date'])
+    last_open = opens[-1]['symbol'] if opens else S.CORE_INSTRUMENT
+    active = (blocked_until(led, 'SPY', today) is not None or last_open != 'SPY'
+              or any(s != 'SPY' for s in held))
+    if not active:
+        return []
+    out = [s for s in held if s in S.CORE_BACKUPS]
+    nxt = next((s for s in S.CORE_BACKUPS if s not in out and blocked_until(led, s, today) is None), None)
+    if nxt is None:
+        c = choose({}, today, led)[0]
+        nxt = c if c in S.CORE_BACKUPS and c not in out else None
+    return out + ([nxt] if nxt else [])
+
+
 def record_sales(led, date, realized):
     """realized: [{"symbol", "realized_gain"}] for today's sells (get_pnl_trade_history span 'day').
     Adds one loss row per core candidate with a net loss today. Idempotent per (date, symbol)."""
@@ -127,7 +152,10 @@ def _test():
     assert choose({'SPY': 1}, t, l1)[0] == 'SPY' and 'wash' in choose({'SPY': 1}, t, l1)[1]
     l2 = record_sales(l1, '2027-01-10', [dict(symbol='VTI', realized_gain=-5)])
     s, n = choose({}, t, l2)
-    assert s == 'SPY' and 'washes' in n, (s, n)              # both blocked: the older loss (SPY) is used
+    assert s == 'IWB' and 'VTI loss sale' in n, (s, n)       # SPY and VTI blocked: the first ranked backup
+    la = record_sales(l2, '2027-01-11', [dict(symbol=x, realized_gain=-1) for x in S.CORE_BACKUPS])
+    s, n = choose({}, t, la)
+    assert s == 'SPY' and 'washes' in n, (s, n)              # all blocked: the oldest loss (SPY) is used
     g = record_sales(dict(loss_sales=[], opens=[]), '2027-01-05', [dict(symbol='SPY', realized_gain=7)])
     assert g['loss_sales'] == [] and choose({}, t, g)[0] == 'SPY'
     again = record_sales(l1, '2027-01-05', [dict(symbol='SPY', realized_gain=-40)])
@@ -138,6 +166,20 @@ def _test():
     except ValueError:
         pass
     assert choose({}, '2026-12-01', l2) == (S.CORE_INSTRUMENT, '')   # before the rotation goes live
+    # ranked backups: SPY and VTI both blocked -> IWB opens; IWB blocked too -> SCHX
+    l3 = record_sales(l1, '2027-01-12', [dict(symbol='VTI', realized_gain=-5)])
+    assert choose({}, t, l3)[0] == 'IWB'
+    l4 = record_sales(l3, '2027-01-13', [dict(symbol='IWB', realized_gain=-5)])
+    assert choose({}, t, l4)[0] == 'SCHX'
+    assert choose({'IWB': 2}, t, l4)[0] == 'IWB'
+    # quote extras: none while the core lives in SPY; the next backup once VTI is in use
+    assert quote_extras(t, e, {}) == [] and quote_extras(t, e, {'SPY': 1}) == []
+    assert quote_extras(t, e, {'VTI': 1}) == ['IWB']
+    assert quote_extras(t, l1, {}) == ['IWB']                          # SPY inside a wash window
+    assert quote_extras(t, dict(loss_sales=[], opens=[dict(date='2027-01-02', symbol='VTI', why='')]), {}) == ['IWB']
+    assert quote_extras(t, l4, {'IWB': 2}) == ['IWB', 'SCHX']
+    assert quote_extras(t, l4, {}) == ['SCHX']
+    assert quote_extras('2026-12-01', l4, {'VTI': 1}) == []
     return 'core_rotation self-test ok'
 
 

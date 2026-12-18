@@ -110,7 +110,8 @@ LEGS = LEGS_NOW                                            # the live legs
 LEGS5 = ('SPMO', 'TQQQ', 'QLD', 'XLU', 'BOXX')             # shadow tracks / old NAV
 SYMS = ('QQQ', 'QQEW') + tuple(l for l in LEGS if l not in ('QQQ', 'QQEW'))
 SYMS = SYMS + tuple(l for l in ('VIXM', 'SPMO') if l not in SYMS)   # legacy columns: VIXM (sleeve until 2026-11-10), SPMO (core until 2026-11-19; shadow tracks)
-SYMS = SYMS + tuple(l for l in S.CORE_CANDIDATES if l not in SYMS)  # core rotation (2026-12-17): VTI alongside SPY
+SYMS = SYMS + tuple(l for l in S.CORE_CANDIDATES if l not in SYMS)  # core rotation (2026-12-17): VTI alongside SPY; ranked backups (2026-12-18) quoted only when active
+QUOTE_BASE = ('QQQ', 'QQEW') + tuple(l for l in LEGS if l not in ('QQQ', 'QQEW')) + ('VTI',)
 # Funding-policy triggers (drawdown tiers, D/E/F -> A/B/C turn) and their margin draws:
 # OFF from 2026-10-19 (owner: "remove the funding trigger"). The drawdown log still
 # records the tiers (drawdown_tracker); nothing is pushed and nothing is borrowed.
@@ -162,6 +163,8 @@ def ensure_history(c, prev_session, notes):
     for s in SYMS:
         if prev_session in c[s]:
             continue
+        if s in S.CORE_BACKUPS and not c[s]:
+            continue           # a backup core ticker is gap-filled only once it has been quoted (core_rotation.quote_extras)
         try:
             y = _yahoo(s)
             n = 0
@@ -456,8 +459,8 @@ def cmd_signal(inp, write=True):
     except ValueError as e:
         core, core_note, core_err = S.CORE_INSTRUMENT, '', str(e)
     if core not in q:
-        core_err = core_err or (f"no {core} quote in the input: the quotes must include "
-                                f"{' and '.join(S.CORE_CANDIDATES)} (RUNBOOK 1.1)")
+        core_err = core_err or (f"no {core} quote in the input: the quotes must include the list "
+                                f"`live_run.py quotes` prints ({core} among them) (RUNBOOK 1.1)")
         core = S.CORE_INSTRUMENT
     legs = (core,) + tuple(LEGS[1:])
     if core_note:
@@ -904,6 +907,23 @@ def cmd_status(date=None):
     return 0
 
 
+def quote_list(today=None, positions=None):
+    """Symbols the runs quote today: the base list, plus ranked backup core tickers once the rotation is active."""
+    today = today or datetime.date.today().isoformat()
+    if positions is None:
+        runs = sorted(f for f in os.listdir(os.path.join(ROOT, 'data', 'runs', 'in'))
+                      if f[:10] <= today and f.endswith('.json') and len(f) == 15)
+        positions = json.load(open(os.path.join(ROOT, 'data', 'runs', 'in', runs[-1]))).get('positions', {}) if runs else {}
+    return list(QUOTE_BASE) + [s for s in CR.quote_extras(today, positions=positions) if s not in QUOTE_BASE]
+
+
+def cmd_quotes(date=None):
+    """Print the quote symbols for today's runs (RUNBOOK 1.1, 5.1): QQQ QQEW SPY TQQQ QLD VIXY SQQQ BOXX VTI,
+    plus a ranked backup core ticker while VTI (or a backup) is in use."""
+    print('QUOTES: ' + ' '.join(quote_list(date)))
+    return 0
+
+
 def cmd_preflight(now=None):
     """Run FIRST, before writing data/runs/in/<today>.json (owner 2026-11-30). On an early-close date the
     regular 15:50 run fires after the 13:00 close; writing its input would overwrite the 12:50 run's input
@@ -920,6 +940,7 @@ def cmd_preflight(now=None):
               f'(data/runs/in/{today}.json holds the 12:50 run\'s input).')
         return 3
     print(f'preflight ok: {today} {hm} ET')
+    print('QUOTES: ' + ' '.join(quote_list(today)))
     return 0
 
 
@@ -1057,11 +1078,13 @@ def cmd_final_sweep(buying_power, date=None):
 def main(argv):
     os.chdir(ROOT)                # tracker logs use repo-relative paths
     if len(argv) < 2 or argv[1] not in ('signal', 'check', 'record', 'status', 'draw-orders', 'preflight', 'fit-buys',
-                                        'final-sweep', 'reprice'):
+                                        'final-sweep', 'reprice', 'quotes'):
         print(__doc__)
         return 1
     if argv[1] == 'preflight':
         return cmd_preflight()
+    if argv[1] == 'quotes':
+        return cmd_quotes(argv[2] if len(argv) > 2 else None)
     if argv[1] == 'final-sweep':
         return cmd_final_sweep(float(argv[2]), argv[3] if len(argv) > 3 else None)
     if argv[1] == 'fit-buys':

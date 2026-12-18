@@ -36,10 +36,10 @@ Account `576391551` only. Everything below is US/Eastern.
 1.0 **Preflight, before anything else** (owner 2026-11-30): run `python3 paper-track/live_run.py preflight`.
 Exit **3** = market closed (a weekend, or the regular 15:50 run on an early-close day after the 13:00 close):
 stop at once, fetch nothing and **write nothing** — on an early-close day `data/runs/in/<today>.json` holds the
-12:50 run's input and must not be overwritten. Exit 0: carry on with 1.1. (Holidays still exit 3 at 1.3.)
+12:50 run's input and must not be overwritten. Exit 0: carry on with 1.1; its `QUOTES:` line is the symbol list for 1.1. (Holidays still exit 3 at 1.3.)
 
 1.1 **Fetch** (four calls, nothing else):
-- `get_equity_quotes` for `QQQ QQEW SPY VTI TQQQ QLD BOXX VIXY SQQQ` (XLU retired 2026-12-18: no quote, no close) (the core trades SPY from 2026-11-20, SPMO before, and rotates to VTI for wash sales from 2026-12-17, see 2.3b-core; the volatility sleeve trades VIXY from 2026-11-11, VIXM before)
+- `get_equity_quotes` for the symbols on preflight's `QUOTES:` line (`live_run.py quotes` prints the same list): normally `QQQ QQEW SPY TQQQ QLD VIXY SQQQ BOXX VTI`, plus one ranked backup core ticker (IWB, then SCHX VV VONE ITOT SCHB) once the rotation is active -- VTI or a backup held, SPY inside a wash window, or the last core open not SPY (owner 2026-12-18). A held backup is quoted too. (XLU retired 2026-12-18: no quote, no close) (the core trades SPY from 2026-11-20, SPMO before, and rotates to VTI for wash sales from 2026-12-17, see 2.3b-core; the volatility sleeve trades VIXY from 2026-11-11, VIXM before)
 - `get_index_quotes` for VIX, id `3b912aa2-88f9-4682-8ae3-e39520bdf4db`
 - `get_equity_positions` and `get_portfolio` for `576391551`
 - `get_equity_historicals` for `["QQQ"]`, interval `30minute`, start_time `<today>T14:30:00Z` (regular session):
@@ -111,9 +111,9 @@ Only after the orders are placed: one short line to the session ("traded / no tr
 
 2.3 **Record.** Write `data/runs/in/<today>-record.json`:
 ```json
-{"date": "<today>", "closes": {"<SYM>": <last_trade_price now, for all 9: QQQ QQEW SPY VTI TQQQ QLD BOXX VIXY SQQQ, plus SPMO for the shadow tracks>},
+{"date": "<today>", "closes": {"<SYM>": <last_trade_price now, for every symbol `live_run.py quotes` prints (QQQ QQEW SPY TQQQ QLD VIXY SQQQ BOXX VTI, plus any backup core ticker), plus SPMO for the shadow tracks>},
  "fills": [{"symbol": "...", "side": "buy|sell", "quantity": <cumulative_quantity>, "price": <average_price>}],
- "realized": [{"symbol": "SPY|VTI", "realized_gain": <realized_gain>}],
+ "realized": [{"symbol": "SPY|VTI|<backup>", "realized_gain": <realized_gain>}],
  "session_lag": 0, "total_value": <get_portfolio total_value>}
 ```
 - `realized` (core rotation, from 2026-12-17): on a day with any SPY or VTI sell, one row per such trade from
@@ -141,6 +141,11 @@ orders name it; place them as printed. Loss sales are logged in `data/core_rotat
 Wash sales count across all the owner's accounts: VTI must not be traded elsewhere. The Public strategy's rotation
 sleeve traded VTI until 2026-12-17, when the owner swapped it for DVY ("dvy for vti"); its last VTI sales (2026-12-01)
 were gains, so nothing is open.
+**Ranked backups (owner 2026-12-18, "rank these as backup").** If SPY and VTI are both inside a wash window the core opens
+in the first clear backup, in order IWB (Russell 1000), SCHX (Dow Jones US Large-Cap), VV (CRSP Large Cap), VONE
+(Russell 1000), ITOT (S&P Total Market), SCHB (Dow Jones US Broad); all ~51% / 2.09 / -16.8% as the core
+(research_notes/core_2026_12). Only if every one is blocked is the oldest loss reused. A backup is quoted only once the
+rotation is active (1.1). None of these may be traded in the owner's other accounts.
 
 2.3a **Core is SPY (owner 2026-11-19, from the 2026-11-20 run).** The core leg (`state.CORE_INSTRUMENT`) is SPY.
 Any SPMO left in this account is outside the strategy: `live_run.py` raises the positions guard. Never buy SPMO here:
@@ -287,7 +292,7 @@ This is not a strategy review and changes nothing.
 ## 5. Morning brief — about 10:00, Mon–Fri (owner 2026-11-19)
 
 Read-only. Never place, modify or cancel an order, and write nothing under `data/`.
-5.1 **Fetch** the first three calls of 1.1 (quotes for all 9, SPY, VTI and SQQQ among them, plus SPMO, VIX, positions/portfolio for `576391551`),
+5.1 **Fetch** the first three calls of 1.1 (quotes for the list `python3 paper-track/live_run.py quotes` prints, plus SPMO, VIX, positions/portfolio for `576391551`),
     and `get_index_quotes` with symbols `["SPX"]` for the S&P 500 level. The S&P 500 is reported only, not used by the rules.
     If QQQ's last trade is not today: market closed, stop, no push.
 5.2 **Write** the 1.2 JSON (with `"time"`, SPY in `quotes`, `"spx": <SPX value>`, no `qqq_high` needed) to `/tmp/morning_<today>.json`, not `data/`.
