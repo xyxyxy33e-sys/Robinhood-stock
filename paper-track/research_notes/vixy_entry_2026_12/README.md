@@ -41,3 +41,18 @@ entry level and the live exit/fade/vol floor; built by averaging single-level we
 max DD -16.8%) while catching half of the 19-only episodes (Mar 2022, Dec 2026) and paying the higher 19 price on only half
 the sleeve; cost about one more order a year. Any tranche at 17 adds the 17-and-below cliff (max DD -18..-19%). Wider ladders
 just dilute the sleeve. Best compromises: 18 alone, or 19/18 halves.
+
+### High first tranche, second at 18 (`step2.py`, `step2.log`; owner: "one at 20 or 23, then second one at 18")
+| arm | CAGR / Sharpe / max DD | days on | trades/yr | 2022 |
+|---|---|---|---|---|
+| 18 | 51.7% / 2.106 / -16.8% | 8.5% | 46.2 | +3.1% |
+| 1/2 at 19, 1/2 at 18 | 51.5% / 2.103 / -16.8% | 11.2% | 47.3 | +2.1% |
+| 1/2 at 20, 1/2 at 18 | 51.3% / 2.098 / -18.0% | 14.4% | 47.9 | +7.6% |
+| 1/2 at 21, 1/2 at 18 | 51.1% / 2.092 / -18.1% | 15.7% | 48.4 | +7.3% |
+| 1/2 at 22, 1/2 at 18 | 49.5% / 2.036 / -19.0% | 17.9% | 49.3 | +5.4% |
+| 1/2 at 23, 1/2 at 18 | 49.0% / 2.022 / -19.0% | 19.1% | 49.1 | +4.1% |
+| 1/2 at 25, 1/2 at 18 | 48.8% / 2.012 / -19.0% | 19.2% | 49.0 | +1.7% |
+| 1/3 at 20, 2/3 at 18 | 51.4% / 2.105 / -17.6% | 14.4% | 47.9 | +6.2% |
+| 1/3 at 23, 2/3 at 18 | 49.9% / 2.055 / -18.2% | 19.1% | 49.2 | +3.9% |
+A first tranche at 20-21 is near-neutral on Sharpe, helps 2022 (+7.6% vs +3.1%) but deepens max DD by about 1 pp; at 22 and
+above it clearly hurts (Sharpe -0.07..-0.09, DD -19%, 2020 -8..-11 pp): VIXY bought with VIX already 22+ is bought into decay.
