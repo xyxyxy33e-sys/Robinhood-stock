@@ -53,3 +53,21 @@ pct < 0.15 is similar but loses half its edge with a one-session lag on real. Ab
 **Verdict:** the breadth-only version is the first SQQQ rule here that is positive in every window, at every size, late by a
 session and at 10x costs, with no deeper drawdown. The edge is small (about +0.3..+1 pp a year at 10%) and largest in the era
 the gate was tuned on. Reasonable to paper-track; small enough that going live is a judgment call, not a clear win.
+
+## The fast read as the SQQQ trigger (2026-12-18, owner "What about fast read as indicators") — `fast.py`, `fast2.py`
+SQQQ 10% funded from BOXX then pro-rata from other legs, each arm against a matched T-bill control (so the gain is SQQQ's, not
+"holding less"). dSharpe vs live, real 2015-26 | proxy 2010-26 | untouched 2001-10 (max DD change pp):
+| trigger | real | proxy | 2001-10 |
+|---|---|---|---|
+| macro D, fast F | +0.009 | +0.008 | -0.018 |
+| macro D, fast E or F | +0.006 | -0.001 | -0.046 |
+| macro E, fast F | -0.022 | -0.034 | -0.003 |
+| macro D/E/F, fast F | -0.007 | -0.039 | +0.099 (+2.4) |
+| fast turned F within 3 / 5 / 10 sessions | -0.025 / +0.020 / -0.001 | -0.015 / +0.007 / -0.020 | -0.003 / +0.023 / +0.062 |
+| breadth gate AND fast F | +0.004 | +0.004 | +0.011 |
+| **breadth gate (reference)** | **+0.030** | **+0.032** | **+0.012** |
+| breadth gate OR fast turned F (5d) | +0.046 | +0.035 | +0.023 |
+Matched controls equal the arm in every row: the sign is SQQQ's. **Reading:** the fast read is not a usable SQQQ trigger.
+"Fast F anywhere in D/E/F" is a bear-market bet: big in 2001-10 (+0.099), negative since. The fresh-turn trigger is positive
+only at exactly 5 sessions (3 and 10 lose), so the union with breadth rests on a fitted window. The breadth gate alone remains
+the only robust SQQQ signal found.
