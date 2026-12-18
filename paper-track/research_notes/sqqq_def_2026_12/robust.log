@@ -1,0 +1,24 @@
+
+== D gated (gate on)
+real h5%                                     arm  52.5% / 2.127 / -16.5%  live  51.7% / 2.106 / -16.8%  dSh +0.021  days on 3.5%
+real h10%                                    arm  53.4% / 2.144 / -16.6%  live  51.7% / 2.106 / -16.8%  dSh +0.038  days on 3.5%
+real h15%                                    arm  54.3% / 2.156 / -16.8%  live  51.7% / 2.106 / -16.8%  dSh +0.050  days on 3.5%
+real h10% lag 1                              arm  53.2% / 2.143 / -16.9%  live  51.7% / 2.106 / -16.8%  dSh +0.038  days on 3.5%
+real h10% 20bp                               arm  45.4% / 1.890 / -17.7%  live  43.9% / 1.854 / -18.2%  dSh +0.037  days on 3.5%
+proxy 2010- h10%                             arm  46.2% / 1.798 / -20.1%  live  44.8% / 1.764 / -20.1%  dSh +0.034  days on 3.8%
+proxy 2010- h10% lag 1                       arm  46.2% / 1.802 / -20.1%  live  44.8% / 1.764 / -20.1%  dSh +0.038  days on 3.8%
+UNTOUCHED 2001-2010 h10% (synthetic SQQQ)    arm  16.8% / 0.895 / -22.1%  live  17.0% / 0.904 / -22.1%  dSh -0.009  days on 5.0%
+spells 37, sum of daily return difference +13.09 pp; positive spells 20/37
+largest: 2026-11-02 (5d) +1.86, 2022-01-06 (11d) +1.80, 2018-10-09 (4d) +1.63, 2018-11-08 (4d) +1.61, 2025-03-04 (6d) +1.46, 2018-10-19 (5d) +1.37
+
+== F, 200d gap -5..-12% (not oversold)
+real h5%                                     arm  52.4% / 2.132 / -16.8%  live  51.7% / 2.106 / -16.8%  dSh +0.026  days on 2.6%
+real h10%                                    arm  53.0% / 2.154 / -16.8%  live  51.7% / 2.106 / -16.8%  dSh +0.048  days on 2.6%
+real h15%                                    arm  53.8% / 2.176 / -16.8%  live  51.7% / 2.106 / -16.8%  dSh +0.071  days on 2.6%
+real h10% lag 1                              arm  52.3% / 2.133 / -16.8%  live  51.7% / 2.106 / -16.8%  dSh +0.027  days on 2.5%
+real h10% 20bp                               arm  45.0% / 1.897 / -18.2%  live  43.9% / 1.854 / -18.2%  dSh +0.044  days on 2.6%
+proxy 2010- h10%                             arm  45.3% / 1.781 / -19.8%  live  44.8% / 1.764 / -20.1%  dSh +0.018  days on 2.0%
+proxy 2010- h10% lag 1                       arm  44.8% / 1.766 / -19.9%  live  44.8% / 1.764 / -20.1%  dSh +0.002  days on 2.0%
+UNTOUCHED 2001-2010 h10% (synthetic SQQQ)    arm  17.7% / 0.937 / -18.6%  live  17.0% / 0.904 / -22.1%  dSh +0.033  days on 6.1%
+spells 20, sum of daily return difference +9.80 pp; positive spells 12/20
+largest: 2018-12-17 (6d) +2.84, 2022-04-12 (11d) +2.09, 2025-04-15 (5d) +1.74, 2022-03-02 (6d) +1.69, 2022-03-10 (4d) +1.63, 2022-05-05 (2d) +1.50
