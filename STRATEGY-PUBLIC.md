@@ -1,5 +1,14 @@
 # Public.com taxable account (5OG87042) — trend + rotation strategy
 
+> **RETIRED 2026-12-18.** Owner: "sell the holdings and retire this strategy". At 09:44 ET the strategy's 111.448 DVY
+> (at $149.11) and 415.0146 BOXX (at $119.4701, highest-cost lots first) were sold; the autopilot's 17.67 BOXX and its
+> stocks were not touched. Final value $66,206.96 in cash against $64,862.99 put in: +$1,343.97, +2.07%, over four
+> weeks (live 2026-11-20 to 2026-12-18); the same deposits in SPY would be worth $65,087.60. Realized in 2026:
+> $1,341.92, all short-term (VTI 565.02, DBC 429.32, BOXX 134.61, SSO 111.55, DVY 101.42). `config.json` has
+> enabled=false and the four scheduled tasks are disabled (not deleted). The proceeds sit as account cash, no longer
+> tracked by any strategy. Nothing below is in force; it is kept as the record.
+
+
 Status: **LIVE since 2026-11-20** with $15,000, 2% trend band, SSO volatility target 30% (`data/public/config.json` `enabled=true`, `max_capital` 15000). Owner request 2026-11-19. Separate from the
 Robinhood Agentic strategy (STRATEGY.md) and the IRA (buy-and-hold SPMO).
 

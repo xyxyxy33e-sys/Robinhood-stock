@@ -1,5 +1,14 @@
 # RUNBOOK — Public.com taxable account 5OG87042
 
+> **RETIRED 2026-12-18.** Owner: "sell the holdings and retire this strategy". At 09:44 ET the strategy's 111.448 DVY
+> (at $149.11) and 415.0146 BOXX (at $119.4701, highest-cost lots first) were sold; the autopilot's 17.67 BOXX and its
+> stocks were not touched. Final value $66,206.96 in cash against $64,862.99 put in: +$1,343.97, +2.07%, over four
+> weeks (live 2026-11-20 to 2026-12-18); the same deposits in SPY would be worth $65,087.60. Realized in 2026:
+> $1,341.92, all short-term (VTI 565.02, DBC 429.32, BOXX 134.61, SSO 111.55, DVY 101.42). `config.json` has
+> enabled=false and the four scheduled tasks are disabled (not deleted). The proceeds sit as account cash, no longer
+> tracked by any strategy. Nothing below is in force; it is kept as the record.
+
+
 `public-strategy/public_run.py` computes everything; STRATEGY-PUBLIC.md says what and why. Account `5OG87042` only.
 Never trade any ticker outside the script's printed orders. Never touch the autopilot basket (about $50,000 of
 individual stocks plus some BOXX, owner 2026-11-20): it trades on its own. The strategy owns only what
