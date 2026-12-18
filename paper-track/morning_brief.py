@@ -136,7 +136,7 @@ def main(path):
     if vix is not None:
         last = None
         print('VIX ladder (QQQ held):')
-        for v in [12, 14, 16, 17, 18, 20, 22, 24, 25, 26, 28, 30, 32, 35, 40]:
+        for v in [12, 14, 16, 17, 18, 18.9, 20, 22, 24, 25, 26, 28, 30, 32, 35, 40]:   # 18.9: just under the entry level (19)
             w = _target(r0, vx_at(d0, qq0, float(v)))
             if w != last:
                 print(f"  VIX {v}: {_desc(w)}")

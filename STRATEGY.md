@@ -104,7 +104,7 @@ changing inside D (2026-10-09; the zone moves only past a ±0.5% buffer from 202
 
 **VIXM sleeve in the cash leg (APPLIED 2026-10-08, owner decision):** the
 rows above are unchanged; this only decides what the cash (BOXX) leg holds.
-A latch turns ON when VIX closes below 18 and OFF when VIX closes above VIX3M
+A latch turns ON when VIX closes below 19 (18 until 2026-12-17) and OFF when VIX closes above VIX3M
 (curve inverted). While it is ON **and** QQQ's 30-day realized vol is >= 20%,
 **75% of the cash leg is held as VIXM** instead of BOXX; VIXM is sold early
 when VIX falls 25% below its high since entry. `live_target_weights_with_vixm`
@@ -232,6 +232,7 @@ and `fill_quality.py`, which now measures it.**
 
 | Date | Change | Evidence |
 |---|---|---|
+| 2026-12-18 | **VIXY entry level 18 -> 19** (`state.VIXM_ENTRY_VIX`, from the 2026-12-18 run): the latch turns on at a VIX close below 19 (with VIX <= VIX3M, QQQ vol >= 20% unchanged). Current design, real 2015-11..2026-12: 18 51.7% / 2.106 / -16.8%, 19 51.4% / 2.087 / -16.8%; both on the 17.5-19 plateau, same max DD; 19 holds the sleeve more often (10.5% of days vs 8.5%) (`research_notes/vixy_entry_2026_12/`) | **owner decision** ("Do 19") |
 | 2026-12-18 | **Tracking-breach rule reworded** (RUNBOOK 3; docs only): "the model" is `data/live_nav_index.csv` (the targets each run computed, on the closes; never re-run), "live" the account's time-weighted return net of transfers; monthly gaps summed from December 2026; pause at -3 pp cumulative, unchanged | **owner decision** ("reword", over building an as-of-date backtest model) |
 | 2026-12-17 | **15:54 reprice** (operations; `live_run.py reprice`, RUNBOOK 1.4): fresh quotes at 15:54 reset each limit to the touch, capped 0.3% from the 15:50 price; the decision, quantities and the cap stay the signal's. Prompted by the 17 Dec run (SPY limit 4 minutes stale, one chase, $197.84 left over) | **owner decision** ("add the 3:54 reprice step") |
 | 2026-12-17 | **Final sweep after every trade** (operations; `live_run.py final-sweep`, RUNBOOK 1.4): once a trade run's orders have filled, whatever cash is left (fills away from the 15:50 prices, chase re-prices) buys BOXX as the last order; nothing under $1; refused above 20% of the account (an unfilled order: report it) | **owner decision** ("Last step should always be filled boxx with whatever cash is left") |
@@ -846,7 +847,7 @@ cash. This layer decides what the cash leg holds:
 
 | | rule | constant |
 |---|---|---|
-| latch ON | VIX closes below 18 and VIX <= VIX3M | `VIXM_ENTRY_VIX` |
+| latch ON | VIX closes below 19 (18 until 2026-12-17) and VIX <= VIX3M | `VIXM_ENTRY_VIX` |
 | latch OFF | VIX closes above VIX3M (the spike has arrived) | `VIXM_EXIT_RATIO` |
 | stress | QQQ `realized_vol_live` >= 20% (== the vol target) | `VIXM_MIN_VOL` |
 | fade | VIX 25% below its high since entry -> sell, no re-buy until stress dips and returns | `VIXM_FADE` |

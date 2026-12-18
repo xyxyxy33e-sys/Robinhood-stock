@@ -1179,7 +1179,7 @@ def check_vixm_overlay():
     assert dt['VIXM'] == 75000.0 and dt['BOXX'] == 25000.0
     o, _ = CS.plan_sweep((0, 0, 0, 0, 0.75, 0.25), dict(VIXM=74000.0, BOXX=25000.0), 1000.0, 100000.0, all_to_boxx=False)
     assert set(o) == {'VIXM'} and abs(o['VIXM'] - 1000.0) < 0.01, o
-    print("OK: VIXM sleeve -- latch on VIX<18 / off on VIX>VIX3M, only with QQQ vol >= 20%, 25% fade blocks "
+    print("OK: VIXM sleeve -- latch on VIX<19 (18 until 2026-12-17) / off on VIX>VIX3M, only with QQQ vol >= 20%, 25% fade blocks "
           "until stress resets, VIXY at 35% of cash (VIXM 75% until 2026-11-10), off in ungated D2 (2026-10-22), strict live entry point, 6-leg validator/rebalance/deposit/sweep paths")
 
 
