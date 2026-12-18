@@ -103,7 +103,8 @@ def brake_step(st, dd_live, nav_rows, boxx, share=RISK_BRAKE_SHARE):
     if st['full'] / st['peak'] - 1 > RISK_BRAKE_OFF:
         return dict(on=False, released=st['last']), 'off'
     return st, None
-LEGS = LEGS7                                               # the live legs
+LEGS8 = LEGS7[:6] + ('SQQQ',) + LEGS7[6:]                 # == state.LIVE_LEGS8: SQQQ on breadth-gated D days (2026-12-18)
+LEGS = LEGS8                                               # the live legs
 LEGS5 = ('SPMO', 'TQQQ', 'QLD', 'XLU', 'BOXX')             # shadow tracks / old NAV
 SYMS = ('QQQ', 'QQEW') + tuple(l for l in LEGS if l not in ('QQQ', 'QQEW'))
 SYMS = SYMS + tuple(l for l in ('VIXM', 'SPMO') if l not in SYMS)   # legacy columns: VIXM (sleeve until 2026-11-10), SPMO (core until 2026-11-19; shadow tracks)
@@ -253,6 +254,17 @@ def weights7(r, vx):
                                   deep_e=r.get('deep_e'))
 
 
+def weights8(r, vx):
+    """The live weights from 2026-12-18: weights7 plus SQQQ on breadth-gated D days, LEGS8 order."""
+    return S.to_live8(weights7(r, vx), S.sqqq_gate_active(r['state'], r['eff'], r.get('breadth_pct'), r['date']))
+
+
+def to8(w):
+    """A stored target in LEGS8 order: 6-leg (to 2026-11-10) and 7-leg (to 2026-12-17) run files padded with zeros."""
+    w = to7(w)
+    return w[:6] + [0.0] + w[6:] if len(w) == 7 else list(w)
+
+
 def to7(w):
     """A stored target in LEGS7 order: run files to 2026-11-10 hold 6 legs (no QQQ)."""
     w = list(w)
@@ -355,7 +367,7 @@ def _draw_push(led, got, msg, tv, today):
 
 
 def _fmt_w(w, legs=None):
-    return ' / '.join(f'{l} {x * 100:.1f}%' for l, x in zip((legs or LEGS7) if len(w) == 7 else LEGS6, w))
+    return ' / '.join(f'{l} {x * 100:.1f}%' for l, x in zip(legs if legs and len(legs) == len(w) else {8: LEGS8, 7: LEGS7}.get(len(w), LEGS6), w))
 
 
 def _ser(x):
@@ -447,7 +459,10 @@ def cmd_signal(inp, write=True):
     # account
     qty = {s: float(inp['positions'].get(s, 0.0)) for s in legs}
     extra = {s: v for s, v in inp['positions'].items() if s not in legs and float(v) > 0}
-    values = {s: qty[s] * float(q[s]['last']) for s in legs}
+    miss_q = [s for s in legs if s not in q]
+    if miss_q and not core_err:
+        core_err = f"no quote for {miss_q} in the input: the quotes must include every leg (RUNBOOK 1.1)"
+    values = {s: qty[s] * float(q[s]['last']) if s in q else 0.0 for s in legs}
     idle, tv = float(inp['idle_cash']), float(inp['total_value'])
     implied = sum(values.values()) + idle
     plan = DP.load()
@@ -469,8 +484,8 @@ def cmd_signal(inp, write=True):
         if os.path.exists(PAUSE_PATH):
             raise Guard(f'TRADING PAUSED by data/trading_paused.json ({json.load(open(PAUSE_PATH)).get("reason", "")}) '
                         f'-- the owner deletes the file to resume (RUNBOOK 0.8)')
-        w6 = weights7(r, vx)          # 7 legs from 2026-11-11 (name kept: the code below is leg-count agnostic)
-        S.validate_weights_live7(r['state'], *w6)
+        w6 = weights8(r, vx)          # 8 legs from 2026-12-18 (name kept: the code below is leg-count agnostic)
+        S.validate_weights_live8(r['state'], *w6)
         brake_flip = None
         if RISK_BRAKE_ENABLED:
             bst = json.load(open(RISK_BRAKE_PATH)) if os.path.exists(RISK_BRAKE_PATH) else None
@@ -528,7 +543,8 @@ def cmd_signal(inp, write=True):
                 raise Guard('deposit plan active and idle cash present: follow STRATEGY.md "Staged deposit" '
                             'arrival step by hand, then re-run')
             res = DP.reserve(plan, sess, today)
-            held = DP.held_weights(values, idle, tv, res, with_vixm=True, with_qqq=True, core=core)
+            h7 = DP.held_weights(values, idle, tv, res, with_vixm=True, with_qqq=True, core=core)
+            held = h7[:6] + (values.get('SQQQ', 0.0) / (tv - res),) + h7[6:]
             lines.append(DP.summary_line(plan, sess, today))
         else:
             res = 0.0
@@ -536,7 +552,7 @@ def cmd_signal(inp, write=True):
             if inv <= 0:
                 raise Guard(f'margin repay hold ${hold_all:,.0f} >= account ${tv:,.0f}')
             held = tuple(values[s] / inv for s in legs[:-1]) + ((values['BOXX'] + idle - hold_all) / inv,)
-        w6_prev = weights7(rp, vx_prev)
+        w6_prev = weights8(rp, vx_prev)
         changed = []
         if r['eff'] != rp['eff']:
             changed.append(f"effective state {rp['eff']}->{r['eff']}")
@@ -557,6 +573,9 @@ def cmd_signal(inp, write=True):
         vp, vp_prev = S.vix_panic_active(vx, r['date']), S.vix_panic_active(vx_prev, rp['date'])
         if vp != vp_prev:
             changed.append(f"VIX-panic QQQ {'in' if vp else 'out'}")
+        sq_on, sq_prev = (S.sqqq_gate_active(x['state'], x['eff'], x.get('breadth_pct'), x['date']) for x in (r, rp))
+        if sq_on != sq_prev:
+            changed.append(f"breadth-gate SQQQ {'in' if sq_on else 'out'}")
         if brake_flip:
             changed.append(f"risk brake {brake_flip}")
             pushes.append(f"RISK BRAKE {brake_flip.upper()}: " + ("strategy drawdown reached -40%, running at half size"
@@ -742,16 +761,16 @@ def cmd_record(inp):
     prev = max(d for d in c['QQQ'] if d < date)
     pr = _load_run(prev)
     if pr and pr.get('target'):
-        w_prev = to7(pr['target'])
+        w_prev = list(pr['target'])                     # with the run's own legs below (6, 7 or 8 of them)
     else:
         qqq = {d: v for d, v in c['QQQ'].items() if d <= prev}
         qqew = {d: v for d, v in c['QQEW'].items() if d <= prev}
         dts = sorted(qqq)
         rp = reading(dts, qqq, qqew, prev)
         vx = run['vixm_prev'] if run and run.get('vixm_prev') else S.vixm_unavailable('no run file')
-        w_prev = list(weights7(rp, vx))
+        w_prev = list(weights8(rp, vx))
         out_lines.append(f'NAV weights for {prev} recomputed (no run file)')
-    pl = tuple((pr or {}).get('legs') or LEGS)          # the core ticker held into today (core rotation, 2026-12-17)
+    pl = tuple((pr or {}).get('legs') or {8: LEGS8, 7: LEGS7, 6: LEGS6}.get(len(w_prev), LEGS))   # the run's own legs (core rotation 12-17, SQQQ 12-18)
     rets = {s: closes[s] / c[s][prev] - 1 for s in pl if s in closes and c[s].get(prev)}
     miss = [s for s, w in zip(pl, w_prev) if w > 0 and s not in rets]
     if miss:
@@ -785,7 +804,7 @@ def cmd_record(inp):
                       f"account ${tv:,.0f}; suggested deposit ${amt:,.0f}")
         prior = [x for x in after if x[0] < date]
         pk = DT.current_drawdown(prior) if prior else dd
-        tw = to7((run or {}).get('target') or w_prev)
+        tw = to8((run or {}).get('target') or w_prev)
         led, got, msg = MF.request_draw(led, date, f'tier-{int(tier*100)}', amt, tv, pk[1], pk[2], after[-1][2],
                                         weights=dict(zip(LEGS, tw)), prices={s: closes[s] for s in LEGS})
         MF.save(led)

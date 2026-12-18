@@ -1416,7 +1416,8 @@ def check_deep_e():
         pass
     else:
         raise AssertionError("validate_weights_live7 accepted QQQ above 75% of the cash leg (deep-E 50% + VIX-panic 25%)")
-    assert L.LEGS == L.LEGS7 == ('SPY', 'TQQQ', 'QLD', 'XLU', 'VIXY', 'QQQ', 'BOXX') and S.CORE_INSTRUMENT == 'SPY'  # core SPY from 2026-11-20 (owner)
+    assert L.LEGS7 == ('SPY', 'TQQQ', 'QLD', 'XLU', 'VIXY', 'QQQ', 'BOXX') and S.CORE_INSTRUMENT == 'SPY'  # core SPY from 2026-11-20 (owner)
+    assert L.LEGS == L.LEGS8 == ('SPY', 'TQQQ', 'QLD', 'XLU', 'VIXY', 'QQQ', 'SQQQ', 'BOXX')   # SQQQ leg from 2026-12-18
     assert 'SPMO' in L.SYMS, 'legacy SPMO closes column kept for the shadow tracks'
     assert 'VIXM' in L.SYMS, "keep the VIXM closes column (sleeve until 2026-11-10)"
     assert L.to7([0.1, 0.2, 0.3, 0.0, 0.25, 0.15]) == [0.1, 0.2, 0.3, 0.0, 0.25, 0.0, 0.15], "old 6-leg run files"
@@ -1584,7 +1585,7 @@ def check_core_rotation():
     assert S.CORE_ROTATION_FROM_SESSION == '2026-12-17' and S.WASH_WINDOW_DAYS == 30
     CR._test()
     assert 'VTI' in L.SYMS and 'VTI' in CS.FIELDS
-    legs = ('VTI',) + tuple(L.LEGS[1:])
+    legs = ('VTI',) + tuple(L.LEGS7[1:])
     t = DP.dollar_targets((0.5, 0, 0, 0, 0, 0, 0.5), 1000.0, 0.0, legs=legs)
     assert t['VTI'] == 500.0 and 'SPY' not in t
     assert DP.dollar_targets((0.5, 0, 0, 0, 0, 0, 0.5), 1000.0, 0.0)['SPY'] == 500.0, 'default core is SPY'
@@ -1600,3 +1601,42 @@ def check_core_rotation():
 
 
 check_core_rotation()
+
+
+def check_sqqq_gate():
+    """SQQQ on breadth-gated D days (owner 2026-12-18, "Live 25%"): 25% of the account from the cash leg on a macro-D,
+    effective-D day with breadth pct < 0.20, from the 2026-12-18 session; never outside D; 8-leg plumbing."""
+    import state as S, live_run as L, deposit_plan as DP
+    assert S.SQQQ_GATE_SHARE == 0.25 and S.SQQQ_FROM_SESSION == '2026-12-18' and S.D_GATE_BREADTH_PCT == 0.20
+    assert S.sqqq_gate_active('D', 'D', 0.10, '2026-12-18')
+    assert not S.sqqq_gate_active('D', 'D', 0.25, '2026-12-18'), 'breadth not weak'
+    assert not S.sqqq_gate_active('D', 'D', 0.10, '2026-12-17'), 'before go-live'
+    assert not S.sqqq_gate_active('D', 'A', 0.10, '2026-12-18'), 'fast overlay lifted D: no SQQQ'
+    assert not S.sqqq_gate_active('E', 'E', 0.05, '2026-12-18') and not S.sqqq_gate_active('F', 'F', 0.05, '2026-12-18')
+    assert not S.sqqq_gate_active('D', 'D', None, '2026-12-18')
+    w = S.to_live8((0, 0, 0, 0, 0, 0, 1.0), True)
+    assert w == (0, 0, 0, 0, 0, 0, 0.25, 0.75), w
+    S.validate_weights_live8('D', *w)
+    assert S.to_live8((0, 0, 0, 0, 0, 0.25, 0.10), True)[6:] == (0.10, 0.0), 'never more than the cash leg'
+    assert S.to_live8((0.5, 0, 0.5, 0, 0, 0, 0), False) == (0.5, 0, 0.5, 0, 0, 0, 0.0, 0)
+    for bad in (('E', (0, 0, 0, 0, 0, 0, 0.25, 0.75)), ('D', (0, 0, 0, 0, 0, 0, 0.40, 0.60))):
+        try:
+            S.validate_weights_live8(bad[0], *bad[1])
+        except S.WeightSanityError:
+            pass
+        else:
+            raise AssertionError(f'validate_weights_live8 accepted {bad}')
+    assert L.to8([0.1, 0.2, 0.3, 0.0, 0.25, 0.15]) == [0.1, 0.2, 0.3, 0.0, 0.25, 0.0, 0.0, 0.15], 'old 6-leg run files'
+    assert L.to8([0.4, 0, 0, 0, 0, 0.1, 0.5]) == [0.4, 0, 0, 0, 0, 0.1, 0.0, 0.5], '7-leg run files'
+    t = DP.dollar_targets((0, 0, 0, 0, 0, 0, 0.25, 0.75), 1000.0, 0.0, legs=L.LEGS8)
+    assert t['SQQQ'] == 250.0 and t['BOXX'] == 750.0
+    q = {s: dict(last=100.0, bid=99.9, ask=100.1) for s in L.LEGS8}
+    o = L.plan_orders((0, 0, 0, 0, 0, 0, 0.25, 0.75), dict(BOXX=1000.0), dict(BOXX=10.0), q, 1000.0, legs=L.LEGS8)
+    assert {x['symbol'] for x in o if x['side'] == 'sell'} == {'BOXX'} and {x['symbol'] for x in o if x['side'] == 'buy'} == {'SQQQ'}
+    do, _, why = S.needs_rebalance((0, 0, 0, 0, 0, 0, 0, 1.0), (0, 0, 0, 0, 0, 0, 0.02, 0.98), False)
+    assert do and 'sqqq' in why, 'a leftover SQQQ stub is sold'
+    print("OK: SQQQ gate -- 25% of the account from cash on breadth-gated D days (macro D, effective D, pct < 0.20) from "
+          "2026-12-18; never in E/F or when the fast overlay lifts D; 8-leg targets/orders/stub-sale; old run files padded")
+
+
+check_sqqq_gate()

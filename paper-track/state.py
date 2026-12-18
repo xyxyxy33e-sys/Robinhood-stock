@@ -856,7 +856,7 @@ def needs_rebalance(target, held, regime_changed, band=REBALANCE_DRIFT_BAND,
         stubs = [i for i, (t, h) in enumerate(zip(target, held))
                  if t == 0.0 and h > zero_leg_eps]
         if stubs:
-            legs = LIVE_LEGS7 if len(target) == 7 else LIVE_LEGS if len(target) == 6 else TARGET_WEIGHT_LEGS
+            legs = {8: LIVE_LEGS8, 7: LIVE_LEGS7, 6: LIVE_LEGS}.get(len(target), TARGET_WEIGHT_LEGS)
             names = ', '.join(f'{legs[i]} {held[i]*100:.2f}%' for i in stubs)
             return True, drift, (f'zero-target leg held: {names} '
                                  f'(drift {drift*100:.1f}% was within band)')
@@ -2083,6 +2083,40 @@ def live_target_weights7(state, micro_agrees, vol, fast_state, gaps, breadth_pct
                                        zone=zone)
     return apply_deep_e(w6, deep_e_active(state, fast_state, gaps, session, latched=deep_e),
                         vix_panic_active(vixm, session))
+
+
+# ---------------------------------------------------------------------------
+# SQQQ ON BREADTH-GATED D DAYS -- owner 2026-12-18 ("Live 25%"), from the 2026-12-18 session.
+# On an effective-D day whose macro state is D and whose breadth reading is in the gate's bottom quintile
+# (pct < D_GATE_BREADTH_PCT), SQQQ_GATE_SHARE of the account moves from the cash leg into SQQQ. Only the breadth half
+# of the D gate: the 200-day-gap half failed out of sample. Research: research_notes/sqqq_def_2026_12 (real 2015-26
+# 51.7 -> 54.4% CAGR, Sharpe 2.106 -> 2.163, max DD unchanged -16.8%; positive also on proxy 2010-26 and the untouched
+# 2001-10; one session late and at 10x costs). Not vol-scaled; it never exceeds the cash leg.
+LIVE_LEGS8 = ('core', 'tqqq', 'qld', 'xlu', 'vixm', 'qqq', 'sqqq', 'cash')
+SQQQ_GATE_ENABLED = True
+SQQQ_FROM_SESSION = '2026-12-18'
+SQQQ_GATE_SHARE = 0.25
+
+
+def sqqq_gate_active(state, eff, breadth_pct, session):
+    """True on a breadth-gated D day (macro D, effective D, breadth pct < D_GATE_BREADTH_PCT) from SQQQ_FROM_SESSION."""
+    return bool(SQQQ_GATE_ENABLED and session and session >= SQQQ_FROM_SESSION and state == 'D' and eff == 'D'
+                and breadth_pct is not None and breadth_pct < D_GATE_BREADTH_PCT)
+
+
+def to_live8(w7, sqqq_on):
+    """live_target_weights7 output -> the 8-leg live target (LIVE_LEGS8): SQQQ before cash, taken from the cash leg."""
+    core, tqqq, qld, xlu, vixm, qqq, cash = w7
+    s = min(SQQQ_GATE_SHARE, max(cash, 0.0)) if sqqq_on else 0.0
+    return (core, tqqq, qld, xlu, vixm, qqq, s, cash - s)
+
+
+def validate_weights_live8(state, core, tqqq, qld, xlu, vixm, qqq, sqqq, cash, tol=0.005):
+    validate_weights_live7(state, core, tqqq, qld, xlu, vixm, qqq, sqqq + cash, tol=tol)
+    if not (-tol <= sqqq <= SQQQ_GATE_SHARE + tol):
+        raise WeightSanityError(f"sqqq {sqqq!r} outside [0, {SQQQ_GATE_SHARE}]")
+    if sqqq > tol and state != 'D':
+        raise WeightSanityError(f"sqqq {sqqq:.4f} outside macro D (state {state})")
 
 
 def validate_weights_live7(state, core, tqqq, qld, xlu, vixm, qqq, cash, tol=0.005):

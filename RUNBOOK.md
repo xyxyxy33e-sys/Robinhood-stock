@@ -39,7 +39,7 @@ stop at once, fetch nothing and **write nothing** — on an early-close day `dat
 12:50 run's input and must not be overwritten. Exit 0: carry on with 1.1. (Holidays still exit 3 at 1.3.)
 
 1.1 **Fetch** (four calls, nothing else):
-- `get_equity_quotes` for `QQQ QQEW SPY VTI TQQQ QLD XLU BOXX VIXY` (the core trades SPY from 2026-11-20, SPMO before, and rotates to VTI for wash sales from 2026-12-17, see 2.3b-core; the volatility sleeve trades VIXY from 2026-11-11, VIXM before)
+- `get_equity_quotes` for `QQQ QQEW SPY VTI TQQQ QLD XLU BOXX VIXY SQQQ` (the core trades SPY from 2026-11-20, SPMO before, and rotates to VTI for wash sales from 2026-12-17, see 2.3b-core; the volatility sleeve trades VIXY from 2026-11-11, VIXM before)
 - `get_index_quotes` for VIX, id `3b912aa2-88f9-4682-8ae3-e39520bdf4db`
 - `get_equity_positions` and `get_portfolio` for `576391551`
 - `get_equity_historicals` for `["QQQ"]`, interval `30minute`, start_time `<today>T14:30:00Z` (regular session):
@@ -52,7 +52,7 @@ stop at once, fetch nothing and **write nothing** — on an early-close day `dat
 {"date": "<today>", "time": "<HH:MM ET>",
  "quotes": {"<SYM>": {"last": <quote.last_trade_price>, "bid": <bid_price>, "ask": <ask_price>,
                       "close": <close.price>, "close_date": "<close.date>",
-                      "last_trade_date": "<date of venue_last_trade_time, ET>"}, "...": "all 9"},
+                      "last_trade_date": "<date of venue_last_trade_time, ET>"}, "...": "all 10"},
  "vix": <VIX value>,
  "qqq_high": <QQQ intraday high so far, from the historicals call>,
  "positions": {"<SYM>": <quantity>},
@@ -111,7 +111,7 @@ Only after the orders are placed: one short line to the session ("traded / no tr
 
 2.3 **Record.** Write `data/runs/in/<today>-record.json`:
 ```json
-{"date": "<today>", "closes": {"<SYM>": <last_trade_price now, for all 9: QQQ QQEW SPY VTI TQQQ QLD XLU BOXX VIXY, plus SPMO for the shadow tracks>},
+{"date": "<today>", "closes": {"<SYM>": <last_trade_price now, for all 10: QQQ QQEW SPY VTI TQQQ QLD XLU BOXX VIXY SQQQ, plus SPMO for the shadow tracks>},
  "fills": [{"symbol": "...", "side": "buy|sell", "quantity": <cumulative_quantity>, "price": <average_price>}],
  "realized": [{"symbol": "SPY|VTI", "realized_gain": <realized_gain>}],
  "session_lag": 0, "total_value": <get_portfolio total_value>}
@@ -123,6 +123,12 @@ Only after the orders are placed: one short line to the session ("traded / no tr
 - Run `python3 paper-track/live_run.py record data/runs/in/<today>-record.json`.
 - It logs the fills and their slippage, the NAV row and drawdown, the shadow tracks with the trim-v2 revert rule,
   and the breadth log on D days. It prints any funding push.
+
+2.3c **SQQQ on breadth-gated D days (owner 2026-12-18, from the 2026-12-18 run; `state.sqqq_gate_active`).** On a
+day whose macro and effective state are both D and whose breadth pct is under 0.20 (the breadth half of the D gate),
+25% of the account moves from BOXX into SQQQ; it leaves when that stops being true. The signal handles it (8 legs,
+SQQQ before BOXX; a change counts as a regime change, so it always trades); place the orders as printed. SQQQ trades
+in extended hours too, but follow the normal window. Dashboard: add an SQQQ row when it is first held.
 
 2.3b-core **Core rotation SPY/VTI for wash sales (owner 2026-12-16, from the 2026-12-17 run; `paper-track/core_rotation.py`).**
 The core leg opens (from zero) in SPY unless SPY had a loss sale in the last 30 calendar days, then in VTI (and back to
@@ -281,7 +287,7 @@ This is not a strategy review and changes nothing.
 ## 5. Morning brief — about 10:00, Mon–Fri (owner 2026-11-19)
 
 Read-only. Never place, modify or cancel an order, and write nothing under `data/`.
-5.1 **Fetch** the first three calls of 1.1 (quotes for all 9, SPY and VTI among them, plus SPMO, VIX, positions/portfolio for `576391551`),
+5.1 **Fetch** the first three calls of 1.1 (quotes for all 10, SPY, VTI and SQQQ among them, plus SPMO, VIX, positions/portfolio for `576391551`),
     and `get_index_quotes` with symbols `["SPX"]` for the S&P 500 level. The S&P 500 is reported only, not used by the rules.
     If QQQ's last trade is not today: market closed, stop, no push.
 5.2 **Write** the 1.2 JSON (with `"time"`, SPY in `quotes`, `"spx": <SPX value>`, no `qqq_high` needed) to `/tmp/morning_<today>.json`, not `data/`.
