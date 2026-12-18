@@ -104,7 +104,7 @@ changing inside D (2026-10-09; the zone moves only past a ±0.5% buffer from 202
 
 **VIXM sleeve in the cash leg (APPLIED 2026-10-08, owner decision):** the
 rows above are unchanged; this only decides what the cash (BOXX) leg holds.
-A latch turns ON when VIX closes below 18.5 and OFF when VIX closes above VIX3M
+A latch turns ON when VIX closes at or below 18.5 and OFF when VIX closes above VIX3M
 (curve inverted). While it is ON **and** QQQ's 30-day realized vol is >= 20%,
 **75% of the cash leg is held as VIXM** instead of BOXX; VIXM is sold early
 when VIX falls 25% below its high since entry. `live_target_weights_with_vixm`
@@ -236,7 +236,7 @@ and `fill_quality.py`, which now measures it.**
 | 2026-12-18 | **SQQQ either-or with the long legs** (`state.to_live8` + validator): SQQQ is held only when no long equity leg (core, TQQQ, QLD, XLU, QQQ) is in the target; the longs win (e.g. the VIX-panic QQQ leg on a gate day). Backtest of the exclusive rule: real +0.044 / proxy +0.054 / 2001-10 +0.041 Sharpe vs live (all-gate-days version +0.057 / +0.069 / +0.024) | **owner decision** ("it's either or") |
 | 2026-12-18 | **SQQQ 25% on breadth-gated D days** (`state.sqqq_gate_active` / `to_live8`, 8th leg, from the 2026-12-18 run): macro D, effective D and breadth pct < 0.20 move 25% of the account from BOXX into SQQQ. Real 2015-26 51.7 -> 54.4% / 2.106 -> 2.163 / max DD -16.8% unchanged; proxy 2010-26 1.764 -> 1.833; untouched 2001-10 0.904 -> 0.927; robust to one session late and 10x costs; the 200-day half of the gate failed out of sample and is not used (`research_notes/sqqq_def_2026_12/`). Single-day risk: about -3.6% of NAV on the worst historical SQQQ day | **owner decision** ("Live 25%") |
 | 2026-12-18 | **VIXY entry level back to 18** (same day, before any run used 19): stepped entries (19/18, 20/18, 23/18, three- and four-step ladders) and single levels were tested on the current design; none beats 18 (Sharpe 2.106, max DD -16.8%); 19's edge was the 2 Dec 2026 miss seen in hindsight (`research_notes/vixy_entry_2026_12/`) | **owner decision** ("back to 18") |
-| 2026-12-18 | **VIXY entry level 18 -> 18.5** (`state.VIXM_ENTRY_VIX`, owner "change to 18.5", from the 2026-12-18 run): the latch turns on at a VIX close below 18.5 (VIX <= VIX3M and QQQ vol >= 20% unchanged). Backtest 2015-26: 52.3% / 2.12 / -16.8% vs 18 at 51.7% / 2.11 / -16.8%; most of the gap is the 2 Dec 2026 close (18.38), so it is partly hindsight (research_notes/vixy_entry_2026_12). |
+| 2026-12-18 | **VIXY entry level 18 -> 18.5** (`state.VIXM_ENTRY_VIX`, owner "change to 18.5", from the 2026-12-18 run): the latch turns on at a VIX close at or below 18.5 (owner "VIX<=18.5"; VIX <= VIX3M and QQQ vol >= 20% unchanged). Backtest 2015-26: 52.3% / 2.12 / -16.8% vs 18 at 51.7% / 2.11 / -16.8%; most of the gap is the 2 Dec 2026 close (18.38), so it is partly hindsight (research_notes/vixy_entry_2026_12). |
 | 2026-12-18 | **Core rotation: ranked backups** (`state.CORE_BACKUPS`, owner "rank these as backup and when vti is active, bring it to quote list"): after SPY and VTI the core opens in the first of IWB, SCHX, VV, VONE, ITOT, SCHB with no loss sale inside 30 days. The runs quote SPY and VTI always and one backup only once the rotation is active (VTI or a backup held, SPY in a wash window, or the last open not SPY); `live_run.py quotes` / preflight print the list. All ~51% / 2.09 / -16.8% as the core, 2015-26. No effect while the core lives in SPY. |
 | 2026-12-18 | **VIXY entry level 18 -> 19** (`state.VIXM_ENTRY_VIX`, from the 2026-12-18 run): the latch turns on at a VIX close below 19 (with VIX <= VIX3M, QQQ vol >= 20% unchanged). Current design, real 2015-11..2026-12: 18 51.7% / 2.106 / -16.8%, 19 51.4% / 2.087 / -16.8%; both on the 17.5-19 plateau, same max DD; 19 holds the sleeve more often (10.5% of days vs 8.5%) (`research_notes/vixy_entry_2026_12/`) | **owner decision** ("Do 19") |
 | 2026-12-18 | **Tracking-breach rule reworded** (RUNBOOK 3; docs only): "the model" is `data/live_nav_index.csv` (the targets each run computed, on the closes; never re-run), "live" the account's time-weighted return net of transfers; monthly gaps summed from December 2026; pause at -3 pp cumulative, unchanged | **owner decision** ("reword", over building an as-of-date backtest model) |
@@ -853,7 +853,7 @@ cash. This layer decides what the cash leg holds:
 
 | | rule | constant |
 |---|---|---|
-| latch ON | VIX closes below 18.5 and VIX <= VIX3M | `VIXM_ENTRY_VIX` |
+| latch ON | VIX closes at or below 18.5 and VIX <= VIX3M | `VIXM_ENTRY_VIX` |
 | latch OFF | VIX closes above VIX3M (the spike has arrived) | `VIXM_EXIT_RATIO` |
 | stress | QQQ `realized_vol_live` >= 20% (== the vol target) | `VIXM_MIN_VOL` |
 | fade | VIX 25% below its high since entry -> sell, no re-buy until stress dips and returns | `VIXM_FADE` |

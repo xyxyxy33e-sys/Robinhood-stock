@@ -1737,7 +1737,7 @@ def circuit_breaker_check(actual_total_value, implied_total_value, tol=0.02):
 # share of the cash leg is held as VIXM (ProShares VIX Mid-Term Futures, months
 # 4-7) instead of BOXX:
 #
-#   latch  ON  when VIX closes below VIXM_ENTRY_VIX (18.5) and VIX <= VIX3M;
+#   latch  ON  when VIX closes at or below VIXM_ENTRY_VIX (18.5; '<=' owner 2026-12-18) and VIX <= VIX3M;
 #          OFF when VIX closes above VIX3M (the futures curve has inverted:
 #          the spike has arrived -- take it). Stays ON in between, even with
 #          VIX above 18: insurance bought cheap is kept until the spike pays.
@@ -1811,7 +1811,7 @@ def vixm_series(dates, vix, vix3m, qqq_vol):
         if v is None or v3 is None or v3 <= 0:
             continue
         ratio = v / v3
-        if not on and v < VIXM_ENTRY_VIX and ratio <= VIXM_EXIT_RATIO:
+        if not on and v <= VIXM_ENTRY_VIX and ratio <= VIXM_EXIT_RATIO:
             on, killed, hi = True, False, None
         elif on and ratio > VIXM_EXIT_RATIO:
             on = False
