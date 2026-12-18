@@ -27,3 +27,29 @@ The near-miss (F, gap -5..-12%) does well pre-2010 (+0.033) but collapses with a
 
 **Verdict:** the first SQQQ rule in this repo with a consistent 2010-26 edge, but not proven: one independent window says no.
 Candidate for a paper-only shadow track (log what 10% SQQQ on gate days would have earned, live) rather than real money.
+
+## Deeper (2026-12-18, owner "Look deeper") — `deeper.py`/`deeper.log`, `breadth.py`/`breadth.log`
+
+**A. The two halves of the gate (SQQQ 10%, dSharpe real 2015-26 / proxy 2010-26 / untouched 2001-10):**
+breadth half (pct < 0.20) **+0.030 / +0.032 / +0.012**; 200-day-gap half +0.013 / +0.011 / -0.009. The gap half is what failed
+2001-10. Older test, NASDAQ-100 index 1987-2000, gap half only (no breadth data that early): -11.2 pp over 41 spells, t -1.31;
+1995-2000 t -2.44 (the bubble: "close near the 200-day" days were followed by +1.27% next days). The gap half is not a sell signal.
+
+**C. What QQQ did after gate-day closes (mean / share of cases down):** 2015-26: next 5d -1.57% / 63%, next 10d -2.66% / 73%
+(ungated D days +1.96% / 23%); 2010-15: 10d +0.78% / 45%; 2001-10: 10d -0.02% / 48%. The signal is strongest in the era the gate
+was built on, weak but not reversed before it.
+
+**D. Spells:** real 37 spells, mean +0.35 pp, t +2.24; untouched 2001-10 (whole gate) 23 spells, t -0.37.
+
+**Refined arm: SQQQ 10% only on breadth-gated D days (pct < 0.20).** dSharpe (added return, pp/yr):
+| window | h5 | h10 | h15 | h10 one session late | h10 at 20 bp |
+|---|---|---|---|---|---|
+| real 2015-26 | +0.016 (+0.35) | +0.030 (+0.70) | +0.040 (+1.06) | +0.030 (+0.67) | +0.028 (+0.66) |
+| proxy 2010-26 | +0.017 (+0.38) | +0.032 (+0.76) | +0.045 (+1.14) | +0.034 (+0.78) | +0.030 (+0.72) |
+| untouched 2001-10 | +0.007 (+0.13) | +0.012 (+0.27) | +0.017 (+0.40) | +0.008 (+0.17) | +0.010 (+0.23) |
+Max DD unchanged in all three windows (-16.8 / -20.1 / -22.1%); CAGR 51.7 -> 52.7%, 44.8 -> 45.9%, 17.0 -> 17.3%. A stricter
+pct < 0.15 is similar but loses half its edge with a one-session lag on real. About 2% of days.
+
+**Verdict:** the breadth-only version is the first SQQQ rule here that is positive in every window, at every size, late by a
+session and at 10x costs, with no deeper drawdown. The edge is small (about +0.3..+1 pp a year at 10%) and largest in the era
+the gate was tuned on. Reasonable to paper-track; small enough that going live is a judgment call, not a clear win.

@@ -1,0 +1,27 @@
+A/B. dSharpe vs live, SQQQ 10% (days on)
+  gate (live: breadth OR gap)    real15 +0.038 (3.5%)  proxy10 +0.034 (3.8%)  untouched01-10 -0.009 (5.0%)
+  breadth half only              real15 +0.030 (2.1%)  proxy10 +0.032 (2.1%)  untouched01-10 +0.012 (3.4%)
+  200-day gap half only          real15 +0.013 (1.9%)  proxy10 +0.011 (2.3%)  untouched01-10 -0.009 (2.1%)
+  gate and breadth pct < 0.15    real15 +0.038 (1.5%)  proxy10 +0.029 (1.5%)  untouched01-10 +0.014 (3.0%)
+  gate and gap < +1%             real15 +0.013 (0.9%)  proxy10 +0.013 (1.2%)  untouched01-10 -0.008 (1.1%)
+  gate and gap < 0%              real15 +0.015 (0.2%)  proxy10 +0.008 (0.4%)  untouched01-10 +0.000 (0.4%)
+
+C. QQQ after gate-day closes (proxy axis: QQQ price; mean % / share down)
+  2001-10 next  1d: gate days +0.03% /  46% down (n 114) | D not gated +0.15% /  41% down (n 163) | all days +0.01% /  47% down (n 2291)
+  2001-10 next  5d: gate days +0.20% /  45% down (n 114) | D not gated +0.90% /  39% down (n 163) | all days +0.02% /  47% down (n 2291)
+  2001-10 next 10d: gate days -0.02% /  48% down (n 114) | D not gated +1.66% /  31% down (n 163) | all days +0.03% /  47% down (n 2291)
+  2010-15 next  1d: gate days -0.22% /  50% down (n 62) | D not gated +0.13% /  46% down (n 207) | all days +0.07% /  45% down (n 1439)
+  2010-15 next  5d: gate days -0.27% /  47% down (n 62) | D not gated +0.47% /  43% down (n 207) | all days +0.36% /  39% down (n 1439)
+  2010-15 next 10d: gate days +0.78% /  45% down (n 62) | D not gated +1.04% /  34% down (n 207) | all days +0.70% /  38% down (n 1439)
+  2015-26 next  1d: gate days -0.44% /  52% down (n 98) | D not gated +0.25% /  38% down (n 301) | all days +0.07% /  44% down (n 2797)
+  2015-26 next  5d: gate days -1.57% /  63% down (n 98) | D not gated +1.19% /  30% down (n 301) | all days +0.35% /  40% down (n 2793)
+  2015-26 next 10d: gate days -2.66% /  73% down (n 98) | D not gated +1.96% /  23% down (n 301) | all days +0.70% /  37% down (n 2788)
+
+D. spells (real 2015-26 and untouched 2001-10, SQQQ 10%)
+  real15: 37 spells, mean +0.354 pp, t +2.24, positive 54%
+  untouched01-10: 23 spells, mean -0.051 pp, t -0.37, positive 35%
+
+E. NASDAQ-100 index 1987-2000, gap half of the gate (macro D and close < 2% over the 200-day); synthetic -3x, cash = 3m T-bill
+  1987-2000: gap-gate days 105 (3.0%), 10% SQQQ excess -11.20 pp total over 41 spells, t -1.31; next-day NDX on those days +0.235%
+  1987-1994: gap-gate days 79 (3.9%), 10% SQQQ excess +4.29 pp total over 23 spells, t +0.90; next-day NDX on those days -0.104%
+  1995-2000: gap-gate days 26 (1.7%), 10% SQQQ excess -15.49 pp total over 18 spells, t -2.44; next-day NDX on those days +1.268%
