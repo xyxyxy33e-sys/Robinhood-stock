@@ -1,0 +1,87 @@
+{
+ "date": "2026-12-21",
+ "time": "15:50",
+ "quotes": {
+  "QQQ": {
+   "last": 675.82,
+   "bid": 675.8,
+   "ask": 675.84,
+   "close": 677.9,
+   "close_date": "2026-12-18",
+   "last_trade_date": "2026-12-21"
+  },
+  "QQEW": {
+   "last": 151.4551,
+   "bid": 151.37,
+   "ask": 151.47,
+   "close": 152.29,
+   "close_date": "2026-12-18",
+   "last_trade_date": "2026-12-21"
+  },
+  "SPY": {
+   "last": 731.02,
+   "bid": 731.01,
+   "ask": 731.02,
+   "close": 727.39,
+   "close_date": "2026-12-18",
+   "last_trade_date": "2026-12-21"
+  },
+  "TQQQ": {
+   "last": 53.67,
+   "bid": 53.67,
+   "ask": 53.68,
+   "close": 53.88,
+   "close_date": "2026-12-18",
+   "last_trade_date": "2026-12-21"
+  },
+  "QLD": {
+   "last": 76.9123,
+   "bid": 76.91,
+   "ask": 76.92,
+   "close": 77.1,
+   "close_date": "2026-12-18",
+   "last_trade_date": "2026-12-21"
+  },
+  "VIXY": {
+   "last": 18.19,
+   "bid": 18.19,
+   "ask": 18.2,
+   "close": 18.45,
+   "close_date": "2026-12-18",
+   "last_trade_date": "2026-12-21"
+  },
+  "SQQQ": {
+   "last": 39.6,
+   "bid": 39.6,
+   "ask": 39.61,
+   "close": 39.46,
+   "close_date": "2026-12-18",
+   "last_trade_date": "2026-12-21"
+  },
+  "BOXX": {
+   "last": 119.5,
+   "bid": 119.5,
+   "ask": 119.51,
+   "close": 119.48,
+   "close_date": "2026-12-18",
+   "last_trade_date": "2026-12-21"
+  },
+  "VTI": {
+   "last": 361.65,
+   "bid": 361.63,
+   "ask": 361.64,
+   "close": 359.8,
+   "close_date": "2026-12-18",
+   "last_trade_date": "2026-12-21"
+  }
+ },
+ "vix": 17.02,
+ "qqq_high": 681.6039,
+ "positions": {
+  "SPY": 479.198702,
+  "VIXY": 6556.156376,
+  "BOXX": 1879.506891
+ },
+ "idle_cash": 0.0,
+ "total_value": 694161.39308998
+}
