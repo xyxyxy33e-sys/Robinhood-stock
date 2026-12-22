@@ -125,3 +125,17 @@ core, move SPY and SQQQ prices into `data/` with an error when stale. (3) Correc
 **Leave alone:** trim, breadth gate, ladder, hysteresis, vol target, fast overlay, gross cap (it costs return but not Sharpe).
 **Untested:** intraday 15:50 data for the VIX latch; a survivorship-free breadth series before 2006; the design on foreign indices with SQQQ;
 bootstrap paths for the new arms; wash sales in the tax runs.
+
+## 8. The 200-day-gap line at 1% and 1.5% (2026-12-22, owner "Try 1% 1.5%") -- `gap_sweep.py`, `gap_sweep.log`
+| line | real 15-26 | proxy 10-26 | proxy 01-10 | real Sharpe without Nov 2026 |
+|---|---|---|---|---|
+| off | 48.1 / 1.916 / -23.1 | 43.3 / 1.725 / -23.5 | 19.1 / 1.029 / -22.9 | 1.987 |
+| 1% | 51.0 / 2.049 / -23.3 | 45.0 / 1.809 / -23.6 | 17.3 / 0.963 / -22.9 | 2.107 |
+| 1.5% | 52.2 / 2.096 / -23.3 | 44.9 / 1.817 / -23.6 | 17.3 / 0.964 / -22.9 | 2.151 |
+| 1.75% | 54.8 / 2.172 / -19.0 | 47.1 / 1.885 / -19.1 | 16.9 / 0.948 / -22.9 | 2.133 |
+| **2% (live)** | **53.7 / 2.152 / -16.7** | **46.1 / 1.862 / -16.9** | **16.2 / 0.919 / -22.9** | **2.113** |
+
+Neither passes: lower Sharpe and about 6.5 pp deeper drawdown in both later windows, better in 2001-10. Every 1% / 1.5% vs 2% bootstrap interval
+includes zero. The gap decides on 4 Nov 2026 (1.67% above the 200-day; QQQ -6.5% the next day): 2% was in cash, 1% and 1.5% were not, worth -22 to -23
+log points that month. Without that episode the three lines are level. 1.75% has the best Sharpe in all three windows but a deeper drawdown
+(-19.0) and was picked from 12 lines; it holds cash on 4 Nov by 0.08 points. Keep 2%.
