@@ -1,0 +1,15 @@
+(a) real window ex-cash Sharpe 2.04 (skew 0.37, kurt 8.2); QQQ held 0.72
+    annualised standard error of the Sharpe 0.30
+    spread across trials 0.15/yr,   50 independent trials: luck adds up to ~0.34; Sharpe less luck 1.70; P(true Sharpe > QQQ) 1.000
+    spread across trials 0.15/yr,  500 independent trials: luck adds up to ~0.46; Sharpe less luck 1.58; P(true Sharpe > QQQ) 0.998
+    spread across trials 0.15/yr, 2000 independent trials: luck adds up to ~0.52; Sharpe less luck 1.52; P(true Sharpe > QQQ) 0.997
+    spread across trials 0.30/yr,   50 independent trials: luck adds up to ~0.68; Sharpe less luck 1.36; P(true Sharpe > QQQ) 0.984
+    spread across trials 0.30/yr,  500 independent trials: luck adds up to ~0.92; Sharpe less luck 1.12; P(true Sharpe > QQQ) 0.913
+    spread across trials 0.30/yr, 2000 independent trials: luck adds up to ~1.03; Sharpe less luck 1.01; P(true Sharpe > QQQ) 0.832
+(b) 1024 combinations, 2001-26 proxy: live ranks 3, Sharpe 1.57; median combination 1.10; bare 0.72
+    PBO (best in-sample combination lands below the out-of-sample median) 0.00; mean Sharpe of the pick in-sample 1.60 -> out-of-sample 1.49 (median combination 1.11)
+(c) best on 2001-10: removes ['gate-gap', 'cap'], 1.05 there, 1.71 elsewhere; live 0.92 there (rank 63), 1.87 elsewhere
+(c) best on 2010-15: removes ['gate-gap', 'vol10', 'cap', 'sleeve', 'panic'], 1.44 there, 1.40 elsewhere; live 1.37 there (rank 36), 1.63 elsewhere
+(c) best on 2015-26: removes ['panic'], 2.15 there, 1.09 elsewhere; live 2.15 there (rank 2), 1.11 elsewhere
+(d) live NAV record 2026-09-01..2026-12-18 (77 sessions): strategy +5.4%, Sharpe 0.68; QQQ -5.4%, Sharpe -0.43; Sharpe standard error about 1.8
+(e) live matches QQQ held after tax (14.0%) when its pre-tax CAGR falls to 27.8% (Sharpe 1.27); QQQ pre-tax 18.1%

@@ -1,0 +1,3 @@
+real 15-26: 21 spells, 39 days, total +41.1 log-pp, won 48%, t +1.33; top three [('2026-11-02', np.float64(19.2)), ('2018-11-08', np.float64(11.7)), ('2025-03-04', np.float64(10.4))]; without them -0.3
+proxy 10-15: 11 spells, 32 days, total -8.3 log-pp, won 36%, t -0.82; top three [('2012-10-22', np.float64(5.1)), ('2011-06-13', np.float64(3.2)), ('2011-12-14', np.float64(1.3))]; without them -17.8
+proxy 01-10: 15 spells, 36 days, total -22.0 log-pp, won 20%, t -1.80; top three [('2005-03-14', np.float64(5.9)), ('2006-05-12', np.float64(2.8)), ('2005-10-11', np.float64(2.0))]; without them -32.6
