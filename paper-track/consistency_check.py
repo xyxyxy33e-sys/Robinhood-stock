@@ -1679,3 +1679,31 @@ def check_split_guard():
 
 
 check_split_guard()
+
+
+def check_signal_price_guard():
+    """Signal price guard (owner 2026-12-22): an unadjusted QQQ / QQEW split or a bad print stops the signal run before
+    it trades or saves the prices, whichever side of the split the prior close is on; a real -12% day does not."""
+    import copy, io, json, os, contextlib, live_run as L
+    f = lambda x: {f'2026-01-{i + 1:02d}': v for i, v in enumerate(x)}
+    assert L.price_jumps(dict(QQQ=f([100, 88, 98, 112]))) == [] and L.price_jumps(dict(QQQ=f([100, float('nan')])))
+    assert len(L.price_jumps(dict(QQQ=f([100, 50, 51]), QQEW=f([100, 100, 200])))) == 2
+    base = json.load(open(os.path.join(L.ROOT, 'data', 'runs', 'in', '2026-12-21.json')))
+    before = open(L.CLOSES_CSV).read()
+    for sym in ('QQQ', 'QQEW'):
+        for adj_close in (True, False):
+            d = copy.deepcopy(base)
+            for k in ('last', 'bid', 'ask') + (('close',) if adj_close else ()):
+                d['quotes'][sym][k] *= 0.5
+            b = io.StringIO()
+            with contextlib.redirect_stdout(b):
+                code = L.cmd_signal(d, write=False)
+            assert code == 2 and 'SIGNAL PRICE CHECK: ' + sym in b.getvalue() and 'SELL' not in b.getvalue(), (sym, adj_close)
+    b = io.StringIO()
+    with contextlib.redirect_stdout(b):
+        assert L.cmd_signal(copy.deepcopy(base), write=False) == 0, b.getvalue()[-400:]
+    assert open(L.CLOSES_CSV).read() == before
+    print("OK: signal price guard -- an unadjusted QQQ or QQEW split stops the trade run (exit 2, no orders)")
+
+
+check_signal_price_guard()

@@ -15,7 +15,10 @@ Account `576391551` only. Everything below is US/Eastern.
    memory. Never edit `state.py`, `STRATEGY.md`, this file or a Routine from a
    run. Design changes come from the owner.
 3. **Guards.** `live_run.py` exits **2** when a guard trips (weight sanity,
-   circuit breaker, missing overlay input, positions outside the strategy).
+   circuit breaker, missing overlay input, positions outside the strategy,
+   signal price check: QQQ or QQEW moving more than 20% in one session, a split
+   or a bad print; the owner has the split-adjusted closes put in
+   `data/live_closes.csv` before trading resumes).
    Do not trade; report the guard line verbatim; it is the day's push.
    Exit **3** = market closed: say so and stop (no push, no data rows).
 4. If the Robinhood tools are unavailable: do not guess prices or trade. Say

@@ -64,6 +64,11 @@ def main(path):
     if code == 3:
         print(out.strip())
         return 3
+    if code == 2 and 'SIGNAL PRICE CHECK' in out:      # the ladder below would be built on the same bad prices
+        g = next(ln for ln in out.splitlines() if 'SIGNAL PRICE CHECK' in ln)
+        print(g)
+        print('PUSH:', ('10am ' + g[g.index('SIGNAL PRICE CHECK'):])[:200])
+        return 2
     decision = next((ln for ln in out.splitlines() if ln.startswith('DECISION')), 'DECISION: ?')
 
     notes = []

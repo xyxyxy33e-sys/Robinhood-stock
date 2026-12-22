@@ -411,6 +411,22 @@ def _restore_reading(r):
 
 
 # ------------------------------------------------------------------ signal
+SIGNAL_JUMP = 0.20            # QQQ / QQEW: largest one-session move the signal accepts (largest since 2022: 12.0%, 9 Apr 2025)
+
+
+def price_jumps(series, window=260):
+    """Session-to-session moves beyond SIGNAL_JUMP in the last `window` closes of {symbol: {date: price}}: a split the
+    stored history was not adjusted for, or a bad print. Returns ['QQQ -50% on 2026-12-22 (from 2026-12-21)', ...]."""
+    out = []
+    for s, px in series.items():
+        ds = sorted(px)[-window:]
+        for a, b in zip(ds, ds[1:]):
+            mv = px[b] / px[a] - 1
+            if not abs(mv) <= SIGNAL_JUMP:      # also catches NaN
+                out.append(f'{s} {mv * 100:+.0f}% on {b} (from {a})')
+    return out
+
+
 def cmd_signal(inp, write=True):
     today = inp['date']
     q = inp['quotes']
@@ -432,17 +448,21 @@ def cmd_signal(inp, write=True):
         if s in q and q[s].get('close') and q[s].get('close_date'):
             c[s][q[s]['close_date']] = float(q[s]['close'])
     ensure_history(c, prev, notes)
-    if write:
-        save_closes(c)
     qqq = {d: v for d, v in c['QQQ'].items() if d < today}
     qqew = {d: v for d, v in c['QQEW'].items() if d < today}
     qqq[today], qqew[today] = float(q['QQQ']['last']), float(q['QQEW']['last'])
     dates = sorted(qqq)
+    # signal price guard (owner 2026-12-22): every state, vol and breadth reading comes from these two series, so an
+    # unadjusted split or a bad print would trade the whole book. Raised with the other guards below; the suspect
+    # prices are not saved.
+    jumps = price_jumps(dict(QQQ=qqq, QQEW=qqew))
+    if write and not jumps:
+        save_closes(c)
 
     hi = load_highs()
     if inp.get('qqq_high') is not None:
         hi[today] = max(float(inp['qqq_high']), qqq[today])
-        if write:
+        if write and not jumps:
             save_highs(hi)
     elif today >= S.DGATE_HIGH_FROM_SESSION and S.DGATE_HIGH_ENABLED:
         notes.append('qqq_high missing from the input: D gate read on the 15:50 price only')
@@ -485,6 +505,9 @@ def cmd_signal(inp, write=True):
                idle_cash=idle, total_value=tv)
     code = 0
     try:
+        if jumps:
+            raise Guard(f"SIGNAL PRICE CHECK: {'; '.join(jumps)} is beyond {SIGNAL_JUMP:.0%} in one session -- a split or a bad "
+                        f"print. Check it; after a split, put split-adjusted closes in data/live_closes.csv (RUNBOOK 0.3)")
         if core_err:
             raise Guard(core_err)
         if extra:
