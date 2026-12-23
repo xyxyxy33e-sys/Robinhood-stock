@@ -24,7 +24,6 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import live_run as L   # noqa: E402
 import state as S      # noqa: E402
-import vol_curve as VC  # noqa: E402
 
 NAMES = L.LEGS
 
@@ -64,11 +63,12 @@ def main(path):
     if code == 3:
         print(out.strip())
         return 3
-    if code == 2 and 'SIGNAL PRICE CHECK' in out:      # the ladder below would be built on the same bad prices
-        g = next(ln for ln in out.splitlines() if 'SIGNAL PRICE CHECK' in ln)
-        print(g)
-        print('PUSH:', ('10am ' + g[g.index('SIGNAL PRICE CHECK'):])[:200])
-        return 2
+    for tag in ('SIGNAL PRICE CHECK', 'VIX DATA MISSING'):
+        if code == 2 and tag in out:                   # the ladder below would be built on the same bad or missing data
+            g = next(ln for ln in out.splitlines() if tag in ln)
+            print(g)
+            print('PUSH:', ('10am ' + g[g.index(tag):])[:200])
+            return 2
     decision = next((ln for ln in out.splitlines() if ln.startswith('DECISION')), 'DECISION: ?')
 
     notes = []
@@ -84,7 +84,7 @@ def main(path):
     pc = float(q['QQQ']['close'])
     vix0 = float(inp['vix'])
     try:
-        vix, vix3m, _ = VC.load_vix_inputs(today, vix0)
+        vix, vix3m, _ = L.vix_inputs(sorted(set(base_q) | {today}), today, vix0, notes)
     except Exception as e:  # noqa: BLE001
         vix, vix3m = None, None
         notes.append(f'VIX inputs unavailable: {e}')

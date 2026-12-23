@@ -19,8 +19,8 @@ history uses the proxy too (reported).
     vix, vix3m, note = vol_curve.load_vix_inputs(today, vix_now=<RH VIX>)
     vx = state.vixm_state(dates, px, vix, vix3m, as_of=today)
 
-If even VIX history cannot be had, this raises and the run passes
-state.vixm_unavailable(<error>) and reports it -- never a guessed reading.
+If even VIX history cannot be had, this raises and the live run stops with the
+VIX DATA MISSING guard: nothing traded, reported, never a guessed reading (owner 2026-12-23).
 """
 import csv
 import datetime

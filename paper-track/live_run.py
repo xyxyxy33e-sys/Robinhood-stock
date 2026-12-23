@@ -289,11 +289,36 @@ def _zone(r):
     return r.get('d_zone') or S.d_zone(r['gaps'])
 
 
+VIX_FILL_SESSIONS = 5
+
+
+def vix_inputs(dates, today, vix_now, notes):
+    """vol_curve.load_vix_inputs, with any of the last VIX_FILL_SESSIONS sessions the published history lacks (CBOE posts a
+    close only overnight) filled from the reading that day's own trade run saved. Raises when a session has neither, so a
+    gap is never skipped or guessed (owner 2026-12-23: missing data = no trade)."""
+    if vix_now is None or not float(vix_now) > 0:
+        raise RuntimeError('no VIX value in the run input')
+    vix, vix3m, note = VC.load_vix_inputs(today, vix_now)
+    for d in [d for d in dates if d < today][-VIX_FILL_SESSIONS:]:
+        if d in vix and d in vix3m:
+            continue
+        p = os.path.join(RUNS_DIR, f'{d}.json')
+        sv = (json.load(open(p)).get('vixm') or {}) if os.path.exists(p) else {}
+        if not sv.get('available') or not sv.get('vix') or not sv.get('vix3m'):
+            raise RuntimeError(f'no VIX/VIX3M close for {d}, and no reading saved by that day\'s run')
+        got = [n for n, h in (('vix', vix), ('vix3m', vix3m)) if d not in h]
+        for n, h in (('vix', vix), ('vix3m', vix3m)):
+            h.setdefault(d, float(sv[n]))
+        notes.append(f"{' and '.join(n.upper() for n in got)} close for {d} not published yet: used that day's run reading "
+                     + ', '.join(f'{float(sv[n]):.2f}' for n in got))
+    return vix, vix3m, note
+
+
 def vixm_pair(dates, qqq, today, prev, vix_now, notes):
-    """(today's vixm input, prior session's, note). Never raises: a data failure
-    becomes vixm_unavailable (VIXM 0%, reported)."""
+    """(today's vixm input, prior session's, note). Never raises: a data failure becomes vixm_unavailable, on which
+    cmd_signal raises the VIX DATA MISSING guard (no trade)."""
     try:
-        vix, vix3m, note = VC.load_vix_inputs(today, vix_now)
+        vix, vix3m, note = vix_inputs(dates, today, vix_now, notes)
         vx = S.vixm_state(dates, qqq, vix, vix3m, as_of=today)
         vh = {d: v for d, v in vix.items() if d != today}
         v3h = {d: v for d, v in vix3m.items() if d != today}
@@ -469,7 +494,7 @@ def cmd_signal(inp, write=True):
     r = reading(dates, qqq, qqew, today, qqq_high=hi.get(today))
     rp = reading(dates[:-1], {d: v for d, v in qqq.items() if d != today},
                  {d: v for d, v in qqew.items() if d != today}, prev, qqq_high=hi.get(prev))
-    vx, vx_prev, vnote = vixm_pair(dates, qqq, today, prev, float(inp['vix']), notes)
+    vx, vx_prev, vnote = vixm_pair(dates, qqq, today, prev, inp.get('vix'), notes)
 
     # core rotation (2026-12-17, core_rotation.py): the core leg trades the held candidate, or opens in the first
     # candidate (SPY, then VTI) with no loss sale inside the wash window
@@ -508,6 +533,8 @@ def cmd_signal(inp, write=True):
         if jumps:
             raise Guard(f"SIGNAL PRICE CHECK: {'; '.join(jumps)} is beyond {SIGNAL_JUMP:.0%} in one session -- a split or a bad "
                         f"print. Check it; after a split, put split-adjusted closes in data/live_closes.csv (RUNBOOK 0.3)")
+        if S.VIXM_OVERLAY_ENABLED and not vx.get('available'):       # owner 2026-12-23: missing data = no trade
+            raise Guard(f"VIX DATA MISSING: nothing traded, all positions kept ({vx.get('reason')})")
         if core_err:
             raise Guard(core_err)
         if extra:

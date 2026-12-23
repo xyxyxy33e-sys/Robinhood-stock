@@ -1709,6 +1709,61 @@ def check_signal_price_guard():
 check_signal_price_guard()
 
 
+def check_vix_data_guard():
+    """Missing VIX data (owner 2026-12-23 "the default rule should be no trade"): a late official close is filled from that
+    day's own saved run reading and changes nothing; with neither, or no VIX history at all, the run stops with no orders."""
+    import copy, io, json, os, tempfile, contextlib, live_run as L
+    base = json.load(open(os.path.join(L.ROOT, 'data', 'runs', 'in', '2026-12-23.json')))
+    saved = json.load(open(os.path.join(L.ROOT, 'data', 'runs', '2026-12-22.json')))['vixm']
+    days = sorted(d for d, v in L.load_closes()['QQQ'].items() if v and d < '2026-12-23')
+    old, runs = L.VC.load_vix_inputs, L.RUNS_DIR
+
+    def fake(drop=()):
+        def f(today, now, vix3m_now=None):
+            v = {d: 20.0 for d in days[-400:]}
+            w = {d: 22.0 for d in v}
+            v['2026-12-18'], v['2026-12-21'], v['2026-12-22'] = 17.0, 17.0, float(saved['vix'])
+            w['2026-12-22'] = float(saved['vix3m'])
+            v = {d: x for d, x in v.items() if d not in drop}
+            w = {d: x for d, x in w.items() if d not in drop}
+            v[today], w[today] = float(now), 19.3
+            return v, w, 'test'
+        return f
+
+    def go():
+        b = io.StringIO()
+        with contextlib.redirect_stdout(b):
+            code = L.cmd_signal(copy.deepcopy(base), write=False)
+        return code, b.getvalue()
+
+    def boom(*a, **k):
+        raise RuntimeError('no VIX history: test')
+    line = lambda t: next(x for x in t.splitlines() if x.startswith('target:'))
+    try:
+        L.VC.load_vix_inputs = fake()
+        c0, t0 = go()
+        L.VC.load_vix_inputs = fake(('2026-12-22',))
+        c1, t1 = go()
+        assert c0 == c1 == 0 and line(t0) == line(t1) and 'VIXY 0.0%' not in line(t0), (c0, c1, t1[-600:])
+        assert 'not published yet' in t1 and 'not published yet' not in t0
+        with tempfile.TemporaryDirectory() as td:
+            L.RUNS_DIR = td
+            bad = [go()]
+        L.RUNS_DIR = runs
+        L.VC.load_vix_inputs = boom
+        bad.append(go())
+        L.VC.load_vix_inputs, base['vix'] = fake(), None
+        bad.append(go())
+        for c, t in bad:
+            assert c == 2 and 'VIX DATA MISSING' in t and 'SELL' not in t and 'BUY ' not in t, (c, t[-600:])
+    finally:
+        L.VC.load_vix_inputs, L.RUNS_DIR = old, runs
+    print("OK: VIX data guard -- a late close uses that day's run reading; no data at all = no trade (exit 2, no orders)")
+
+
+check_vix_data_guard()
+
+
 def check_frec_offset():
     """Frec tax-loss offset arithmetic and status lines (owner 2026-12-23; weekly report only)."""
     import frec_offset

@@ -16,6 +16,8 @@ Account `576391551` only. Everything below is US/Eastern.
    run. Design changes come from the owner.
 3. **Guards.** `live_run.py` exits **2** when a guard trips (weight sanity,
    circuit breaker, missing overlay input, positions outside the strategy,
+   VIX data missing (owner 2026-12-23: missing data = no trade, all positions kept; a past day's late official
+   close is filled from that day's own run reading and is only a note),
    signal price check: QQQ or QQEW moving more than 20% in one session, a split
    or a bad print; the owner has the split-adjusted closes put in
    `data/live_closes.csv` before trading resumes).
@@ -56,7 +58,7 @@ stop at once, fetch nothing and **write nothing** — on an early-close day `dat
  "quotes": {"<SYM>": {"last": <quote.last_trade_price>, "bid": <bid_price>, "ask": <ask_price>,
                       "close": <close.price>, "close_date": "<close.date>",
                       "last_trade_date": "<date of venue_last_trade_time, ET>"}, "...": "all 9"},
- "vix": <VIX value>,
+ "vix": <VIX value; null if the tool returned none: the run then stops with VIX DATA MISSING, never type a guess>,
  "qqq_high": <QQQ intraday high so far, from the historicals call>,
  "positions": {"<SYM>": <quantity>},
  "idle_cash": <portfolio cash>, "total_value": <portfolio total_value>}
