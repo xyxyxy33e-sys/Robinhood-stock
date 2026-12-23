@@ -203,7 +203,9 @@ Thu 31 Dec 2026). Do these before the dashboard:
     long-only from the 2026-12-22 transition). Report a small table: Frec losses this week and this year, the harvest rate, strategy
     gains this year, the loss carried in (owner 2026-12-23: until they give the filed figure at tax time, use the two-account estimate and mark it
     provisional, `"carry_provisional": true`: Frec's 2026 `netRealizedGainLoss` plus this account's 2026 realized P&L, all asset
-    classes, both for 1 Jan - 31 Dec 2026; if the sum is a loss, carry = its size less $3,000. Re-query both each time. It is
+    classes, both for 1 Jan - 31 Dec 2026, less the loss carried from 2025 into 2026 (from the owner's 2025 return, given
+    2026-12-23; the amount is in the weekly report's Frec table from the 24 Dec entry on, not here); if the total is a loss,
+    carry = its size less $3,000. Re-query both each time. It is
     too high if other accounts had net gains; when the owner gives the filed figure, use that and drop the flag), cover, projected cover, and the
     status. On BEHIND or FALLING BEHIND put it at the top of the entry and lead that day's push with `FREC <status>, cover <$>`; say
     that long-short is the owner's option and what it costs. Other accounts' gains count for tax year 2026 only (owner 2026-12-23).
