@@ -72,3 +72,21 @@ Return / Sharpe / worst drop, core fund changed and nothing else:
 Higher return, lower Sharpe and a deeper worst drop since 2010. At about SPY's risk (70% weight, rest BOXX) the gain is within noise.
 The share of bootstrap draws where VGT's Sharpe is not better is 92% / 92% / 14%. VGT was better in 2004-10 only.
 Daily correlation with QQQ 0.98 (SPY 0.93); 2022 -0.7% vs +3.6%. Not adopted; the core stays SPY.
+
+## A permanent SPY holding inside the strategy (2026-12-22, owner "Consider a long hold percentage of spy in my strategy") — `spy_floor.py`, `spy_floor.log`
+
+The core never goes below the floor; the shortfall comes from BOXX first. SQQQ is off with any floor (it is never held with a long).
+Pre-tax return / Sharpe / worst drop, then after-tax return at 33.9% short / 24.9% long:
+
+| Floor | real 2015-26 | after tax | proxy 2010-26 | after tax | proxy 2001-10 | after tax |
+|---|---|---|---|---|---|---|
+| none (live) | 53.7 / 2.152 / -16.7 | 38.7 | 46.1 / 1.862 / -16.9 | 33.0 | 16.2 / 0.919 / -22.9 | 10.9 |
+| 10% | 51.9 / 2.081 / -18.1 | 37.6 | 44.4 / 1.797 / -18.3 | 32.0 | 14.3 / 0.818 / -25.8 | 9.7 |
+| 20% | 52.1 / 2.045 / -19.4 | 38.0 | 44.9 / 1.780 / -19.6 | 32.7 | 13.6 / 0.761 / -28.7 | 9.2 |
+| 30% | 50.6 / 1.984 / -19.9 | 37.2 | 43.9 / 1.743 / -20.0 | 32.3 | 12.6 / 0.696 / -31.5 | 8.6 |
+| 50% | 45.8 / 1.818 / -19.9 | 34.2 | 39.9 / 1.615 / -21.9 | 30.1 | 10.2 / 0.550 / -37.6 | 7.1 |
+
+Every size lowers the Sharpe, deepens the worst drop and lowers the after-tax return at these rates in all three windows. The share of
+sold gains that is long-term stays at 1-13%: the floor's old lots are not what gets sold. Keeping SQQQ next to a 30% floor (against the
+either-or rule) is about level after tax since 2010 (38.9 / 34.0) and worse in 2001-10 (9.4). At top rates a 20-30% floor adds 0.4 points in 2010-26
+and loses in the other two windows. Not adopted.
