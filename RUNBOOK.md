@@ -223,7 +223,11 @@ Thu 31 Dec 2026). Do these before the dashboard:
   - the shadow-track summary line and verdict
   - the standing limitations (STRATEGY.md "Known limitations")
 
-  Read the artifact first (action `read`), then edit surgically.
+  Read the artifact first (action `read`), then edit surgically. Layout since the 2026-12-23 redesign: insert the new entry's flat
+  `<section>` blocks, unchanged in form (`.verdict` with eyebrow, h2, "Mon 14 Dec: ..." narrative, tiles; then the `.rule` sections), before the first
+  `<section style="margin-top:0">`; the page script opens the newest, folds the rest and draws the masthead. Update the three `.meta` lines and
+  replace the `const WEEKS = [...];` line with the output of `python3 paper-track/weekly_bars.py <last session of the week>`. Keep
+  the tile names "Account value", "Strategy, week" and "Realized, week".
 - **Top-N paper mark.** Run the paper-only top-5/10/15 momentum mark per the docstring of
   `paper-track/topn_momentum_track.py`. Commit `data/topn_momentum_*`. It never touches the live book.
 
@@ -251,7 +255,7 @@ Thu 31 Dec 2026). Do these before the dashboard:
   11. Footer: prepend today's line to the daily log; "State run lengths ... through <today>"; the NAV index sentence; the
       "QQQ price return ... 2026 to <today>" and "live since 31 Aug: <x> to <today>" figures.
   **On a day with any sell:** the Realized column (below) and the "Realized P&L, last 3 months" table (Robinhood monthly buckets,
-  `get_realized_pnl` span `all`, equity: the last three buckets, a last-3-months total and the all-time total).
+  `get_realized_pnl` span `all`, equity: the last three buckets, a last-3-months total and the all-time total; label the current month "<Month> so far (last sale <date>)").
   **On a state change:** move `class="live-state"` in the six-states table to the new state's row.
   **On a design or instrument change (owner decisions only):** the as-of design text, the six-states table rows, "Live design, at a
   glance", the research notes. Never from a run.
