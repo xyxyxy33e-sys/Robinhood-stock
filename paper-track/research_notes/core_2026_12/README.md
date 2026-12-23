@@ -58,3 +58,17 @@ Owner told: keep the QQQ multiplier. No live change.
 Same test with VTI (the rotation partner) as the core and VTI's own volatility (`spy_vol.py <dir> VTI`, `spy_vol_vti_run.log`):
 QQQ vol (live) 50.6% / 2.078 / -16.8%; VTI vol 20% 49.9% / 2.031 / -18.6%; 15% 50.0% / 2.066 / -16.8%;
 25% 50.0% / 2.021 / -19.2% (2022: -0.7 / -3.5 / -0.8 / -4.5%). Same verdict: keep the QQQ multiplier for either core ticker.
+
+## VGT as the core, current design (2026-12-22, owner "Test vgt as core") — `vgt_core.py`, `vgt_core.log`
+
+Return / Sharpe / worst drop, core fund changed and nothing else:
+
+| Core | real 2015-26 | proxy 2010-26 | proxy 2004-10 |
+|---|---|---|---|
+| SPY (live) | 53.7 / 2.152 / -16.7 | 46.1 / 1.862 / -16.9 | 13.9 / 0.753 / -22.9 |
+| VGT | 56.3 / 2.096 / -18.7 | 47.8 / 1.821 / -18.8 | 16.6 / 0.836 / -22.3 |
+| VGT at 70% of the core weight | 54.5 / 2.148 / -17.2 | 46.3 / 1.863 / -17.4 | 15.5 / 0.828 / -19.9 |
+
+Higher return, lower Sharpe and a deeper worst drop since 2010. At about SPY's risk (70% weight, rest BOXX) the gain is within noise.
+The share of bootstrap draws where VGT's Sharpe is not better is 92% / 92% / 14%. VGT was better in 2004-10 only.
+Daily correlation with QQQ 0.98 (SPY 0.93); 2022 -0.7% vs +3.6%. Not adopted; the core stays SPY.
