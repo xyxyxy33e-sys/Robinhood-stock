@@ -233,6 +233,10 @@ Thu 31 Dec 2026). Do these before the dashboard:
   Copy the saved page into the scratchpad and change it with the Edit tool (pre-approved), then publish with the Artifact tool.
   No inline `python3 -` scripts: they are not pre-approved and stop an unattended run at a permission prompt.
 - **Daily checklist** (owner 2026-11-20, after a full review; every item, every trading day, whether or not the run traded):
+  (Layout since the 2026-12-23 redesign: green header with the headline, account value, return stats and chart; the long notes, the
+  archive sections and the daily log sit in `<details>` folds. All strings below are still in the page once. The headline, the price
+  ladder, the held/target bars and the month table are drawn by the page script from `CUM`, the regime card's "Next: ... below about
+  $x ...; B above about $y; A above about $z" sentence, the close/50d/200d line, `legs` and `cum-months`, so keep those wordings.)
   1. As-of line: weekday + date, state and day count, the legs on, the weights; "next trade run" date; "unattended runs completed ... <today>".
   2. Account value card: value, time, NAV index and day return, drawdown, QQQ day move, what traded.
   3. Regime state card: day count, effective state, overlays on/off with their readings, breadth, the "Next:" levels.
