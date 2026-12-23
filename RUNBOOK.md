@@ -160,7 +160,8 @@ lines: the yardstick's holding and NAV since 19 Nov 2026, and the IRA SPMO buy w
 day's data. Put both lines in the Friday weekly report; add nothing to the daily push. If Yahoo fails, say so and
 carry on.
 
-2.4 **Fridays only.** Do these before the dashboard:
+2.4 **Fridays only** (when Friday is a market holiday, do them on the week's last trading day instead, e.g. Thu 24 and
+Thu 31 Dec 2026). Do these before the dashboard:
 - **Weekly report.** Append one entry, newest at top, to `https://claude.ai/artifact/65u1kZeRoYha2Amps9mESw` from the week's
   `data/runs/*.json` files. It covers:
   - state, trim, D gate, D ladder zone (D1/D2/D3, on D days; note a day the ±0.5% buffer held the zone —
@@ -192,6 +193,19 @@ carry on.
     `tax_lots` and never picks lots by hand. When estimating a sale's realized gain, use the highest-cost open
     lots from `get_equity_tax_lots`, not `average_buy_price` (e.g. 2026-11-27: 259 QQQ sold from the $647.22 lot
     for +$55.49, where the $634.47 average would have suggested about +$3,370).
+  - **Frec tax-loss offset** (owner 2026-12-23: Frec is the account whose harvested losses offset this account's gains; "let me
+    know if the rate of tax loss is behind, I can upgrade to long short"). Read-only, through the Frec connector
+    (`retrieve_frec_account_data`): get the clearing account id and each direct index's `status` / `strategyType` / `leverage`
+    from `user { clearingAccounts { ... } }`, the value from `clearingAccountPortfolioAggregates`, and `realizedLotsSummary(input:
+    {fromDate, toDate})` `netRealizedGainLoss` for the year to date, the pace window and the week. Strategy side:
+    `get_realized_pnl` for this account, all asset classes, over the same dates (`start_date` / `end_date`). Write the input JSON
+    in the scratchpad and run `python3 paper-track/frec_offset.py <file>` (its docstring defines the fields and the pace window;
+    long-only from the 2026-12-22 transition). Report a small table: Frec losses this week and this year, the harvest rate, strategy
+    gains this year, the loss carried in (ask the owner until they have given it; null = not known), cover, projected cover, and the
+    status. On BEHIND or FALLING BEHIND put it at the top of the entry and lead that day's push with `FREC <status>, cover <$>`; say
+    that long-short is the owner's option and what it costs. Other accounts' gains count for tax year 2026 only (owner 2026-12-23).
+    Never change anything at Frec. These figures go in the weekly report only: never under `data/`, in a commit or on the
+    dashboard (its link is public). If the connector is unavailable, say so in the entry and carry on.
   - **December year-end wash check** (owner 2026-11-11; every Friday report from the first Friday of December
     through the last Friday of January). List each loss sale in the prior 30 days that is still open to a wash
     (symbol, date, shares, realized loss, the date its 30-day window closes) and say, for each, whether the

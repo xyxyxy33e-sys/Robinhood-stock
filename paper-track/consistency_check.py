@@ -1707,3 +1707,12 @@ def check_signal_price_guard():
 
 
 check_signal_price_guard()
+
+
+def check_frec_offset():
+    """Frec tax-loss offset arithmetic and status lines (owner 2026-12-23; weekly report only)."""
+    import frec_offset
+    print('OK:', frec_offset._test())
+
+
+check_frec_offset()
