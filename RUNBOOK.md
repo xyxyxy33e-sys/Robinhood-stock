@@ -201,7 +201,10 @@ Thu 31 Dec 2026). Do these before the dashboard:
     `get_realized_pnl` for this account, all asset classes, over the same dates (`start_date` / `end_date`). Write the input JSON
     in the scratchpad and run `python3 paper-track/frec_offset.py <file>` (its docstring defines the fields and the pace window;
     long-only from the 2026-12-22 transition). Report a small table: Frec losses this week and this year, the harvest rate, strategy
-    gains this year, the loss carried in (ask the owner until they have given it; null = not known), cover, projected cover, and the
+    gains this year, the loss carried in (owner 2026-12-23: until they give the filed figure at tax time, use the two-account estimate and mark it
+    provisional, `"carry_provisional": true`: Frec's 2026 `netRealizedGainLoss` plus this account's 2026 realized P&L, all asset
+    classes, both for 1 Jan - 31 Dec 2026; if the sum is a loss, carry = its size less $3,000. Re-query both each time. It is
+    too high if other accounts had net gains; when the owner gives the filed figure, use that and drop the flag), cover, projected cover, and the
     status. On BEHIND or FALLING BEHIND put it at the top of the entry and lead that day's push with `FREC <status>, cover <$>`; say
     that long-short is the owner's option and what it costs. Other accounts' gains count for tax year 2026 only (owner 2026-12-23).
     Never change anything at Frec. These figures go in the weekly report only: never under `data/`, in a commit or on the

@@ -9,6 +9,7 @@ Input (USD; losses negative, as both brokers report them):
    "frec_ytd": -20000,                      Frec netRealizedGainLoss, 1 Jan .. date (after its wash-sale adjustment)
    "strat_ytd": 35000,                      strategy account realized P&L, all asset classes, same dates
    "carry": 78000,                          loss carried in from last year (positive); null = not known yet
+   "carry_provisional": true,                optional: the carry is the two-account estimate, not the filed figure
    "since": "2027-01-01",                   start of the pace window: the latest of date - 91 days, 1 Jan and the last
                                             Frec strategy change
    "frec_window": -9000, "strat_window": 12000}   the same two figures over since .. date
@@ -45,7 +46,8 @@ def show(x, o):
     m = lambda v: f"{'-' if v < 0 else '+'}${abs(v):,.0f}"
     print(f"FREC OFFSET {x['date']}: {o['status']} -- cover {m(o['cover'])}")
     print(f"  Frec net realized {m(float(x['frec_ytd']))}; strategy net realized {m(float(x['strat_ytd']))}; carried in "
-          + (m(float(x['carry'])) if o['carry_known'] else 'NOT KNOWN (counted as $0)'))
+          + (m(float(x['carry'])) + (' (PROVISIONAL: other accounts not counted, may be too high)' if x.get('carry_provisional')
+                                     else '') if o['carry_known'] else 'NOT KNOWN (counted as $0)'))
     if o['projected'] is None:
         print(f"  pace: window is {o['days']} days, needs {MIN_DAYS}")
     else:
