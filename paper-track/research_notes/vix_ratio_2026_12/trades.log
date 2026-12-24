@@ -1,0 +1,86 @@
+
+real WINS 18
+2024-07-31 2024-08-02   2d  +35.1% nav  +6.0 | VIX 16.4 ratio 0.96 vol 21% st D w 35% QQQ20d -3% | worst +0% best +35% | VIX > VIX3M
+2026-11-04 2026-11-05   1d  +29.7% nav +10.4 | VIX 16.6 ratio 0.88 vol 20% st D w 35% QQQ20d -9% | worst +0% best +30% | VIX > VIX3M
+2026-11-11 2026-11-17   4d  +24.1% nav  +7.8 | VIX 17.5 ratio 0.91 vol 31% st D w 35% QQQ20d -5% | worst +0% best +24% | VIX > VIX3M
+2026-12-02 2026-12-10   6d  +20.7% nav  +7.1 | VIX 18.2 ratio 0.90 vol 42% st E w 35% QQQ20d -3% | worst +0% best +21% | VIX > VIX3M
+2021-12-23 2022-01-26  22d  +20.4% nav  +7.7 | VIX 18.0 ratio 0.77 vol 22% st A w 26% QQQ20d -0% | worst -13% best +20% | VIX > VIX3M
+2018-02-23 2018-03-01   4d  +17.0% nav  +1.2 | VIX 16.5 ratio 0.94 vol 25% st A w 7% QQQ20d -0% | worst -4% best +17% | VIX > VIX3M
+2025-03-24 2025-03-31   5d  +13.4% nav  +4.6 | VIX 17.5 ratio 0.92 vol 25% st E w 35% QQQ20d -6% | worst +0% best +14% | VIX > VIX3M
+2018-11-16 2018-11-20   2d  +12.1% nav  +4.1 | VIX 18.1 ratio 0.94 vol 33% st E w 35% QQQ20d -3% | worst +0% best +12% | VIX > VIX3M
+2019-08-19 2019-08-23   4d  +11.4% nav  +0.8 | VIX 16.9 ratio 0.92 vol 21% st D w 9% QQQ20d -2% | worst -2% best +11% | state D
+2018-11-07 2018-11-12   3d  +10.5% nav  +3.6 | VIX 16.4 ratio 0.93 vol 32% st D w 35% QQQ20d +2% | worst -1% best +11% | VIX > VIX3M
+2018-03-06 2018-03-22  12d   +8.4% nav  +5.1 | VIX 18.4 ratio 0.95 vol 26% st A w 8% QQQ20d +7% | worst -12% best +8% | VIX > VIX3M
+2018-11-28 2018-12-06   5d   +7.9% nav  -0.2 | VIX 18.5 ratio 0.96 vol 32% st E w 35% QQQ20d +2% | worst -6% best +8% | VIX > VIX3M
+2025-11-13 2025-11-18   3d   +7.6% nav  +2.1 | VIX 20.0 ratio 0.92 vol 21% st A w 29% QQQ20d +1% | worst -2% best +8% | VIX > VIX3M
+2018-04-17 2018-04-20   3d   +4.9% nav  +0.4 | VIX 15.2 ratio 0.91 vol 27% st A w 9% QQQ20d -1% | worst +0% best +5% | state D
+2019-01-11 2019-01-22   6d   +2.8% nav  +0.4 | VIX 18.2 ratio 0.92 vol 36% st C w 16% QQQ20d -3% | worst -6% best +3% | VIX > VIX3M
+2024-08-13 2024-09-10  19d   +2.0% nav  -4.0 | VIX 18.1 ratio 0.91 vol 27% st D w 35% QQQ20d -7% | worst -12% best +11% | state D
+2025-01-15 2025-01-16   1d   +0.2% nav  +0.0 | VIX 16.1 ratio 0.88 vol 20% st D w 2% QQQ20d -3% | worst +0% best +0% | state D
+2026-10-30 2026-11-02   1d   +0.1% nav  +0.0 | VIX 19.4 ratio 0.93 vol 22% st D w 35% QQQ20d -8% | worst +0% best +0% | state D
+  mean +12.7% median +10.9% | sum nav +57.3 | median days 4 VIX 17.7 ratio 0.92 vol 26% QQQ20d -2.6% | late 2
+
+real LOSSES 14
+2025-01-17 2025-02-04  11d   -0.3% nav  -0.1 | VIX 16.0 ratio 0.88 vol 21% st A w 4% QQQ20d -3% | worst -5% best +2% | QQQ vol < 20%
+2025-05-12 2025-06-03  15d   -0.4% nav  +1.1 | VIX 18.4 ratio 0.91 vol 50% st A w 21% QQQ20d +12% | worst -1% best +12% | QQQ vol < 20%
+2024-09-11 2024-09-13   2d   -1.1% nav  -0.1 | VIX 17.7 ratio 0.90 vol 27% st D w 9% QQQ20d +1% | worst -1% best +0% | state D
+2026-04-14 2026-05-04  14d   -1.4% nav  -0.0 | VIX 18.4 ratio 0.88 vol 22% st A w 3% QQQ20d +5% | worst -3% best +3% | QQQ vol < 20%
+2019-09-24 2019-09-25   1d   -2.2% nav  -0.1 | VIX 17.1 ratio 0.92 vol 20% st A w 3% QQQ20d +2% | worst -2% best +0% | QQQ vol < 20%
+2026-05-05 2026-05-08   3d   -2.3% nav  -0.6 | VIX 17.4 ratio 0.83 vol 20% st A w 23% QQQ20d +16% | worst -3% best +0% | QQQ vol < 20%
+2018-05-02 2018-05-09   5d   -6.2% nav  -0.9 | VIX 16.0 ratio 0.93 vol 28% st D w 35% QQQ20d +1% | worst -6% best +2% | state D
+2023-01-13 2023-03-29  51d   -6.5% nav  +4.1 | VIX 18.4 ratio 0.87 vol 23% st C w 4% QQQ20d -2% | worst -11% best +16% | VIX -25%
+2019-06-04 2019-06-25  15d   -6.7% nav  -1.3 | VIX 17.0 ratio 0.96 vol 20% st E w 35% QQQ20d -8% | worst -11% best +0% | QQQ vol < 20%
+2019-08-29 2019-09-06   5d   -8.0% nav  -0.5 | VIX 17.9 ratio 0.94 vol 24% st D w 6% QQQ20d -1% | worst -8% best +5% | state D
+2026-06-05 2026-06-15   6d  -10.7% nav  -3.3 | VIX 21.5 ratio 0.99 vol 22% st A w 30% QQQ20d +1% | worst -11% best +6% | VIX -25%
+2021-04-01 2021-04-21  13d  -11.0% nav  -1.5 | VIX 17.3 ratio 0.83 vol 29% st A w 11% QQQ20d +7% | worst -11% best +0% | QQQ vol < 20%
+2019-01-25 2019-02-15  15d  -12.5% nav  -1.3 | VIX 17.4 ratio 0.93 vol 32% st C w 13% QQQ20d +8% | worst -12% best +4% | QQQ vol < 20%
+2016-03-01 2016-03-21  14d  -17.3% nav  -0.7 | VIX 17.7 ratio 0.87 vol 26% st C w 8% QQQ20d +1% | worst -17% best +0% | VIX -25%
+  mean -6.2% median -6.3% | sum nav -5.2 | median days 12 VIX 17.6 ratio 0.91 vol 23% QQQ20d +1.4% | late 1
+
+proxy WINS 2
+2012-07-27 2012-07-31   2d   +4.9% nav  +0.2 | VIX 16.7 ratio 0.85 vol 20% st A w 3% QQQ20d +4% | worst +0% best +5% | QQQ vol < 20%
+2014-10-28 2014-10-30   2d   +2.0% nav  +0.1 | VIX 14.4 ratio 0.87 vol 20% st A w 3% QQQ20d +1% | worst +0% best +2% | QQQ vol < 20%
+  mean +3.5% median +3.5% | sum nav +0.2 | median days 2 VIX 15.5 ratio 0.86 vol 20% QQQ20d +2.8% | late 0
+
+proxy LOSSES 3
+2014-10-31 2014-11-05   3d   -0.2% nav  -0.0 | VIX 14.0 ratio 0.85 vol 20% st A w 3% QQQ20d +3% | worst -0% best +2% | QQQ vol < 20%
+2015-10-07 2015-10-15   6d  -10.9% nav  -0.5 | VIX 18.4 ratio 0.89 vol 28% st C w 10% QQQ20d +2% | worst -11% best +0% | QQQ vol < 20%
+2012-06-29 2012-07-13   9d  -12.2% nav  -1.2 | VIX 17.1 ratio 0.84 vol 22% st A w 8% QQQ20d +6% | worst -12% best +0% | state D
+  mean -7.8% median -10.9% | sum nav -1.7 | median days 6 VIX 17.1 ratio 0.85 vol 22% QQQ20d +3.3% | late 0
+
+open:
+2026-12-18 2026-12-23   3d   -2.6% nav  -0.4 | VIX 17.4 ratio 0.86 vol 40% st C w 17% QQQ20d +5% | worst -3% best +0% | open
+
+by entry condition, real 2015-26: n, won, mean, median, sum of NAV points
+  vix <= median 17.6          16   56%   +6.6%   +2.5%  +29.3
+     not                      16   56%   +2.3%   +1.1%  +22.8
+  ratio <= median 0.917       16   50%   +4.3%   -0.1%  +33.7
+     not                      16   62%   +4.5%   +5.4%  +18.3
+  vol <= median 0.25          16   50%   +5.0%   -0.1%  +29.8
+     not                      16   62%   +3.9%   +3.8%  +22.2
+  q <= median -0.0053         16   75%   +8.4%   +3.8%  +39.9
+     not                      16   38%   +0.4%   -1.2%  +12.2
+  bought with VIX > 18.5       3   67%   -1.0%   +0.1%   -1.1
+     not                      29   55%   +5.0%   +2.0%  +53.2
+  ratio <= 0.86                3   33%   +2.3%   -2.3%   +5.6
+     not                      29   59%   +4.6%   +2.0%  +46.4
+  vol >= 30%                   8   75%   +8.2%   +9.2%  +22.6
+     not                      24   50%   +3.2%   -0.1%  +29.5
+  state A                     12   42%   +2.5%   -0.4%  +12.1
+     not                      20   65%   +5.6%   +2.4%  +40.0
+     not                      32   56%   +4.4%   +1.1%  +52.1
+  state C                      4   25%   -8.4%   -9.5%   +2.5
+     not                      28   61%   +6.3%   +3.4%  +49.6
+  state D                     11   73%   +8.9%   +2.0%  +23.3
+     not                      21   48%   +2.1%   -0.3%  +28.8
+  state E                      5   80%   +9.5%  +12.1%  +14.2
+     not                      27   52%   +3.5%   +0.1%  +37.9
+     not                      32   56%   +4.4%   +1.1%  +52.1
+2016 1 won 0 nav -0.7
+2018 7 won 6 nav +13.4
+2019 6 won 2 nav -1.9
+2021 2 won 1 nav +6.2
+2023 1 won 0 nav +4.1
+2024 3 won 2 nav +2.0
+2025 5 won 3 nav +7.7
+2026 7 won 4 nav +21.4
