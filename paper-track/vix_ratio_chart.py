@@ -84,6 +84,8 @@ def line(end):
     hi = max(v.get('vix_high') or 0, r[end][1]) if held and held[-1][1] is None and v.get('allowed') else None
     out = dict(d=[[d, round(r[d][0], 3), round(r[d][1], 2)] for d in sorted(r)], held=held, run=late, buy=S.VIXM_ENTRY_VIX,
                calm=round(hi * (1 - S.VIXM_FADE), 2) if hi else None, cap=S.VIXM_CAP_SESSIONS, day=None)
+    x = (rs.get(end) or {}).get('reading') or {}            # full C: no VIXY from the next run (VIXM_OFF_FULL_C)
+    out['off'] = bool(S.VIXM_OFF_FULL_C and x.get('state') == 'C' and x.get('eff') == 'C')
     if hi and S.VIXM_CAP_SESSIONS:                      # sessions since VIXY came on; runs before 2026-12-24 15:50 have no cap_n
         out['day'] = v['cap_n'] if v.get('cap_n') is not None else sum(held[-1][0] < d <= end for d in rs)
     out['bt'], out['btEnd'] = model_spells(start, end)
