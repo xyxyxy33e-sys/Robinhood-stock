@@ -1158,6 +1158,9 @@ def check_vixm_overlay():
     w6 = S.live_target_weights_with_vixm('D', False, 0.30, 'D', gated, 0.5, _at('D'), on)
     assert all(abs(x - y) < 1e-12 for x, y in zip(w6, (0, 0, 0, 0, 0.35, 0.65))), "a gated D2 day is all cash, and the sleeve stays on"
     assert not S.vixm_blocked('A', 'A', d2, 0.5) and S.vixm_blocked('D', 'D', d2, 0.5)
+    # full C only (owner 2026-12-24): macro C with effective C is off; fast C (macro F) and C lifted to A by the fast read keep it
+    assert S.VIXM_OFF_FULL_C and S.vixm_blocked('C', 'C', d2, 0.5) and not S.vixm_blocked('F', 'C', d2, 0.5)
+    assert S.effective_state('F', 'C') == 'C' and S.effective_state('C', 'A') == 'A' and not S.vixm_blocked('C', 'A', d2, 0.5)
     try:
         S.validate_weights_live('E', 0, 0, 0, 0, 0.9, 0.1)
     except S.WeightSanityError:

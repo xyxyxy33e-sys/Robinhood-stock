@@ -1941,11 +1941,19 @@ def apply_vixm(weights5, vixm):
 # max DD unchanged, bootstrap P(not better) 0.40 -- inside noise, an owner decision. Entering or
 # leaving D2 is already a regime trigger (zone change), so no new rebalance rule is needed.
 VIXM_OFF_D_ZONES = ('D2',)
+# 2026-12-24, owner ("I'd go for 2.162"): no VIXY in FULL C, i.e. when the macro state itself is C (and effective C). In fast C
+# (macro F lifted to C by the 20/100 read) the sleeve stays on. Real 2015-26 53.7% / 2.158 -> 53.9% / 2.162, max DD unchanged
+# (research_notes/vix_ratio_2026_12, no_c.py): a tie on 28 sessions, an owner decision. The latch and the session cap keep
+# counting while the sleeve is blocked.
+VIXM_OFF_FULL_C = True
 
 
 def vixm_blocked(state, fast_state, gaps, breadth_pct, zone=None):
     """True when the VIXM sleeve is switched off for this session's row: an ungated
-    effective-D day whose ladder zone (the buffered `zone` when given) is in VIXM_OFF_D_ZONES."""
+    effective-D day whose ladder zone (the buffered `zone` when given) is in VIXM_OFF_D_ZONES,
+    or a full-C day (macro C and effective C, VIXM_OFF_FULL_C)."""
+    if VIXM_OFF_FULL_C and state == 'C' and effective_state(state, fast_state) == 'C':
+        return True
     if effective_state(state, fast_state) != 'D' or not isinstance(gaps, dict):
         return False
     if D_GATE_ENABLED and d_gate_active(state, breadth_pct, gaps.get(200)):
@@ -1959,7 +1967,7 @@ def live_target_weights_with_vixm(state, micro_agrees, vol, fast_state, gaps, br
     existing guard and overlay, unchanged) followed by apply_vixm(). Returns
     6 legs in LIVE_LEGS order. `vixm` is REQUIRED: vixm_state(...) or, when
     the index data cannot be had, vixm_unavailable(reason). From 2026-10-22 the
-    sleeve is off in the D ladder zones in VIXM_OFF_D_ZONES (D2)."""
+    sleeve is off in the D ladder zones in VIXM_OFF_D_ZONES (D2), from 2026-12-24 also in full C."""
     if not isinstance(vixm, dict) or 'allowed' not in vixm or 'available' not in vixm:
         raise MissingOverlayInputs(
             "vixm is required: pass vixm_state(dates, px, vix, vix3m, as_of=<date>) "

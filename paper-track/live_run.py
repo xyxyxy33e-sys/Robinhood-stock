@@ -628,6 +628,10 @@ def cmd_signal(inp, write=True):
             changed.append(f"D zone {rp.get('d_zone')}->{r.get('d_zone')}")
         if bool(vx.get('allowed')) != bool(vx_prev.get('allowed')):
             changed.append(f"VIXM {'in' if vx.get('allowed') else 'out'}")
+        else:                                               # same signal, but the state switched the sleeve (full C or D2, vixm_blocked)
+            vi = list(LEGS).index(S.VIXM_INSTRUMENT)
+            if (w6[vi] > 0) != (w6_prev[vi] > 0):
+                changed.append(f"VIXY {'on' if w6[vi] > 0 else 'off'} by state ({rp['state']}/{rp['eff']} -> {r['state']}/{r['eff']})")
         de, de_prev = (S.deep_e_active(x['state'], x['fast'], x['gaps'], x['date'], latched=x.get('deep_e'))
                        for x in (r, rp))
         if de != de_prev:
@@ -726,6 +730,8 @@ def cmd_signal(inp, write=True):
         hi = f", VIX high since entry {vz['vix_high']:.2f}" if vz.get('vix_high') else ''
         print(f"      latch {'ON' if vz['on'] else 'off'}, stress {'yes' if vz['stress'] else 'no'}, "
               f"allowed {'YES' if vz['allowed'] else 'no'}{', faded' if vz.get('faded') else ''}{hi}")
+        if vz['allowed'] and S.vixm_blocked(r['state'], r['fast'], g, r['breadth_pct'], r.get('d_zone')):
+            print(f"      sleeve OFF in this state ({'full C' if r['eff'] == 'C' else 'D2'}): the signal is on, no VIXY is held")
         if S.VIXM_CAP_SESSIONS is not None and (vz.get('capped') or vz.get('cap_n') is not None):
             print(f"      session cap: sold {vz['capped']}, waiting for a buy-back signal" if vz.get('capped') else
                   f"      session cap: day {vz['cap_n']} of {S.VIXM_CAP_SESSIONS}")

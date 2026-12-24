@@ -5,6 +5,7 @@ this module imports it and adds them as the default:
   1. gross cap 2.0x          (state.GROSS_CAP / apply_gross_cap; MC engine cfg['gross_cap'])
   2. volatility sleeve = VIXY at 35% of the cash leg (state.VIXM_INSTRUMENT / VIXM_CASH_SHARE),
      full VIXY history 2011- so it also runs on the proxy panel (off before 2011-01-04)
+  2b. from 2026-12-24 the sleeve has a 15-session cap with buy-back (state.vixm_cap) and is off in full C (state.VIXM_OFF_FULL_C)
   3. D gate read on the day's high "L1" (state.DGATE_HIGH_ENABLED / gate_gap200): the gap-to-200d half of
      the gate reads max(close, high) against the 200-day SMA; the trade still fills at the close.
 
@@ -157,7 +158,8 @@ def build(track='real', **kw):
     names = ['core', 'tqqq', 'qld', 'xlu']; used = np.zeros_like(cash)
     vr, vfirst = _vixy_rets(ds, c['vixy_source'])
     if c['sleeve_share'] and (real or c['sleeve_proxy']):
-        allowed = _latch(real, sg) & ~((eff == 3) & ~gate & (z == 2)) & np.array([d >= vfirst for d in ds])
+        full_c = (eff == 2) & (np.asarray(sg['macro'][0]) == 2) & S.VIXM_OFF_FULL_C
+        allowed = _latch(real, sg) & ~((eff == 3) & ~gate & (z == 2)) & ~full_c & np.array([d >= vfirst for d in ds])
         v = np.where(allowed, cash * c['sleeve_share'], 0.0)
         legs.append(vr); W.append(v); names.append('vixy'); used = v.copy(); key = key + allowed.astype(np.int64) * 100000
     gp = np.nan_to_num(sg['gaps'][200][0], nan=9.0)
