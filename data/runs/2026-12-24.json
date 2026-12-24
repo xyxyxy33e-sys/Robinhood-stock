@@ -1,0 +1,324 @@
+{
+ "date": "2026-12-24",
+ "time": "12:50",
+ "prev": "2026-12-23",
+ "notes": [
+  "VIXM: filled 2 missing closes from Yahoo"
+ ],
+ "legs": [
+  "SPY",
+  "TQQQ",
+  "QLD",
+  "VIXY",
+  "QQQ",
+  "SQQQ",
+  "BOXX"
+ ],
+ "core_note": "",
+ "reading": {
+  "date": "2026-12-24",
+  "state": "C",
+  "fast": "C",
+  "eff": "C",
+  "gaps": {
+   "100": -0.026641562552473963,
+   "150": -0.03366639265625626,
+   "200": -0.010811493007886419
+  },
+  "micro": false,
+  "vol": 0.38125652719582553,
+  "d_zone": null,
+  "d_zone_plain": null,
+  "mult": 0.5245811828351299,
+  "breadth_pct": 0.7162698412698413,
+  "x60": 0.005880581563439069,
+  "d_flags": [
+   false,
+   true
+  ],
+  "qqq_high": 683.4863,
+  "gap200_gate": -0.010811493007886419,
+  "d_gate": false,
+  "raw_votes": 0,
+  "a_trim": {
+   "date": "2026-12-24",
+   "eff": "C",
+   "in_a": false,
+   "spell_start": null,
+   "base": null,
+   "raw": 0,
+   "held": 0
+  },
+  "deep_e": false
+ },
+ "prev_reading": {
+  "date": "2026-12-23",
+  "state": "F",
+  "fast": "C",
+  "eff": "C",
+  "gaps": {
+   "100": -0.032734301570210844,
+   "150": -0.039432084040639026,
+   "200": -0.015878237781812854
+  },
+  "micro": false,
+  "vol": 0.3868601237381109,
+  "d_zone": null,
+  "d_zone_plain": null,
+  "mult": 0.5169827225082319,
+  "breadth_pct": 0.7083333333333334,
+  "x60": 0.0034994800746521726,
+  "d_flags": [
+   false,
+   true
+  ],
+  "qqq_high": 675.99,
+  "gap200_gate": -0.015878237781812854,
+  "d_gate": false,
+  "raw_votes": 0,
+  "a_trim": {
+   "date": "2026-12-23",
+   "eff": "C",
+   "in_a": false,
+   "spell_start": null,
+   "base": null,
+   "raw": 0,
+   "held": 0
+  },
+  "deep_e": false
+ },
+ "vixm": {
+  "on": true,
+  "stress": true,
+  "allowed": true,
+  "faded": false,
+  "vix": 14.955,
+  "vix3m": 18.78,
+  "ratio": 0.7963258785942492,
+  "vol": 0.38125652719582553,
+  "vix_high": 17.39,
+  "as_of": "2026-12-24",
+  "available": true,
+  "panic": false
+ },
+ "vixm_prev": {
+  "on": true,
+  "stress": true,
+  "allowed": true,
+  "faded": false,
+  "vix": 15.68,
+  "vix3m": 19.16,
+  "ratio": 0.8183716075156576,
+  "vol": 0.3868601237381109,
+  "vix_high": 17.39,
+  "as_of": "2026-12-23",
+  "available": true,
+  "panic": false
+ },
+ "vixm_note": "VIX 14.96 = median of Robinhood 14.95 (0m), Yahoo 14.96 (15m) (history CBOE); VIX3M history CBOE; VIX3M 18.78 = median of Yahoo 18.78 (15m); ratio 0.796",
+ "quotes": {
+  "QQQ": {
+   "last": 681.11,
+   "bid": 681.13,
+   "ask": 681.15,
+   "close": 677.26,
+   "close_date": "2026-12-23",
+   "last_trade_date": "2026-12-24"
+  },
+  "QQEW": {
+   "last": 150.71,
+   "bid": 150.67,
+   "ask": 150.74,
+   "close": 149.985,
+   "close_date": "2026-12-23",
+   "last_trade_date": "2026-12-24"
+  },
+  "SPY": {
+   "last": 739.46,
+   "bid": 739.46,
+   "ask": 739.48,
+   "close": 734.44,
+   "close_date": "2026-12-23",
+   "last_trade_date": "2026-12-24"
+  },
+  "TQQQ": {
+   "last": 54.5833,
+   "bid": 54.58,
+   "ask": 54.59,
+   "close": 53.72,
+   "close_date": "2026-12-23",
+   "last_trade_date": "2026-12-24"
+  },
+  "QLD": {
+   "last": 77.85,
+   "bid": 77.88,
+   "ask": 77.89,
+   "close": 77.05,
+   "close_date": "2026-12-23",
+   "last_trade_date": "2026-12-24"
+  },
+  "VIXY": {
+   "last": 17.6177,
+   "bid": 17.6,
+   "ask": 17.62,
+   "close": 17.97,
+   "close_date": "2026-12-23",
+   "last_trade_date": "2026-12-24"
+  },
+  "SQQQ": {
+   "last": 38.04,
+   "bid": 38.03,
+   "ask": 38.04,
+   "close": 38.64,
+   "close_date": "2026-12-23",
+   "last_trade_date": "2026-12-24"
+  },
+  "BOXX": {
+   "last": 119.57,
+   "bid": 119.56,
+   "ask": 119.57,
+   "close": 119.55,
+   "close_date": "2026-12-23",
+   "last_trade_date": "2026-12-24"
+  },
+  "VTI": {
+   "last": 364.5,
+   "bid": 364.51,
+   "ask": 364.53,
+   "close": 362.11,
+   "close_date": "2026-12-23",
+   "last_trade_date": "2026-12-24"
+  }
+ },
+ "positions": {
+  "SPY": 479.198702,
+  "VIXY": 6556.156376,
+  "BOXX": 1879.506891
+ },
+ "idle_cash": 0.0,
+ "total_value": 694530.03,
+ "target": [
+  0.5245811828351299,
+  0.0,
+  0.0,
+  0.16639658600770452,
+  0.0,
+  0.0,
+  0.3090222311571656
+ ],
+ "target_prev": [
+  0.5169827225082319,
+  0.0,
+  0.0,
+  0.16905604712211883,
+  0.0,
+  0.0,
+  0.3139612303696493
+ ],
+ "held": [
+  0.5101986334283055,
+  0.0,
+  0.0,
+  0.16630583444383992,
+  0.0,
+  0.0,
+  0.32357512166445845
+ ],
+ "drift": 0.029026191477981828,
+ "decision": false,
+ "why": "drift 2.9% within band 5%",
+ "regime_changed": [],
+ "orders": [],
+ "sweep": {},
+ "pushes": [
+  "Regime shift: macro F -> C (bounce in downtrend)"
+ ],
+ "status": "signal",
+ "input": {
+  "date": "2026-12-24",
+  "time": "12:50",
+  "quotes": {
+   "QQQ": {
+    "last": 681.11,
+    "bid": 681.13,
+    "ask": 681.15,
+    "close": 677.26,
+    "close_date": "2026-12-23",
+    "last_trade_date": "2026-12-24"
+   },
+   "QQEW": {
+    "last": 150.71,
+    "bid": 150.67,
+    "ask": 150.74,
+    "close": 149.985,
+    "close_date": "2026-12-23",
+    "last_trade_date": "2026-12-24"
+   },
+   "SPY": {
+    "last": 739.46,
+    "bid": 739.46,
+    "ask": 739.48,
+    "close": 734.44,
+    "close_date": "2026-12-23",
+    "last_trade_date": "2026-12-24"
+   },
+   "TQQQ": {
+    "last": 54.5833,
+    "bid": 54.58,
+    "ask": 54.59,
+    "close": 53.72,
+    "close_date": "2026-12-23",
+    "last_trade_date": "2026-12-24"
+   },
+   "QLD": {
+    "last": 77.85,
+    "bid": 77.88,
+    "ask": 77.89,
+    "close": 77.05,
+    "close_date": "2026-12-23",
+    "last_trade_date": "2026-12-24"
+   },
+   "VIXY": {
+    "last": 17.6177,
+    "bid": 17.6,
+    "ask": 17.62,
+    "close": 17.97,
+    "close_date": "2026-12-23",
+    "last_trade_date": "2026-12-24"
+   },
+   "SQQQ": {
+    "last": 38.04,
+    "bid": 38.03,
+    "ask": 38.04,
+    "close": 38.64,
+    "close_date": "2026-12-23",
+    "last_trade_date": "2026-12-24"
+   },
+   "BOXX": {
+    "last": 119.57,
+    "bid": 119.56,
+    "ask": 119.57,
+    "close": 119.55,
+    "close_date": "2026-12-23",
+    "last_trade_date": "2026-12-24"
+   },
+   "VTI": {
+    "last": 364.5,
+    "bid": 364.51,
+    "ask": 364.53,
+    "close": 362.11,
+    "close_date": "2026-12-23",
+    "last_trade_date": "2026-12-24"
+   }
+  },
+  "vix": 14.95,
+  "qqq_high": 683.4863,
+  "positions": {
+   "SPY": 479.198702,
+   "VIXY": 6556.156376,
+   "BOXX": 1879.506891
+  },
+  "idle_cash": 0.0,
+  "total_value": 694530.03
+ }
+}
