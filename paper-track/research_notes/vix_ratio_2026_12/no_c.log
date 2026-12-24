@@ -1,0 +1,14 @@
+live (with cap)  53.7/2.158/-16.7
+no VIXY in C                53.7/2.154/-16.7 | -0.007 -0.001 +0.004 | lag1 +0.003
+no VIXY in full C only      53.9/2.162/-16.7 | +0.009 -0.001 +0.000 | lag1 +0.005
+no VIXY in fast C only      53.5/2.151/-16.7 | -0.015 +0.000 +0.004 | lag1 -0.002
+half size in C              53.7/2.156/-16.7 | -0.003 -0.000 +0.002 | lag1 +0.002
+1.5x size in C              53.8/2.159/-16.7 | +0.001 +0.000 -0.002 | lag1 -0.002
+days 37 stretches 6
+  2016-03-01 to 2016-03-21 14d  VIXY  -17.3%  effect on account -0.7  core leg +3.3
+  2018-12-03 to 2018-12-06  2d  VIXY  +15.2%  effect on account +2.0  core leg -2.1
+  2019-01-11 to 2019-01-22  6d  VIXY   +2.8%  effect on account +0.4  core leg +0.8
+  2019-01-25 to 2019-02-05  7d  VIXY   -9.4%  effect on account -1.3  core leg +1.7
+  2023-01-13 to 2023-01-20  4d  VIXY   +1.1%  effect on account +0.1  core leg -0.5
+  2026-12-18 to 2026-12-24  4d  VIXY   -4.6%  effect on account -0.8  core leg +0.5
+bootstrap dSharpe 5%, 95%, share not better: [-0.022, 0.01, 0.611]
