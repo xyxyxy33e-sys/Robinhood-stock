@@ -1750,6 +1750,7 @@ def circuit_breaker_check(actual_total_value, implied_total_value, tol=0.02):
 #          since VIXM was bought in the current stress stretch; no re-buy
 #          until QQQ vol has dipped below 0.20 and come back (or the latch
 #          resets). The spike is over and VIXM is pure decay from there.
+#   cap    sold after VIXM_CAP_SESSIONS (15) sessions, bought back on a quick signal (vixm_cap, 2026-12-24).
 #   size   VIXM = VIXM_CASH_SHARE (0.75) x the cash leg; the rest stays BOXX.
 #
 # Evidence (2016-08..2026-08, the Regime Tape weights, real instruments, 4bp):
@@ -1793,6 +1794,13 @@ VIXM_EXIT_RATIO = 1.0
 VIXM_MIN_VOL = 0.20          # == VOL_TARGET_PA; frozen
 VIXM_CASH_SHARE = 0.35          # 2026-11-11: VIXY at 35% (was VIXM at 75%)
 VIXM_FADE = 0.25
+# Session cap with buy-back (owner 2026-12-24, "Add it"; research_notes/vixy_exit_2026_12, cap15.py / cap15n.py): the sleeve is sold
+# VIXM_CAP_SESSIONS sessions after it came on, and comes back while the signal is still on as soon as ANY of these holds against the
+# sale day: VIX up 3% from its low since, VIXY 3% below its price then, QQQ 1% below its high since. A buy-back restarts the count.
+# Real 2015-26 53.7% / 2.152 -> 53.7% / 2.158, max DD unchanged: a tie, 6 sessions out of VIXY in 11 years, and 13/14/16/17/18
+# sessions are all below no cap. An owner decision, not a measured edge. None = no cap (needed to reproduce studies before 2026-12-24).
+VIXM_CAP_SESSIONS = 15
+VIXM_REBUY = dict(vix_up=0.03, vixy_down=0.03, qqq_down=0.01)
 LIVE_LEGS = ('core', 'tqqq', 'qld', 'xlu', 'vixm', 'cash')
 
 
@@ -1830,10 +1838,38 @@ def vixm_series(dates, vix, vix3m, qqq_vol):
     return out
 
 
+def vixm_cap(out, vixy_px, qqq_px):
+    """Apply the session cap to a vixm_series() replay. Returns a new dict; `allowed` is switched off while the cap has the sleeve out,
+    and each day gains cap_n (sessions since the sleeve came on, None when off) and capped (sale date while out, else None).
+    A buy-back test whose price is missing is skipped (old dates before the VIXY file); vixm_state refuses that for today."""
+    if VIXM_CAP_SESSIONS is None:
+        return out
+    res, n, sold, lo, p0, hi = {}, 0, None, None, None, None
+    for d in sorted(out):
+        o = dict(out[d], cap_n=None, capped=None)
+        if o['allowed']:
+            v, p, q = o['vix'], vixy_px.get(d), qqq_px.get(d)
+            if sold:
+                lo, hi = min(lo, v), max(hi or 0.0, q or 0.0)
+                if (v >= lo * (1 + VIXM_REBUY['vix_up']) or (p and p0 and p <= p0 * (1 - VIXM_REBUY['vixy_down']))
+                        or (q and q <= hi * (1 - VIXM_REBUY['qqq_down']))):
+                    sold, n = None, 0
+            elif n >= VIXM_CAP_SESSIONS:
+                sold, lo, p0, hi = d, v, p, q
+            if sold:
+                o['allowed'], o['capped'] = False, sold
+            else:
+                o['cap_n'], n = n, n + 1
+        else:
+            n, sold = 0, None
+        res[d] = o
+    return res
+
+
 VIXM_MIN_HISTORY = 250       # sessions of index history the latch must replay
 
 
-def vixm_state(dates, px, vix, vix3m, as_of=None, backfill=True):
+def vixm_state(dates, px, vix, vix3m, as_of=None, backfill=True, vixy=None):
     """THE live input for the VIXM sleeve: today's dict from vixm_series().
 
     dates/px: the SAME QQQ series (today's 15:5x snapshot appended) passed to
@@ -1843,7 +1879,7 @@ def vixm_state(dates, px, vix, vix3m, as_of=None, backfill=True):
     validated on, so it does not follow VOL_ESTIMATOR_MAX_ENABLED.) vix/vix3m:
     {date: close} with today's 15:5x readings appended (vol_curve.load_vix_inputs builds both). The latch is path
     dependent, so the whole index history is replayed every run -- no stored
-    state, and a missed run reconstructs it exactly.
+    state, and a missed run reconstructs it exactly. vixy: {date: VIXY price} incl. as_of, for the session cap (vixm_cap).
 
     Raises MissingOverlayInputs when today's VIX/VIX3M/QQQ reading is absent
     or the replay is too short; callers that cannot get the data must pass
@@ -1855,6 +1891,8 @@ def vixm_state(dates, px, vix, vix3m, as_of=None, backfill=True):
         raise MissingOverlayInputs(f"vixm_state: no QQQ close for {as_of}")
     if as_of not in vix or as_of not in vix3m:
         raise MissingOverlayInputs(f"vixm_state: no VIX/VIX3M reading for {as_of}")
+    if VIXM_CAP_SESSIONS is not None and not (vixy or {}).get(as_of):
+        raise MissingOverlayInputs(f"vixm_state: no VIXY price for {as_of} (the session cap needs it)")
     px2 = dict(px)
     if backfill and dates and os.path.exists(A_TRIM_BACKFILL_CSV):
         first = min(dates)
@@ -1872,7 +1910,7 @@ def vixm_state(dates, px, vix, vix3m, as_of=None, backfill=True):
     for d in idx_dates:
         if d in qset:
             vols[d] = realized_vol(qd, px2, as_of=d, lookback=VOL_LOOKBACK_DAYS)
-    out = vixm_series(idx_dates, vix, vix3m, vols)
+    out = vixm_cap(vixm_series(idx_dates, vix, vix3m, vols), vixy or {}, px2)
     if as_of not in out:
         raise MissingOverlayInputs(f"vixm_state: replay produced no reading for {as_of}")
     res = dict(out[as_of])

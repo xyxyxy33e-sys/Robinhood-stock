@@ -100,7 +100,8 @@ def main(path):
             return S.vixm_unavailable('no VIX inputs')
         vv = dict(vix)
         vv[today] = v
-        return S.vixm_state(dates, qq, vv, vix3m, as_of=today)
+        return S.vixm_state(dates, qq, vv, vix3m, as_of=today,
+                            vixy=dict(c['VIXY'], **{today: float(q['VIXY']['last'])}))
 
     r0, d0, qq0 = reading_at(q0)
     vx0 = vx_at(d0, qq0, vix0)

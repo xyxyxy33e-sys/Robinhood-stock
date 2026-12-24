@@ -314,15 +314,15 @@ def vix_inputs(dates, today, vix_now, notes):
     return vix, vix3m, note
 
 
-def vixm_pair(dates, qqq, today, prev, vix_now, notes):
+def vixm_pair(dates, qqq, today, prev, vix_now, notes, vixy=None):
     """(today's vixm input, prior session's, note). Never raises: a data failure becomes vixm_unavailable, on which
     cmd_signal raises the VIX DATA MISSING guard (no trade)."""
     try:
         vix, vix3m, note = vix_inputs(dates, today, vix_now, notes)
-        vx = S.vixm_state(dates, qqq, vix, vix3m, as_of=today)
+        vx = S.vixm_state(dates, qqq, vix, vix3m, as_of=today, vixy=vixy)
         vh = {d: v for d, v in vix.items() if d != today}
         v3h = {d: v for d, v in vix3m.items() if d != today}
-        vx_prev = S.vixm_state(dates[:-1], qqq, vh, v3h, as_of=prev)
+        vx_prev = S.vixm_state(dates[:-1], {d: v for d, v in qqq.items() if d != today}, vh, v3h, as_of=prev, vixy=vixy)
         return vx, vx_prev, note
     except Exception as e:   # noqa: BLE001
         notes.append(f'VIXM inputs unavailable: {e}')
@@ -494,7 +494,8 @@ def cmd_signal(inp, write=True):
     r = reading(dates, qqq, qqew, today, qqq_high=hi.get(today))
     rp = reading(dates[:-1], {d: v for d, v in qqq.items() if d != today},
                  {d: v for d, v in qqew.items() if d != today}, prev, qqq_high=hi.get(prev))
-    vx, vx_prev, vnote = vixm_pair(dates, qqq, today, prev, inp.get('vix'), notes)
+    vx, vx_prev, vnote = vixm_pair(dates, qqq, today, prev, inp.get('vix'), notes,
+                                   dict(c['VIXY'], **({today: float(q['VIXY']['last'])} if q.get('VIXY', {}).get('last') else {})))
 
     # core rotation (2026-12-17, core_rotation.py): the core leg trades the held candidate, or opens in the first
     # candidate (SPY, then VTI) with no loss sale inside the wash window
@@ -725,6 +726,9 @@ def cmd_signal(inp, write=True):
         hi = f", VIX high since entry {vz['vix_high']:.2f}" if vz.get('vix_high') else ''
         print(f"      latch {'ON' if vz['on'] else 'off'}, stress {'yes' if vz['stress'] else 'no'}, "
               f"allowed {'YES' if vz['allowed'] else 'no'}{', faded' if vz.get('faded') else ''}{hi}")
+        if S.VIXM_CAP_SESSIONS is not None and (vz.get('capped') or vz.get('cap_n') is not None):
+            print(f"      session cap: sold {vz['capped']}, waiting for a buy-back signal" if vz.get('capped') else
+                  f"      session cap: day {vz['cap_n']} of {S.VIXM_CAP_SESSIONS}")
     de_on = S.deep_e_active(r['state'], r['fast'], g, r['date'], latched=r.get('deep_e'))
     print(f"deep-E QQQ: {'ON' if de_on else 'off'} (effective {r['eff']}, 200d gap {g[200]*100:+.1f}%; "
           + ("in at %+.0f%%, out above %+.0f%%" % tuple(x * 100 for x in S.deep_e_lines(r['date'])))

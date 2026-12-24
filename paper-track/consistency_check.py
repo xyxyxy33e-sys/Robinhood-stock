@@ -1186,6 +1186,47 @@ def check_vixm_overlay():
 check_vixm_overlay()
 
 
+def check_vixm_cap():
+    """VIXY session cap with buy-back (owner 2026-12-24): sold on session 15, back on any one quick signal, count restarts, a signal that
+    goes off clears it, None switches it off, no VIXY price today = no reading, and it can only ever remove the sleeve."""
+    import state as S
+    assert S.VIXM_CAP_SESSIONS == 15 and S.VIXM_REBUY == dict(vix_up=0.03, vixy_down=0.03, qqq_down=0.01), "owner 2026-12-24"
+    n = 40
+    ds = [f'd{i:02d}' for i in range(n)]
+    base = lambda vix, off=(): {d: dict(on=True, stress=True, allowed=i not in off, faded=False, vix=vix[i]) for i, d in enumerate(ds)}
+    px = lambda v: dict(zip(ds, v))
+    flat = [16.0] * n
+    on = lambda o: [i for i, d in enumerate(ds) if o[d]['allowed']]
+    a = S.vixm_cap(base(flat), px([20.0] * n), px([600.0] * n))
+    assert on(a) == list(range(15)) and a['d04']['cap_n'] == 4 and a['d20']['capped'] == 'd15', 'sold on session 15, stays out while nothing moves'
+    step = lambda x, y, k=18: [x] * k + [y] * (n - k)
+    for lab, args in (('VIX +3%', (base(step(16.0, 16.49)), px([20.0] * n), px([600.0] * n))),
+                      ('VIXY -3%', (base(flat), px(step(20.0, 19.39)), px([600.0] * n))),
+                      ('QQQ -1%', (base(flat), px([20.0] * n), px(step(600.0, 593.9))))):
+        o = S.vixm_cap(*args)
+        assert on(o)[:18] == list(range(15)) + [18, 19, 20] and o['d18']['cap_n'] == 0 and not o['d33']['allowed'], (lab, on(o))
+    small = S.vixm_cap(base(step(16.0, 16.4)), px(step(20.0, 19.5)), px(step(600.0, 595.0)))
+    assert on(small) == list(range(15)), 'moves below the three lines must not buy back'
+    r = S.vixm_cap(base(flat, off=(17,)), px([20.0] * n), px([600.0] * n))
+    assert r['d18']['allowed'] and r['d18']['cap_n'] == 0, 'the signal going off clears the cap'
+    old = S.VIXM_CAP_SESSIONS
+    try:
+        S.VIXM_CAP_SESSIONS = None
+        assert on(S.vixm_cap(base(flat), {}, {})) == list(range(n)), 'None = no cap'
+    finally:
+        S.VIXM_CAP_SESSIONS = old
+    try:
+        S.vixm_state(['x'], {'x': 1.0}, {'x': 16.0}, {'x': 18.0}, as_of='x', vixy={})
+    except S.MissingOverlayInputs as e:
+        assert 'VIXY price' in str(e), e
+    else:
+        raise AssertionError('vixm_state accepted a missing VIXY price')
+    print('OK: VIXY session cap -- sold on session 15, any one quick signal buys back, resets with the signal, off switch, no price = no reading')
+
+
+check_vixm_cap()
+
+
 def check_live_run_orders():
     """live_run.plan_orders (2026-10-08): sells before buys; a 0% leg is whole
     shares at a limit plus the fractional stub at market; limits never more

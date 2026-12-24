@@ -101,6 +101,18 @@ def _vixy_rets(ds, source):
 def _vixy_first():
     return min(r['d'] for r in csv.DictReader(open(VIXY_FULL)))
 
+def _vixy_px():
+    """VIXY price by date for the session cap: the full file, then live_closes linked on the last shared date."""
+    px = {r['d']: float(r['close_split_adj']) for r in csv.DictReader(open(VIXY_FULL))}
+    lc = {r['date']: float(r['VIXY']) for r in H.LC if r.get('VIXY')}
+    old = {r['d']: float(r['c']) for r in csv.DictReader(open(VIXY_OLD))}
+    for nx in (old, lc):
+        last = max(px); base = nx.get(last)
+        late = [d for d in sorted(nx) if d > last]
+        if late and not base: raise ValueError('VIXY series do not overlap at %s' % last)
+        for d in late: px[d] = px[last] * nx[d] / base
+    return px
+
 _VXA = {}
 def _latch(real, sg):
     ds = H.RD if real else H.PD
@@ -109,6 +121,8 @@ def _latch(real, sg):
         vx = S.vixm_series(ds, H.VIX, H.VIX3M, vd)
         # no panel date from the sleeve's first VIXY print on may be skipped by state.vixm_series (the proxy panel has no VIX3M
         # before 2007-12, and the sleeve is off before 2011-01-04 anyway)
+        vx = S.vixm_cap(vx, _vixy_px(), {r['d']: float(r['c']) for r in csv.DictReader(open(os.path.join(MC.DATA, 'qqq_long_history.csv')))
+                                         if r.get('c')} | {r['date']: float(r['QQQ']) for r in H.LC if r.get('QQQ')})
         H.assert_latch_covers(ds, vx, 'harness_live VIXY latch', from_date=_vixy_first())
         _VXA[real] = np.array([bool(vx.get(d, {}).get('allowed')) for d in ds])
     return _VXA[real]
