@@ -1,13 +1,15 @@
-"""vix_ratio_chart.py -- the `const RATIO = {...};` line of the dashboard and the weekly report: VIX / VIX3M closes for the past
-12 months and the spells VIXY (VIXM before 11 Nov 2026) was held.
+"""vix_ratio_chart.py -- the `const RATIO = {...};` line of the dashboard and the weekly report: VIX / VIX3M and VIX closes for
+the past 12 months, the spells VIXY (VIXM before 11 Nov 2026) was held, the live VIX buy level while held the
+calm-market sale level, and the spells today's rules would have held VIXY in the backtest (harness_live 'real', closes).
 
     python3 paper-track/vix_ratio_chart.py 2026-12-24                       # print the line
     python3 paper-track/vix_ratio_chart.py 2026-12-24 dashboard.html w.html # replace it in saved pages (each must have it once)
 
 Closes come from vol_curve.history (CBOE, then FRED). A session whose close is not published yet uses that day's saved run
 reading and is listed in `run`; the next call replaces it. Holdings come from data/runs/<date>.json. Read-only apart from the pages."""
-import datetime as dt, glob, json, os, re, sys
+import contextlib, datetime as dt, glob, io, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import state as S
 import vol_curve as V
 RUNS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'data', 'runs')
 VOL = ('VIXY', 'VIXM')
@@ -43,19 +45,47 @@ def spells(rs):
     return out + ([[on, None]] if on else [])
 
 
+def model_spells(start, end):
+    """(spells, last session modelled) of the live rules on past closes, same convention as spells(); (None, None) if the harness cannot run."""
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            import dashboard_years                      # noqa: F401 -- its VIX/VIX3M fill for sessions not posted yet
+            import harness_live as HL
+            b = HL.build('real', vixy_source='old')
+        ds, w = [str(d) for d in b['ds']], b['W'][:, b['names'].index('vixy')]
+    except Exception as e:                              # the chart still works without the backtest bands
+        print(f'WARNING: no backtest spells ({type(e).__name__}: {e})', file=sys.stderr)
+        return None, None
+    out, on = [], None
+    for d, x in zip(ds, w):
+        if not start <= d <= end:
+            continue
+        if x > 1e-9 and on is None:
+            on = d
+        elif x <= 1e-9 and on is not None:
+            out.append([on, d]); on = None
+    return out + ([[on, None]] if on else []), max(d for d in ds if d <= end)
+
+
 def line(end):
     rs = runs(end)
     a, b = V.history('VIX')[0], V.history('VIX3M')[0]
     start = (dt.date.fromisoformat(end) - dt.timedelta(days=366)).isoformat()
-    r = {d: a[d] / b[d] for d in a if d in b and start <= d <= end and b[d] > 0}
+    r = {d: (a[d] / b[d], a[d]) for d in a if d in b and start <= d <= end and b[d] > 0}
     late = []
     for d, x in rs.items():
         v = x.get('vixm') or {}
         if d >= start and d not in r and v.get('ratio') and v.get('as_of') == d:
-            r[d] = v['ratio']; late.append(d)
+            r[d] = (v['ratio'], v['vix']); late.append(d)
     if end not in r:
         raise SystemExit(f'no VIX/VIX3M reading for {end}; leave the chart line as it is')
-    return 'const RATIO = ' + json.dumps(dict(d=[[d, round(r[d], 3)] for d in sorted(r)], held=spells(rs), run=late), separators=(',', ':')) + ';'
+    held = spells(rs)
+    v = (rs.get(end) or {}).get('vixm') or {}
+    hi = max(v.get('vix_high') or 0, r[end][1]) if held and held[-1][1] is None and v.get('allowed') else None
+    out = dict(d=[[d, round(r[d][0], 3), round(r[d][1], 2)] for d in sorted(r)], held=held, run=late, buy=S.VIXM_ENTRY_VIX,
+               calm=round(hi * (1 - S.VIXM_FADE), 2) if hi else None)
+    out['bt'], out['btEnd'] = model_spells(start, end)
+    return 'const RATIO = ' + json.dumps(out, separators=(',', ':')) + ';'
 
 
 def main(end, *pages):

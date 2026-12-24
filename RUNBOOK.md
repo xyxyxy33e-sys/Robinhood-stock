@@ -251,7 +251,7 @@ Thu 31 Dec 2026). Do these before the dashboard:
   7. Target vs held: the note (state, legs, held date, idle cash), the `legs` array in the script (target and held, every leg), the legend date.
   8. QQQ vs SMA card: close / 50d / 200d, the regime strip label if the state changed, the distance and threshold sentence.
      Then the VIX / VIX3M chart (owner 2026-12-24): `python3 paper-track/vix_ratio_chart.py <today> <saved page>` rewrites its `const RATIO`
-     line in place (closes, VIXY held spells); if it reports no reading for today, leave the chart as it is and say so.
+     line in place (closes, VIXY held spells, buy and calm-sale levels, backtest spells); if it reports no reading for today, leave the chart as it is and say so.
   9. Yearly bars (`dashboard_years.py`, below).
   10. Positions: the note (close date, target, tax-year realized from `get_realized_pnl` span `ytd`), every row's qty / avg / price /
       value / weight / unrealized, the total row.
