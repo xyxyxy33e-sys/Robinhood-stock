@@ -1,0 +1,24 @@
+panel 1999-09-15 2026-12-23 | fast-C days 288 starts 48
+fast C starts                     5d n   47: VIX lower  45%, median  +1.2%, 25%+ spike on the way   2% | S&P mean +0.2% up 53% worst -6% | VIXY n   12 up  33%, median -4.2%, mean -1.8%
+fast C starts                    10d n   47: VIX lower  57%, median  -2.8%, 25%+ spike on the way  15% | S&P mean +0.4% up 55% worst -10% | VIXY n   12 up  33%, median -8.4%, mean -1.3%
+fast C starts                    21d n   47: VIX lower  62%, median  -7.2%, 25%+ spike on the way  23% | S&P mean +0.1% up 57% worst -15% | VIXY n   12 up  25%, median -13.6%, mean -7.0%
+fast C starts, VIX <= 18.5        5d n    6: VIX lower  17%, median  +7.0%, 25%+ spike on the way  17% | S&P mean -1.0% up 33% worst -5% | VIXY n    2 up 100%, median +11.9%, mean +11.9%
+fast C starts, VIX <= 18.5       10d n    6: VIX lower  50%, median +15.4%, 25%+ spike on the way  50% | S&P mean -1.2% up 50% worst -9% | VIXY n    2 up 100%, median +24.6%, mean +24.6%
+fast C starts, VIX <= 18.5       21d n    6: VIX lower  67%, median  -9.5%, 25%+ spike on the way  50% | S&P mean +0.3% up 83% worst -9% | VIXY n    2 up  50%, median +10.5%, mean +10.5%
+every fast-C day                  5d n  283: VIX lower  58%, median  -2.4%, 25%+ spike on the way   4% | S&P mean +0.2% up 53% worst -11% | VIXY n   79 up  35%, median -4.1%, mean -1.5%
+every fast-C day                 10d n  283: VIX lower  59%, median  -4.3%, 25%+ spike on the way  12% | S&P mean +0.4% up 58% worst -15% | VIXY n   79 up  33%, median -6.4%, mean -2.9%
+every fast-C day                 21d n  283: VIX lower  64%, median  -7.2%, 25%+ spike on the way  26% | S&P mean +1.1% up 61% worst -15% | VIXY n   79 up  27%, median -14.9%, mean -8.1%
+every fast-C day, VIX <= 18.5     5d n   53: VIX lower  68%, median  -3.5%, 25%+ spike on the way   4% | S&P mean +0.3% up 60% worst -5% | VIXY n   11 up  36%, median -5.3%, mean -0.6%
+every fast-C day, VIX <= 18.5    10d n   53: VIX lower  62%, median  -6.5%, 25%+ spike on the way  21% | S&P mean +0.5% up 68% worst -9% | VIXY n   11 up  27%, median -4.4%, mean -1.4%
+every fast-C day, VIX <= 18.5    21d n   53: VIX lower  70%, median  -7.2%, 25%+ spike on the way  23% | S&P mean +1.1% up 81% worst -9% | VIXY n   11 up   9%, median -12.3%, mean -8.1%
+all days                          5d n 6779: VIX lower  53%, median  -0.9%, 25%+ spike on the way   9% | S&P mean +0.2% up 58% worst -20% | VIXY n 4012 up  37%, median -2.2%, mean -0.9%
+all days                         10d n 6774: VIX lower  54%, median  -1.3%, 25%+ spike on the way  19% | S&P mean +0.4% up 61% worst -27% | VIXY n 4007 up  33%, median -4.0%, mean -1.7%
+all days                         21d n 6763: VIX lower  54%, median  -2.0%, 25%+ spike on the way  34% | S&P mean +0.8% up 64% worst -33% | VIXY n 3996 up  30%, median -7.6%, mean -3.5%
+all days, VIX <= 18.5             5d n 3673: VIX lower  47%, median  +0.7%, 25%+ spike on the way  10% | S&P mean +0.1% up 59% worst -12% | VIXY n 2607 up  38%, median -1.5%, mean -0.3%
+all days, VIX <= 18.5            10d n 3673: VIX lower  45%, median  +1.4%, 25%+ spike on the way  22% | S&P mean +0.3% up 63% worst -14% | VIXY n 2607 up  35%, median -3.0%, mean -0.9%
+all days, VIX <= 18.5            21d n 3671: VIX lower  45%, median  +2.0%, 25%+ spike on the way  41% | S&P mean +0.7% up 66% worst -33% | VIXY n 2605 up  31%, median -6.4%, mean -1.8%
+what followed fast C: {'A': 4, 'B': 1, 'C': 21, 'D': 0, 'E': 1, 'F': 20} | median length 5.0
+starts since 2015 (date, VIX): 2016-02-17(22) 2018-12-03(16) 2019-01-07(21) 2022-03-16(27) 2022-05-27(26) 2022-07-07(26) 2022-10-21(30) 2023-01-11(21) 2025-04-24(26) 2026-12-17(20)
+real days VIXY held in fast C 13 ['2015-10-12', '2015-10-13', '2015-10-14', '2018-12-03', '2018-12-04', '2019-01-11', '2019-01-14', '2019-01-15', '2019-01-16', '2026-12-18', '2026-12-21', '2026-12-22', '2026-12-23']
+proxy days VIXY held in fast C 16 ['2015-10-07', '2015-10-08', '2015-10-09', '2015-10-12', '2015-10-13', '2015-10-14', '2018-12-03', '2018-12-04', '2019-01-11', '2019-01-14', '2019-01-15', '2019-01-16', '2026-12-18', '2026-12-21', '2026-12-22', '2026-12-23']
+live  53.7/2.152/-16.7 | no VIXY in fast C  53.5/2.145/-16.7 15-20 -0.015 21-26 +0.000 11-15 +0.004 lag1 -0.002
