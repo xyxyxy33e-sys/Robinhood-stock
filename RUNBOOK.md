@@ -226,7 +226,8 @@ Thu 31 Dec 2026). Do these before the dashboard:
   Read the artifact first (action `read`), then edit surgically. Layout since the 2026-12-23 redesign: insert the new entry's flat
   `<section>` blocks, unchanged in form (`.verdict` with eyebrow, h2, "Mon 14 Dec: ..." narrative, tiles; then the `.rule` sections), before the first
   `<section style="margin-top:0">`; the page script opens the newest, folds the rest and draws the masthead. Update the three `.meta` lines and
-  replace the `const WEEKS = [...];` line with the output of `python3 paper-track/weekly_bars.py <last session of the week>`. Keep
+  replace the `const WEEKS = [...];` line with the output of `python3 paper-track/weekly_bars.py <last session of the week>`. Refresh the
+  VIX / VIX3M chart (owner 2026-12-24) in the saved page: `python3 paper-track/vix_ratio_chart.py <last session of the week> <saved page>`. Keep
   the tile names "Account value", "Strategy, week" and "Realized, week".
 - **Top-N paper mark.** Run the paper-only top-5/10/15 momentum mark per the docstring of
   `paper-track/topn_momentum_track.py`. Commit `data/topn_momentum_*`. It never touches the live book.
@@ -249,6 +250,8 @@ Thu 31 Dec 2026). Do these before the dashboard:
   6. Cumulative return: **all three** stat blocks (`cum-s` strategy, `cum-q`, `cum-m`) with their sub-lines, the `CUM` line, the month line.
   7. Target vs held: the note (state, legs, held date, idle cash), the `legs` array in the script (target and held, every leg), the legend date.
   8. QQQ vs SMA card: close / 50d / 200d, the regime strip label if the state changed, the distance and threshold sentence.
+     Then the VIX / VIX3M chart (owner 2026-12-24): `python3 paper-track/vix_ratio_chart.py <today> <saved page>` rewrites its `const RATIO`
+     line in place (closes, VIXY held spells); if it reports no reading for today, leave the chart as it is and say so.
   9. Yearly bars (`dashboard_years.py`, below).
   10. Positions: the note (close date, target, tax-year realized from `get_realized_pnl` span `ytd`), every row's qty / avg / price /
       value / weight / unrealized, the total row.
