@@ -1,0 +1,10 @@
+{
+ "start": 5000.0,
+ "cash": 5000.0,
+ "trades": [],
+ "days": {
+  "2026-12-24": {
+   "no_trade": "day move +0.62% is under 0.75%: no edge, stay out"
+  }
+ }
+}
