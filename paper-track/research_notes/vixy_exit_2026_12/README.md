@@ -1,0 +1,11 @@
+# VIXY exits in a calm market (2026-12-24, owner request) - research only, nothing adopted
+`PLAN.md` (arms and pass bar, written first), `run.py` / `run.log` (41 added exits), `reentry.py` / `reentry.log` (15 exit-and-buy-back versions).
+Engine: `../review_opus_2026_12/lib.py` (current design, SPY core, data to 18 Dec 2026). 2011-15 is the QQQ-proxy book with real VIXY.
+
+- **Nothing passed.** Every price stop, trailing stop, time limit, VIX floor, contango, 50-day and 10-day-vol exit was worse than or equal to live over
+  2015-26 (53.7 / 2.152 / -16.7). 5% stop 51.1 / 2.079; 5-day limit 51.3 / 2.083; VIX <= 15 out 52.9 / 2.125; only triggers that almost never fire
+  (15% stop, VIX <= 14) tie. Worst drop is not improved by any arm.
+- Exit-and-buy-back: same or worse; the best (out at VIX/VIX3M <= 0.86, back at +5% VIX) is +0.005 Sharpe, which is noise.
+- **Why.** 33 live spells 2015-26: 55% won, median +0.2%, mean +4.2%. All 13 that ended with VIX > VIX3M gained (mean +16%); all 5 that ended by the 25% rule
+  lost (mean -6.5%, worst -11%); QQQ vol falling under 20% ended 11 (18% won, mean -4.9%). The gains come from a few sudden jumps, often after the
+  position was already down: 8 spells down after 5 sessions averaged +5.8% from there (+2.2% without the best). Small samples.
