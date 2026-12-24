@@ -1,0 +1,5 @@
+move >= 0.25%: 180 days a year | 2024-25 0.98 | 2026 1.26 | all 1.10 (90% 0.91..1.30) | implied vol 10% / 20% dearer 0.94 / 0.82
+move >= 0.5%: 127 days a year | 2024-25 1.03 | 2026 1.22 | all 1.12 (90% 0.89..1.37) | implied vol 10% / 20% dearer 0.95 / 0.83
+move >= 0.75%: 82 days a year | 2024-25 1.11 | 2026 1.27 | all 1.17 (90% 0.87..1.51) | implied vol 10% / 20% dearer 1.00 / 0.88
+move >= 1.0%: 57 days a year | 2024-25 1.22 | 2026 1.06 | all 1.16 (90% 0.77..1.62) | implied vol 10% / 20% dearer 0.99 / 0.87
+trailing C now 1.104 e-4
