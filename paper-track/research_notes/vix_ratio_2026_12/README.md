@@ -5,3 +5,4 @@ Plan and pass bar in `PLAN.md`; outputs in `facts.log`, `arms.log`. Live, real 2
 - **Fresh calm like now** (<= 0.80 within 21 sessions of a close above 1.0; 12 cases): above 1.0 again within 21 sessions 17%, 63 sessions 58%; VIXY 21-session median -10.3%.
 - **Crossings above 1.0** (134): median ratio the day before 0.97; only 4% came from below 0.90. Bought at the crossing, VIXY's next-21-session median is -12.9%, up strongly only sometimes, which supports selling there.
 Verdict: keep 18.5 and 1.0. The ratio is useful as a display, not as a new rule.
+- **VIX9D / VIX** (`facts9d.py`, 2011-26; trading arms in `../vixy_gauges_2026_12/vix9d.log`, 0 of 38 pass): it is above 1.0 the day before 36 of 62 fresh VIX > VIX3M crossings (22 more the same day), but most warnings are false: of 119 fresh crossings with VIX still <= VIX3M, 15% led to VIX > VIX3M within 5 sessions, the same as any day. Within a given VIX/VIX3M band it adds little. Correlation of the two ratios 0.71.
