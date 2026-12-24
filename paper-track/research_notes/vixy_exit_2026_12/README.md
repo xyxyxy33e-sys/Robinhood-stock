@@ -9,3 +9,5 @@ Engine: `../review_opus_2026_12/lib.py` (current design, SPY core, data to 18 De
 - **Why.** 33 live spells 2015-26: 55% won, median +0.2%, mean +4.2%. All 13 that ended with VIX > VIX3M gained (mean +16%); all 5 that ended by the 25% rule
   lost (mean -6.5%, worst -11%); QQQ vol falling under 20% ended 11 (18% won, mean -4.9%). The gains come from a few sudden jumps, often after the
   position was already down: 8 spells down after 5 sessions averaged +5.8% from there (+2.2% without the best). Small samples.
+- **VIX floor in detail** (`floor.py`, `floor.log`, owner "What about vix trigger exit like below 15"): VIX <= 15 changed 7 spells; staying in was better in 4
+  (+4.6 to +23.7%), selling in 3 (saved 1 to 7%); mean +4.9% for staying. 52.9 / 2.125 against 53.7 / 2.152. VIX <= 17 to 14.5 all below live; <= 14 never fires.
