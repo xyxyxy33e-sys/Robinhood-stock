@@ -9,14 +9,17 @@ X, P, S = U.X, U.PX, U.S; A, B = V.history('VIX')[0], V.history('VIX3M')[0]
 Q = U.Q; qd = U.QD; lr = U.LR; v30 = {d: lr[i - 29:i + 1].std(ddof=1) * 252 ** .5 for i, d in enumerate(qd) if i >= 30}; ix = {d: i for i, d in enumerate(qd)}
 T = []
 for tr, d0, d1 in (('proxy', '2011-01-05', '2015-11-01'), ('real', '2015-11-02', '2099')):
-    b = X.book(tr); ds = [str(d) for d in b['ds']]; w = b['W'][:, b['names'].index('vixy')]; i = 0
+    cap = {}; o0 = S.vixm_series
+    def spy(*a):
+        x = o0(*a); cap.update(x); return x
+    S.vixm_series = spy; b = X.book(tr); S.vixm_series = o0; ds = [str(d) for d in b['ds']]; w = b['W'][:, b['names'].index('vixy')]; i = 0
     while i < len(ds):
         if w[i] > 1e-9 and d0 <= ds[i] <= d1:
             j = i
             while j + 1 < len(ds) and w[j + 1] > 1e-9: j += 1
             e = min(j + 1, len(ds) - 1); a, z = ds[i], ds[e]; op = j + 1 >= len(ds); hi = max(A[d] for d in ds[i:e + 1])
             path = [P[d] / P[a] - 1 for d in ds[i:e + 1] if d in P]
-            why = 'open' if op else 'VIX > VIX3M' if A[z] > B[z] else 'VIX -25%' if A[z] <= .75 * hi else 'QQQ vol < 20%' if v30[z] < .2 else 'state D'
+            c = cap.get(z, {}); why = 'open' if op else 'VIX > VIX3M' if c and not c['on'] else 'QQQ vol < 20%' if c and not c['stress'] else 'VIX -25%' if c and c['faded'] else 'state D' if c.get('allowed') else '?'   # the latch's own flags
             r1 = [P[ds[k + 1]] / P[ds[k]] - 1 for k in range(i, e)]; nv = sum(w[k] * (P[ds[k + 1]] / P[ds[k]] - 1) for k in range(i, e))
             T.append(dict(tr=tr, a=a, z=z, n=e - i, r=P[z] / P[a] - 1, vix=A[a], ratio=A[a] / B[a], vol=v30[a], st='ABCDEF'[b['eff'][i]], why=why, w=w[i], worst=min(path), best=max(path), q=Q[a] / Q[qd[ix[a] - 20]] - 1, nav=nv, late=A[a] > S.VIXM_ENTRY_VIX)); i = e
         i += 1
