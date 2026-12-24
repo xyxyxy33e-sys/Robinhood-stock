@@ -1,0 +1,16 @@
+2006-03-06 2026-12-22 5168
+VVIX-SKEW  level +0.32 (rank +0.37) | daily change -0.10 | 20-day change -0.08
+VVIX-VIX   level +0.43 (rank +0.41) | daily change +0.72 | 20-day change +0.74
+SKEW-VIX   level -0.27 (rank -0.29) | daily change -0.14 | 20-day change -0.21
+VVIX-SKEW 2006-2010: level +0.18, daily change -0.20
+VVIX-SKEW 2011-2014: level -0.25, daily change -0.16
+VVIX-SKEW 2015-2020: level +0.06, daily change -0.07
+VVIX-SKEW 2021-2026: level +0.16, daily change -0.05
+VVIX-SKEW level with VIX held constant: +0.50
+VIX up 30%+ at some close within 21 sessions, when VIX <= 18.5 (percentiles vs past year):
+  all                        n 2730:  39%   2007-2014: 39% 2015-2020: 38% 2021-2026: 39%
+  SKEW high, VVIX high       n  354:  38%   2007-2014: 48% 2015-2020: 36% 2021-2026: 35%
+  SKEW high, VVIX low (now)  n  414:  43%   2007-2014: 42% 2015-2020: 52% 2021-2026: 41%
+  SKEW low, VVIX high        n  129:  47%   2007-2014: 31% 2015-2020: 50% 2021-2026: 79%
+  SKEW low, VVIX low         n  291:  32%   2007-2014: 44% 2015-2020: 24% 2021-2026: 25%
+latest 2026-12-22 VVIX 87.35 13th SKEW 152.34 88th VIX 17.35
