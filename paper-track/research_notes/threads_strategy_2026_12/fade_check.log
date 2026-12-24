@@ -1,0 +1,6 @@
+ATM fade: mean 1.083 t-stat vs break-even 1.22
+by half year {'2024H1': (20, np.float64(1.4)), '2024H2': (125, np.float64(0.93)), '2025H1': (122, np.float64(1.21)), '2025H2': (125, np.float64(0.92)), '2026H1': (121, np.float64(0.92)), '2026H2': (122, np.float64(1.38))}
+without its best 5 / 10 / 20 days of 635 [np.float64(1.0), np.float64(0.95), np.float64(0.87)]
+before Nov 2026 only 1.05 | since 1.62
+options dearer by 0/5/10/15% [np.float64(1.08), np.float64(1.03), np.float64(0.98), np.float64(0.94)]
+best of 21 settings in 2024-25: seen 1.04 | skill-free coin flips reach that in 16% of tries

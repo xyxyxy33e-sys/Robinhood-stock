@@ -1,0 +1,40 @@
+== the four bot cards visible in the posts, bought at the displayed ask and held to settlement
+2026-12-15 15:43 6925P ask 2.35 -> settles 31.54    +1242%
+2026-12-21 15:57 7350C ask 2.45 -> settles  0.00     -100%
+2026-12-22 15:53 7315C ask 2.80 -> settles  3.07       +9%
+2026-12-23 15:40 7370C ask 1.35 -> settles  8.44     +524%
+22 Dec 7315C: lowest trade 15:30 or later 0.9 | author cost 0.65
+23 Dec 7370C: 15:45 bar (0.6, 2.35, 0.6, 1.5, 6100) 15:47 bar (2.0, 2.35, 1.65, 2.2, 4868) | settled 8.44
+
+== ATM straddle vs realised move to settlement (points)
+15:30 straddle [12.9, 9.9, 6.4, 7.5, 6.3] paid [1.6, 1.3, 4.2, 8.1, 13.4] sum 43.0 vs 28.6
+15:40 straddle [11.4, 9.3, 6.1, 6.5, 5.7] paid [11.6, 1.3, 9.2, 8.1, 13.4] sum 39.0 vs 43.6
+15:50 straddle [10.1, 10.7, 5.5, 6.1, 5.7] paid [16.6, 6.3, 4.2, 8.1, 8.4] sum 38.1 vs 43.6
+15:55 straddle [7.5, 7.0, 3.9, 4.7, 4.5] paid [16.6, 1.3, 4.2, 3.1, 3.4] sum 27.5 vs 28.6
+
+== blind buying: every listed contract within 25 pts, each entry minute 15:30-15:57, settle at close
+ATM      n=  336 money back per $1 paid 1.05  profitable 38%
+~5 OTM   n=  280 money back per $1 paid 0.95  profitable 24%
+~10 OTM  n=  277 money back per $1 paid 0.65  profitable 10%
+15+ OTM  n=  557 money back per $1 paid 0.18  profitable 3%
+
+== stand-in for the score: call vs put contracts traded (side with more volume wins), 36 variants, 5 days each
+15:30 day OTM0  money back per $1  1.78 17C7195:4.49->1.6 18C7300:3.96->1.33 21C7345:2.46->4.16 22C7310:3.26->8.07 23C7365:1.91->13.44
+15:30 day OTM5  money back per $1  1.33 17C7200:2.89->0 18C7305:2.26->0 21C7350:1.11->0 22C7315:1.56->3.07 23C7370:0.86->8.44
+15:30 day OTM10 money back per $1  0.72 17C7205:1.81->0 18C7310:1.26->0 21C7355:0.56->0 22C7320:0.71->0 23C7375:0.46->3.44
+15:35 day OTM0  money back per $1  1.91 17C7190:4.36->6.6 18C7300:5.66->1.33 21C7340:4.26->9.16 22C7310:3.46->8.07 23C7365:2.46->13.44
+15:35 day OTM5  money back per $1  1.64 17C7195:2.76->1.6 18C7305:3.26->0 21C7345:1.91->4.16 22C7315:1.56->3.07 23C7370:1.06->8.44
+15:35 day OTM10 money back per $1  0.66 17C7200:1.61->0 18C7310:1.76->0 21C7350:0.76->0 22C7320:0.66->0 23C7375:0.46->3.44
+15:40 day OTM0  money back per $1  1.65 17C7185:5.06->11.6 18C7300:6.46->1.33 21C7340:8.06->9.16 22C7310:4.06->8.07 23C7365:2.76->13.44
+15:40 day OTM5  money back per $1  1.56 17C7190:3.26->6.6 18C7305:3.76->0 21C7345:4.36->4.16 22C7315:1.76->3.07 23C7370:1.16->8.44
+15:40 day OTM10 money back per $1  0.67 17C7195:2.06->1.6 18C7310:2.16->0 21C7350:2.11->0 22C7320:0.71->0 23C7375:0.51->3.44
+15:45 day OTM0  money back per $1  1.97 17C7185:3.76->11.6 18C7300:5.36->1.33 21C7345:2.26->4.16 22C7310:3.46->8.07 23C7360:7.26->18.44
+15:45 day OTM5  money back per $1  2.08 17C7190:2.26->6.6 18C7305:3.01->0 21C7350:0.86->0 22C7315:1.41->3.07 23C7365:3.56->13.44
+15:45 day OTM10 money back per $1  1.83 17C7195:1.36->1.6 18C7310:1.71->0 21C7355:0.41->0 22C7320:0.51->0 23C7370:1.51->8.44
+15:50 day OTM0  money back per $1  2.21 17C7180:2.56->16.6 18C7295:7.36->6.33 21C7345:1.61->4.16 22C7310:5.56->8.07 23C7370:2.61->8.44
+15:50 day OTM5  money back per $1  2.06 17C7185:1.26->11.6 18C7300:4.16->1.33 21C7350:0.58->0 22C7315:2.41->3.07 23C7375:1.01->3.44
+15:50 day OTM10 money back per $1  1.53 17C7190:0.66->6.6 18C7305:2.06->0 21C7355:0.28->0 22C7320:0.86->0 23C7380:0.46->0
+15:55 day OTM0  money back per $1  1.22 17C7180:9.96->16.6 18C7300:2.16->1.33 21C7345:3.76->4.16 22C7315:5.98->3.07 23C7375:1.51->3.44
+15:55 day OTM5  money back per $1  1.09 17C7185:5.73->11.6 18C7305:0.91->0 21C7350:1.11->0 22C7320:2.51->0 23C7380:0.41->0
+15:55 day OTM10 money back per $1  1.43 17C7190:3.01->6.6 18C7310:0.41->0 21C7355:0.26->0 22C7325:0.76->0 23C7385:0.16->0
+all 36: median 1.24, share above 1: 75%, range 0.00..2.21

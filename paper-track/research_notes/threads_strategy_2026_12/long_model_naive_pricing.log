@@ -1,0 +1,35 @@
+695 sessions 2024-03-06 2026-12-23 | C fits ['1.16e-4', '1.24e-4', '0.93e-4', '1.03e-4', '0.99e-4']
+model vs real 15:30 premiums, points:
+  ~5 OTM real mean 2.30 model mean 2.22
+  ~10 OTM real mean 1.23 model mean 1.04
+average move paid for vs delivered (pts): {'2024-25': (np.float64(7.21), np.float64(9.38)), '2026': (np.float64(9.09), np.float64(9.5))}  ratio of sums 1.2
+
+money back per $1 of premium (average trade); tune = 2024-25, held back = 2026
+signal                   strike   tune   held    all  90% range(all)   win%   options 20% dearer / cheaper
+always call                 ATM   1.26   0.99   1.17   1.05..1.29      35   0.97 / 1.47
+always call                  +5   1.66   1.02   1.43   1.18..1.71      25   1.02 / 2.28
+always call                 +10   2.20   1.04   1.79   1.27..2.42      15   1.14 / 3.13
+always put                  ATM   1.34   1.08   1.25   1.11..1.40      35   1.04 / 1.58
+always put                   +5   1.87   1.11   1.60   1.28..1.98      25   1.13 / 2.55
+always put                  +10   2.38   1.11   1.93   1.40..2.56      15   1.32 / 3.31
+follow the day              ATM   1.10   0.84   1.01   0.89..1.12      31   0.84 / 1.27
+follow the day               +5   1.33   0.85   1.16   0.95..1.40      23   0.83 / 1.84
+follow the day              +10   1.59   0.75   1.30   0.95..1.68      13   0.84 / 2.26
+fade the day                ATM   1.51   1.24   1.41   1.26..1.57      38   1.17 / 1.78
+fade the day                 +5   2.19   1.28   1.87   1.52..2.28      27   1.31 / 2.99
+fade the day                +10   2.98   1.40   2.43   1.74..3.23      17   1.61 / 4.18
+follow last hour            ATM   1.33   1.02   1.22   1.08..1.36      35   1.01 / 1.55
+follow last hour             +5   1.94   1.01   1.62   1.26..2.04      24   1.12 / 2.62
+follow last hour            +10   2.66   0.99   2.07   1.41..2.86      14   1.43 / 3.41
+fade last hour              ATM   1.27   1.05   1.19   1.07..1.32      34   1.00 / 1.50
+fade last hour               +5   1.58   1.10   1.41   1.21..1.62      25   1.02 / 2.20
+fade last hour              +10   1.92   1.16   1.65   1.28..2.04      15   1.03 / 3.03
+follow first half hour      ATM   1.26   0.98   1.16   1.04..1.30      34   0.97 / 1.47
+follow first half hour       +5   1.60   0.99   1.38   1.14..1.66      24   0.98 / 2.20
+follow first half hour      +10   1.91   0.95   1.57   1.18..2.00      14   1.03 / 2.75
+
+how often must the direction call be right? (coin-weighted oracle: picks the side SPX actually goes with probability p)
+  +0: always right 2.41, always wrong 0.01, break-even accuracy 41%
+  +5: always right 3.04, always wrong 0.00, break-even accuracy 33%
+  +10: always right 3.73, always wrong 0.00, break-even accuracy 27%
+hit rate of simple signals: {'always call': '51%', 'always put': '49%', 'follow the day': '45%', 'fade the day': '55%', 'follow last hour': '51%', 'fade last hour': '49%', 'follow first half hour': '50%'}
