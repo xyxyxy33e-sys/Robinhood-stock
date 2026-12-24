@@ -14,3 +14,4 @@ Engine: `../review_opus_2026_12/lib.py` (current design, SPY core, data to 18 De
 - **How often VIX bounces from 15** (`bounce.py`, `bounce.log`; VIX closes 1990 to 22 Dec 2026): 59 first dips to <= 15 from above 18.5. Back at 18.5+ within 10 / 20 / 40 / 60 sessions:
   19 / 37 / 59 / 68%. 18.5 came before 13.0 in 59% (median 12 sessions). But VIXY (37 dips since 2011) was down after 20 sessions 75% of the time, median -11.6%, mean -3.9%:
   a VIX bounce often does not repay the decay. This tempers the small-sample "staying in was better" result above.
+- **N-session cap with re-entry** (`cap_reentry.py`, 23 arms: sell after 3/5/10 sessions, buy back after a wait, a VIX rise, a cheaper VIXY or a QQQ dip): none beats live (53.7/2.152). Best 5-session arm: wait 1 session, 53.0/2.137; best overall: 10 sessions + VIX up 5%, 53.5/2.151. Re-buying within 30 days also makes the losses wash sales.
