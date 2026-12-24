@@ -1,0 +1,11 @@
+2026-12-17 15:31 SPX 7190.81 7180P at 2.05 | rule $+408 | held $-206 | sold 15:57 $-142 | day +3.11%, turned 0.052% from 7194.56
+    comparisons [cost, proceeds] {'always call': [326.2, 660.0], 'always put': [356.2, 0], 'tilt_call_share': 0.49}
+2026-12-18 15:48 SPX 7299.70 7290P at 1.65 | rule $+328 | held $-166 | sold 15:57 $-102 | day +1.43%, turned 0.048% from 7303.21
+    comparisons [cost, proceeds] {'bot-style tilt': [376.2, 0], 'always call': [376.2, 0], 'always put': [181.2, 538.8], 'tilt_call_share': 0.65}
+2026-12-21 15:45 SPX 7344.08 7340P at 1.40 | rule $-141 | held $-141 | sold 15:57 $-141 | day +0.59%, turned 0.042% from 7347.15
+    comparisons [cost, proceeds] {'always call': [436.2, 416.0], 'always put': [36.2, 0], 'tilt_call_share': 0.54}
+2026-12-22 15:42 SPX 7312.84 7320C at 0.95 | rule $+188 | held $-96 | sold 15:57 $+58 | day -0.49%, turned 0.065% from 7308.11
+    comparisons [cost, proceeds] {'bot-style tilt': [176.2, 523.8], 'always call': [176.2, 523.8], 'always put': [106.2, 0], 'tilt_call_share': 0.7}
+2026-12-23 15:45 SPX 7362.21 7355P at 0.30 | rule $-31 | held $-31 | sold 15:57 $-31 | day +0.60%, turned 0.041% from 7365.26
+    comparisons [cost, proceeds] {'bot-style tilt': [116.2, 343.8], 'always call': [116.2, 343.8], 'always put': [106.2, 0], 'tilt_call_share': 0.66}
+total rule 750

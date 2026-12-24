@@ -1,0 +1,5 @@
+n 50
+hold                   back per $1 1.07
+sell 15:58             back per $1 1.20
+sell at 2x else hold   back per $1 1.17
+sell at 3x else hold   back per $1 1.28
