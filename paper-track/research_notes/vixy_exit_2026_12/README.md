@@ -11,3 +11,6 @@ Engine: `../review_opus_2026_12/lib.py` (current design, SPY core, data to 18 De
   position was already down: 8 spells down after 5 sessions averaged +5.8% from there (+2.2% without the best). Small samples.
 - **VIX floor in detail** (`floor.py`, `floor.log`, owner "What about vix trigger exit like below 15"): VIX <= 15 changed 7 spells; staying in was better in 4
   (+4.6 to +23.7%), selling in 3 (saved 1 to 7%); mean +4.9% for staying. 52.9 / 2.125 against 53.7 / 2.152. VIX <= 17 to 14.5 all below live; <= 14 never fires.
+- **How often VIX bounces from 15** (`bounce.py`, `bounce.log`; VIX closes 1990 to 22 Dec 2026): 59 first dips to <= 15 from above 18.5. Back at 18.5+ within 10 / 20 / 40 / 60 sessions:
+  19 / 37 / 59 / 68%. 18.5 came before 13.0 in 59% (median 12 sessions). But VIXY (37 dips since 2011) was down after 20 sessions 75% of the time, median -11.6%, mean -3.9%:
+  a VIX bounce often does not repay the decay. This tempers the small-sample "staying in was better" result above.
