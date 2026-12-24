@@ -1,0 +1,7 @@
+# VIX / VIX3M and normalized VIX, in depth (2026-12-24, owner request) - research only, nothing adopted
+Plan and pass bar in `PLAN.md`; outputs in `facts.log`, `arms.log`. Live, real 2015-26: 53.7% / 2.152 / -16.7%.
+- **Rule changes (27 arms): 0 pass, 1 beats live by a hair** (18.5 OR VIX <= 70% of its past-year average: 2.158, noise). Exit line 1.0 is the Sharpe peak: 0.95 2.085, 0.975 2.141, 1.025 2.094, 1.05 2.071. Normalizing VIX by its past-year average for the entry is much worse (1.92-1.99 in place of 18.5). Entry by ratio alone: 1.88-1.99. No exit arm changes 2011-15 (dSharpe 0), so that window says nothing about the exit line.
+- **Low ratio, 2008-26 (overlapping windows):** at <= 0.80 (281 days, 5.9%), S&P next 21 sessions +0.6% vs +1.0% for all days; ratio above 1.0 within 21 sessions 10% vs 37%; VIXY 21-session median -7.3%, mean -4.3%. First day of a dip to <= 0.80 (29 cases): back above 1.0 after a median 59 sessions (quartiles 30-94).
+- **Fresh calm like now** (<= 0.80 within 21 sessions of a close above 1.0; 12 cases): above 1.0 again within 21 sessions 17%, 63 sessions 58%; VIXY 21-session median -10.3%.
+- **Crossings above 1.0** (134): median ratio the day before 0.97; only 4% came from below 0.90. Bought at the crossing, VIXY's next-21-session median is -12.9%, up strongly only sometimes, which supports selling there.
+Verdict: keep 18.5 and 1.0. The ratio is useful as a display, not as a new rule.
