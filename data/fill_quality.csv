@@ -153,3 +153,10 @@ date,symbol,side,quantity,fill_price,ref_price,ref_kind,slippage_bps,notional,no
 2026-12-18,VIXY,buy,6516.0,18.5493,18.47,signal_session_close,42.93,120867.24,,0
 2026-12-18,VIXY,buy,40.156376,18.545,18.47,signal_session_close,40.61,744.7,,0
 2026-12-18,BOXX,buy,0.044197,119.465,119.48,signal_session_close,-1.26,5.28,,0
+2026-12-28,VIXY,sell,6556.0,16.93,16.925,signal_session_close,-2.95,110993.08,,0
+2026-12-28,VIXY,sell,0.156376,16.925,16.925,signal_session_close,-0.0,2.65,,0
+2026-12-28,SPY,buy,0.842704,738.2544,738.72,signal_session_close,-6.3,622.13,,0
+2026-12-28,SPY,buy,8.0,738.575,738.72,signal_session_close,-1.96,5908.6,,0
+2026-12-28,BOXX,buy,860.0,119.5958,119.5994,signal_session_close,-0.3,102852.39,,0
+2026-12-28,BOXX,buy,7.302061,119.595,119.5994,signal_session_close,-0.37,873.29,,0
+2026-12-28,BOXX,buy,6.16213,119.595,119.5994,signal_session_close,-0.37,736.96,,0
