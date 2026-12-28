@@ -1,0 +1,21 @@
+live  53.9/2.161/-16.7
+rotate to VIXM at 75%:  53.5/2.152/-16.7 | 15-20 -0.001 21-26 -0.017 11-15 -0.001 | lag1 -0.005
+rotate to VIXM at 60%:  53.3/2.145/-16.7 | 15-20 -0.001 21-26 -0.029 11-15 -0.001 | lag1 -0.010
+rotate to VIXM at 50%:  53.1/2.140/-16.7 | 15-20 -0.001 21-26 -0.038 11-15 -0.001 | lag1 -0.014
+VIXM always at 75%:  53.0/2.159/-16.7 | 15-20 -0.019 21-26 +0.009 11-15 -0.002 | lag1 +0.003
+spells opened in VIXM (75%):
+  2019-02-05 2019-02-15 VIXM -1.5% x 0.75  vs VIXY -3.4% x 0.35
+  2019-09-24 2019-09-25 VIXM -0.8% x 0.75  vs VIXY -2.2% x 0.35
+  2022-01-18 2022-01-26 VIXM +5.1% x 0.75  vs VIXY +22.2% x 0.35
+  2023-02-07 2023-03-01 VIXM +3.6% x 0.75  vs VIXY +3.5% x 0.35
+  2023-03-02 2023-03-23 VIXM +9.6% x 0.75  vs VIXY +15.5% x 0.35
+  2024-09-11 2024-09-13 VIXM -0.3% x 0.75  vs VIXY -1.1% x 0.35
+  2026-05-05 2026-05-08 VIXM -0.8% x 0.75  vs VIXY -2.3% x 0.35
+  washed: sold 2019-01-17 -3.4% (about 0.52% of the account), re-bought 2019-02-05, released 2019-02-15
+  washed: sold 2019-09-06 -8.0% (about 0.47% of the account), re-bought 2019-09-24, released 2019-09-25
+  washed: sold 2022-01-14 -8.5% (about 1.77% of the account), re-bought 2022-01-18, released 2022-01-26
+  washed: sold 2023-02-06 -4.9% (about 0.50% of the account), re-bought 2023-02-07, released 2023-03-01
+  washed: sold 2024-09-10 -1.5% (about 0.27% of the account), re-bought 2024-09-11, released 2024-09-13
+  washed: sold 2026-05-04 -1.4% (about 0.04% of the account), re-bought 2026-05-05, released 2026-05-08
+  washed: sold 2026-05-08 -2.3% (about 0.59% of the account), re-bought 2026-06-05, released 2026-06-15
+live VIXY loss sales 18, washed 7, crossing a year end 0, average size 0.59% of the account

@@ -1,0 +1,3 @@
+# VIXM as the wash-sale stand-in for VIXY (2026-12-28, owner "test vixm as the vixy rotation") - written before the first run
+When the sleeve opens within 30 calendar days of a VIXY loss sale, it buys VIXM instead (share of the cash leg: 75% as before 11 Nov, also 60% / 50%); VIXM's own loss sales block VIXM the same way (both blocked: the older loss). A held ticker is never switched. Live rules as of 28 Dec (15-session cap, off in full C).
+Bar: not worse than live by more than 0.01 Sharpe in 2015-20 and 2021-26 or 0.3 points of worst drop, since the point is tax, not return. Also reported: how many VIXY losses the live rule washes, their size, and how many cross a year end.
