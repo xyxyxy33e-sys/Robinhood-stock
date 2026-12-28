@@ -366,5 +366,77 @@
   },
   "idle_cash": 0.0,
   "total_value": 689494.06
+ },
+ "orders_repriced": [
+  {
+   "symbol": "VIXY",
+   "side": "sell",
+   "kind": "limit",
+   "quantity": 6556,
+   "limit": 16.93,
+   "dollars": 110993.08
+  },
+  {
+   "symbol": "VIXY",
+   "side": "sell",
+   "kind": "market_qty",
+   "quantity": 0.156376,
+   "note": "fractional stub of a 0% leg (market, regular hours)"
+  },
+  {
+   "symbol": "SPY",
+   "side": "buy",
+   "kind": "limit",
+   "quantity": 10,
+   "limit": 737.89,
+   "dollars": 7378.9
+  },
+  {
+   "symbol": "SPY",
+   "side": "buy",
+   "kind": "market_dollars",
+   "dollars": 622.56
+  },
+  {
+   "symbol": "BOXX",
+   "side": "buy",
+   "kind": "limit",
+   "quantity": 861,
+   "limit": 119.6,
+   "dollars": 102975.6
+  },
+  {
+   "symbol": "BOXX",
+   "side": "buy",
+   "kind": "market_dollars",
+   "dollars": 92.23
+  }
+ ],
+ "reprice": {
+  "time": "15:54",
+  "quotes": {
+   "VIXY": {
+    "last": 16.93,
+    "bid": 16.93,
+    "ask": 16.94
+   },
+   "SPY": {
+    "last": 737.86,
+    "bid": 737.87,
+    "ask": 737.89
+   },
+   "BOXX": {
+    "last": 119.595,
+    "bid": 119.59,
+    "ask": 119.6
+   }
+  },
+  "changes": [
+   "buy SPY limit 738.00 -> 737.89"
+  ]
+ },
+ "final_sweep": {
+  "dollars": 736.96,
+  "buying_power": 736.96
  }
 }
