@@ -24,7 +24,24 @@
    }
   },
   "2026-12-28": {
-   "no_trade": "day move -0.25% is under 0.75%: no edge, stay out"
+   "no_trade": "day move -0.25% is under 0.75%: no edge, stay out",
+   "close": 7418.97,
+   "equity": 5000.0,
+   "compare": {
+    "bot-style tilt": [
+     91.2,
+     0
+    ],
+    "always call": [
+     91.2,
+     0
+    ],
+    "always put": [
+     121.2,
+     358.8
+    ],
+    "tilt_call_share": 0.67
+   }
   }
  }
 }
