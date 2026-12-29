@@ -234,7 +234,7 @@
  "orders": [],
  "sweep": {},
  "pushes": [],
- "status": "signal",
+ "status": "recorded",
  "input": {
   "date": "2026-12-29",
   "time": "15:50",
@@ -320,5 +320,11 @@
   },
   "idle_cash": 0.0,
   "total_value": 688597.28
+ },
+ "record": {
+  "fills": [],
+  "nav_return": -0.0015354296385102074,
+  "tier": null,
+  "session_lag": 0
  }
 }
