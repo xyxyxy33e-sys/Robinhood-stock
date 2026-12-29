@@ -247,7 +247,7 @@ Thu 31 Dec 2026). Do these before the dashboard:
   3. Regime state card: day count, effective state, overlays on/off with their readings, breadth, the "Next:" levels.
   4. Realized vol card: estimator %, multiplier, sleeve status with VIX / VIX3M / ratio, VIXY move, VIX-panic status.
   5. Drift card: drift %, traded / no trade pill, held vs target weights, idle cash, fills.
-  6. Cumulative return: **all three** stat blocks (`cum-s` strategy, `cum-q`, `cum-m`) with their sub-lines, the `CUM` line, the month line.
+  6. Cumulative return: **all four** stat blocks (`cum-s` strategy, `cum-q` QQQ, `cum-p` SPY, `cum-m` SPMO) with their sub-lines, the `CUM` line, the month line.
   7. Target vs held: the note (state, legs, held date, idle cash), the `legs` array in the script (target and held, every leg), the legend date.
   8. QQQ vs SMA card: close / 50d / 200d, the regime strip label if the state changed, the distance and threshold sentence.
      Then the VIX / VIX3M chart (owner 2026-12-24): `python3 paper-track/vix_ratio_chart.py <today> <saved page>` rewrites its `const RATIO`
@@ -270,9 +270,9 @@ Thu 31 Dec 2026). Do these before the dashboard:
   the total must equal `get_realized_pnl(span='all', asset_classes=['equity'])['total_returns']`. Sum in code, never
   by hand. Robinhood's figures are before wash-sale deferral; keep the note saying so.
 - **Cumulative return section** (added 2026-10-22, owner): `dashboard_figures.py` prints a `cumulative since ...` block.
-  Replace the whole `const CUM = [...];` line in the page script with the printed one; set the three figures
-  (`id="cum-s"`, `cum-q`, `cum-m`, sign class `pos`/`neg`), their sub-lines (NAV and distance from its high;
-  strategy vs QQQ and vs SPMO in points) and the month line (`id="cum-months"`) from the same block.
+  Replace the whole `const CUM = [...];` line in the page script with the printed one; set the four figures
+  (`id="cum-s"`, `cum-q`, `cum-p` = SPY, `cum-m`, sign class `pos`/`neg`), their sub-lines (NAV and distance from its high;
+  strategy vs QQQ, vs SPY and vs SPMO in points) and the month line (`id="cum-months"`) from the same block.
 - **Yearly backtest bars** (card "Design of 11 Nov ... real instruments by year, daily"; owner 2026-11-20: update daily).
   Run `python3 paper-track/dashboard_years.py` (research harness, reads `data/`, writes nothing, ~3 s). It prints three lines:
   replace the whole `const years = [...];` line of the page script with the `YEARS` line (without the `YEARS ` prefix), and

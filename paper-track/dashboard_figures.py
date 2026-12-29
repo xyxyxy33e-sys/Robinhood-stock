@@ -4,7 +4,7 @@ Prints, for a recorded date: QQQ against its 50/100/150/200-day averages, the st
 lines (D, E, D-gate, trim votes), the positions table (value, weight, unrealized
 against Robinhood's average cost) at that date's closes, and (2026-10-22) the
 cumulative-return card: the strategy's NAV index since its 1 Sep 2026 start against
-QQQ and SPMO price over the same days, by month, plus the `const CUM = [...]` line
+QQQ, SPY and SPMO price over the same days, by month, plus the `const CUM = [...]` line
 for the dashboard chart. Read-only: it writes nothing, so the post-close run can
 call it without editing any file.
 
@@ -61,7 +61,8 @@ def main(argv):
 
 def cumulative(date, rows):
     """Strategy NAV index (cash-flow-blind, from 1 Sep 2026; base = the prior close) vs
-    QQQ and SPMO price return over the same sessions."""
+    QQQ, SPY and SPMO price return over the same sessions. CUM rows are
+    [date, strategy, QQQ, SPMO, SPY] (SPY added last, owner 2026-12-29)."""
     nav = [r for r in csv.DictReader(open(NAV)) if r['date'] <= date]
     if not nav:
         return
@@ -71,19 +72,20 @@ def cumulative(date, rows):
     pts = [(base, 1.0)] + [(r['date'], float(r['index_value'])) for r in nav]
     def rel(sym, d):
         return float(px[d][sym]) / float(px[base][sym]) - 1
-    out = [(d, v - 1, rel('QQQ', d), rel('SPMO', d)) for d, v in pts if d in px]
-    d, s_, q_, m_ = out[-1]
+    out = [(d, v - 1, rel('QQQ', d), rel('SPMO', d), rel('SPY', d)) for d, v in pts if d in px]
+    d, s_, q_, m_, p_ = out[-1]
     peak = max(v for _, v in pts)
-    print(f'cumulative since {base} close (strategy NAV index, cash-flow-blind; QQQ/SPMO price):')
-    print(f'  strategy {s_:+.2%}  QQQ {q_:+.2%}  SPMO {m_:+.2%}  (strategy vs QQQ {s_ - q_:+.2%}); '
+    print(f'cumulative since {base} close (strategy NAV index, cash-flow-blind; QQQ/SPY/SPMO price):')
+    print(f'  strategy {s_:+.2%}  QQQ {q_:+.2%}  SPY {p_:+.2%}  SPMO {m_:+.2%}  '
+          f'(strategy ahead of QQQ {(s_ - q_) * 100:+.2f}, SPY {(s_ - p_) * 100:+.2f}, SPMO {(s_ - m_) * 100:+.2f} pts); '
           f'NAV {pts[-1][1]:.4f}, {pts[-1][1] / peak - 1:+.2%} vs its high {peak:.4f}')
     months = sorted({x[0][:7] for x in out[1:]})
     for mo in months:
         first = max(x for x in out if x[0][:7] < mo)        # last point before the month
         last = max(x for x in out if x[0][:7] == mo)
         f = lambda i: (1 + last[i]) / (1 + first[i]) - 1
-        print(f'  {mo}: strategy {f(1):+.2%}  QQQ {f(2):+.2%}  SPMO {f(3):+.2%}')
-    print('  const CUM = [' + ','.join(f'["{a}",{b * 100:.2f},{c * 100:.2f},{e * 100:.2f}]' for a, b, c, e in out) + '];')
+        print(f'  {mo}: strategy {f(1):+.2%}  QQQ {f(2):+.2%}  SPY {f(4):+.2%}  SPMO {f(3):+.2%}')
+    print('  const CUM = [' + ','.join(f'["{a}",{b * 100:.2f},{c * 100:.2f},{e * 100:.2f},{g * 100:.2f}]' for a, b, c, e, g in out) + '];')
 
 
 if __name__ == '__main__':
