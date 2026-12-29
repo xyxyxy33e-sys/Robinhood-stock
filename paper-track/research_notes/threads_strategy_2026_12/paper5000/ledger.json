@@ -42,6 +42,9 @@
     ],
     "tilt_call_share": 0.67
    }
+  },
+  "2026-12-29": {
+   "no_trade": "day move -0.36% is under 0.75%: no edge, stay out"
   }
  }
 }
