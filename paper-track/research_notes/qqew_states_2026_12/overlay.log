@@ -1,0 +1,36 @@
+all days: mean {5: '+0.3%', 20: '+1.3%', 60: '+3.8%'} up {5: '60%', 20: '66%', 60: '73%'}
+--- by pair (QQQ state / QQEW state), at least 30 days
+A / A  same                        2894d  76 starts | 5d  +0.3% up  61% (ref +0.2%, pctile  48, halves +0.3/+0.3) | 20d  +1.0% up  66% (ref +0.7%, pctile  19, halves +0.9/+1.1) | 60d  +3.4% up  73% (ref +1.9%, pctile  23, halves +3.3/+3.4) |
+A / C                                67d  16 starts | 5d  +1.0% up  67% (ref +0.3%, pctile  85, halves +0.4/+2.4) | 20d  +0.6% up  54% (ref +1.0%, pctile  35, halves -2.7/+9.6) | 60d  -2.4% up  46% (ref +3.3%, pctile   2, halves -10.0/+18.5) |
+A / D                               229d  47 starts | 5d  -0.3% up  52% (ref +0.3%, pctile   3, halves -1.0/+0.3) | 20d  +0.1% up  60% (ref +1.1%, pctile   9, halves -2.2/+1.9) | 60d  +2.5% up  63% (ref +3.3%, pctile  20, halves +1.0/+3.6) |
+B / A                                35d   5 starts | 5d  -0.1% up  51% (ref -0.6%, pctile  25, halves -0.4/+0.3) | 20d  +2.9% up  91% (ref -3.0%, pctile  70, halves +0.9/+6.3) | 60d  +7.7% up  94% (ref +0.2%, pctile  77, halves +2.7/+16.1) |
+C / A                                42d   7 starts | 5d  +0.7% up  67% (ref +0.1%, pctile  64, halves +1.4/+0.5) | 20d  +0.1% up  52% (ref +0.8%, pctile  26, halves +2.4/-0.4) | 60d  +6.5% up  86% (ref +0.7%, pctile  69, halves +1.9/+7.6) |
+C / C  same                         218d  30 starts | 5d  -0.0% up  56% (ref +0.8%, pctile  16, halves +0.2/-0.3) | 20d  +0.7% up  61% (ref +0.7%, pctile  24, halves +1.1/+0.1) | 60d  +0.5% up  59% (ref +5.6%, pctile   7, halves +1.8/-1.3) |
+D / A                                66d  21 starts | 5d  -0.2% up  48% (ref +0.6%, pctile  22, halves +0.3/-1.3) | 20d  +1.9% up  79% (ref +2.1%, pctile  68, halves +2.0/+1.4) | 60d  +3.8% up  74% (ref +6.0%, pctile  49, halves +4.0/+3.1) |
+D / D  same                         560d  63 starts | 5d  +0.6% up  63% (ref +0.2%, pctile  90, halves +0.5/+0.8) | 20d  +2.5% up  76% (ref +1.1%, pctile  97, halves +2.6/+2.4) | 60d  +5.6% up  81% (ref +6.3%, pctile  91, halves +3.9/+7.4) |
+D / E                               108d  22 starts | 5d  +0.6% up  57% (ref +0.5%, pctile  66, halves +0.8/+0.3) | 20d  +0.6% up  52% (ref +2.4%, pctile  29, halves +0.9/+0.2) | 60d  +6.7% up  74% (ref +5.6%, pctile  84, halves +2.3/+10.9) |
+E / E  same                         144d  15 starts | 5d  +0.9% up  61% (ref +0.1%, pctile  93, halves +1.6/+0.6) | 20d  +2.6% up  60% (ref +2.0%, pctile  85, halves +2.3/+2.8) | 60d +10.9% up  78% (ref +6.3%, pctile 100, halves +8.1/+13.0) |
+E / F                               113d  12 starts | 5d  -0.0% up  53% (ref +0.8%, pctile  24, halves -0.4/+0.8) | 20d  +2.0% up  59% (ref +2.5%, pctile  64, halves +1.1/+4.2) | 60d  +6.6% up  78% (ref +9.6%, pctile  84, halves +6.9/+5.8) |
+F / C                                34d  16 starts | 5d  +0.8% up  47% (ref +0.3%, pctile  73, halves -0.6/+2.9) | 20d  +3.6% up  76% (ref +1.5%, pctile  90, halves +2.3/+6.0) | 60d  +7.7% up  88% (ref +3.0%, pctile  87, halves +4.4/+13.5) |
+F / F  same                         317d  28 starts | 5d  +0.2% up  55% (ref +1.3%, pctile  26, halves +0.3/+0.1) | 20d  +1.3% up  62% (ref +4.1%, pctile  50, halves +1.0/+1.8) | 60d  +2.9% up  60% (ref +7.9%, pctile  27, halves +2.1/+3.8) |
+--- direction
+QQEW weaker                         578d  90 starts | 5d  +0.2% up  56% (ref +0.3%, pctile  22, halves -0.1/+0.6) | 20d  +0.9% up  59% (ref +1.3%, pctile  26, halves -0.6/+2.8) | 60d  +4.0% up  67% (ref +3.8%, pctile  49, halves +1.0/+7.5) |
+QQEW stronger                       229d  54 starts | 5d  +0.4% up  54% (ref +0.3%, pctile  56, halves +0.3/+0.6) | 20d  +2.2% up  75% (ref +1.3%, pctile  84, halves +2.4/+1.9) | 60d  +6.1% up  86% (ref +3.8%, pctile  84, halves +4.3/+8.6) |
+same state                         4149d 132 starts | 5d  +0.3% up  60% (ref +0.3%, pctile  72, halves +0.3/+0.4) | 20d  +1.3% up  66% (ref +1.3%, pctile  58, halves +1.2/+1.4) | 60d  +3.7% up  73% (ref +3.8%, pctile  35, halves +3.3/+4.1) |
+QQQ A, QQEW not A                   322d  62 starts | 5d  +0.2% up  58% (ref +0.3%, pctile  27, halves -0.3/+0.7) | 20d  +0.7% up  62% (ref +1.0%, pctile  20, halves -1.7/+3.2) | 60d  +1.9% up  62% (ref +3.4%, pctile   6, halves -2.1/+6.0) |
+QQQ E/F, QQEW A-D                    80d  27 starts | 5d  +0.7% up  50% (ref +0.4%, pctile  77, halves +0.1/+1.9) | 20d  +2.9% up  75% (ref +1.8%, pctile  89, halves +2.9/+2.9) | 60d  +6.5% up  92% (ref +5.4%, pctile  87, halves +5.0/+10.1) |
+QQQ B/C, QQEW A/D                    78d  11 starts | 5d  +0.4% up  60% (ref -0.0%, pctile  50, halves +0.1/+0.5) | 20d  +1.5% up  71% (ref +0.2%, pctile  49, halves +1.3/+1.6) | 60d  +7.2% up  90% (ref +0.5%, pctile  75, halves +2.5/+10.2) |
+--- first day of the gap only
+QQEW drops out of A while QQQ stays A        n  30 5d mean +0.4% median +1.1% up 67% | 20d mean +0.5% median -0.0% up 50% | 60d mean +1.3% median +4.0% up 52%
+QQQ drops out of A while QQEW stays A        n  18 5d mean -0.5% median -0.2% up 44% | 20d mean +1.3% median +1.9% up 72% | 60d mean +4.8% median +5.3% up 72%
+QQEW leaves E/F first (QQQ still E/F)        n  19 5d mean +0.6% median +1.2% up 58% | 20d mean -0.3% median -0.7% up 39% | 60d mean +3.6% median +5.5% up 83%
+QQQ leaves E/F first (QQEW still E/F)        n   6 5d mean -3.1% median -3.3% up 33% | 20d mean -3.3% median -2.7% up 33% | 60d mean -3.0% median -5.2% up 17%
+any QQQ drop out of A                        n  71 5d mean +0.4% median +0.6% up 59% | 20d mean +1.4% median +2.6% up 66% | 60d mean +4.1% median +6.1% up 74%
+--- after QQEW leaves A first: what QQQ does
+{'QQQ follows': 19, 'QQEW comes back': 11, 'open': 0} median days 4.0
+after QQEW leaves E/F first: {'QQQ follows up': 12, 'QQEW falls back': 7, 'open': 0}
+--- QQQ C with QQEW B, starts:
+  2009-05-13 3d then A/A 5d +3.8% 20d +11.5% 60d +20.8%
+  2010-09-03 3d then A/A 5d +2.7% 20d +5.4% 60d +13.2%
+  2016-04-28 1d then F/C 5d -1.2% 20d +3.1% 60d +6.9%
+  2026-12-18 7d then running 5d +0.1% 20d +nan% 60d +nan%
