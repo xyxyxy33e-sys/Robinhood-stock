@@ -1,0 +1,38 @@
+live  53.9/2.161/-16.7 state shifts/yr 12.2
+confirm 2 of 4, both, wait max 5      49.0/1.994/-22.0 | real -0.167 15-20 -0.260 21-26 -0.092 07-15 +0.043 lag -0.131 | differs  2.6% shifts/yr 11.3
+confirm 2 of 4, both, wait max 10     48.7/1.986/-23.2 | real -0.175 15-20 -0.269 21-26 -0.099 07-15 +0.048 lag -0.124 | differs  3.2% shifts/yr 10.8
+confirm 2 of 4, both, wait max none   48.7/1.987/-23.2 | real -0.175 15-20 -0.279 21-26 -0.090 07-15 +0.063 lag -0.125 | differs  3.3% shifts/yr 10.7
+confirm 2 of 4, down, wait max 5      52.6/2.098/-19.4 | real -0.063 15-20 -0.107 21-26 -0.028 07-15 +0.029 lag -0.061 | differs  1.2% shifts/yr 11.6
+confirm 2 of 4, down, wait max 10     53.1/2.110/-19.4 | real -0.051 15-20 -0.103 21-26 -0.009 07-15 +0.029 lag -0.060 | differs  1.4% shifts/yr 11.3
+confirm 2 of 4, down, wait max none   51.9/2.079/-19.4 | real -0.083 15-20 -0.103 21-26 -0.067 07-15 +0.029 lag -0.062 | differs  1.5% shifts/yr 11.3
+confirm 2 of 4, up, wait max 5        50.3/2.056/-19.1 | real -0.105 15-20 -0.155 21-26 -0.064 07-15 +0.014 lag -0.072 | differs  1.3% shifts/yr 11.9
+confirm 2 of 4, up, wait max 10       49.5/2.036/-20.2 | real -0.126 15-20 -0.169 21-26 -0.091 07-15 +0.019 lag -0.065 | differs  1.8% shifts/yr 11.7
+confirm 2 of 4, up, wait max none     49.3/2.031/-20.2 | real -0.130 15-20 -0.178 21-26 -0.091 07-15 +0.034 lag -0.072 | differs  1.9% shifts/yr 11.6
+confirm 3 of 4, both, wait max 5      49.2/2.012/-21.5 | real -0.149 15-20 -0.150 21-26 -0.152 07-15 -0.010 lag -0.197 | differs  6.1% shifts/yr 10.0
+confirm 3 of 4, both, wait max 10     46.5/1.924/-23.2 | real -0.237 15-20 -0.225 21-26 -0.250 07-15 -0.029 lag -0.214 | differs  8.0% shifts/yr  9.0
+confirm 3 of 4, both, wait max none   45.3/1.892/-20.9 | real -0.270 15-20 -0.254 21-26 -0.285 07-15 +0.026 lag -0.235 | differs  9.2% shifts/yr  8.7
+confirm 3 of 4, down, wait max 5      52.1/2.089/-19.8 | real -0.073 15-20 -0.149 21-26 -0.011 07-15 -0.004 lag -0.132 | differs  3.4% shifts/yr 10.7
+confirm 3 of 4, down, wait max 10     50.7/2.032/-20.3 | real -0.130 15-20 -0.175 21-26 -0.094 07-15 -0.054 lag -0.151 | differs  4.3% shifts/yr 10.1
+confirm 3 of 4, down, wait max none   50.0/2.006/-17.9 | real -0.156 15-20 -0.163 21-26 -0.153 07-15 -0.065 lag -0.136 | differs  4.7% shifts/yr  9.9
+confirm 3 of 4, up, wait max 5        50.9/2.085/-18.1 | real -0.076 15-20 +0.000 21-26 -0.141 07-15 -0.006 lag -0.065 | differs  2.7% shifts/yr 11.5
+confirm 3 of 4, up, wait max 10       49.6/2.054/-19.3 | real -0.107 15-20 -0.049 21-26 -0.156 07-15 +0.019 lag -0.062 | differs  3.6% shifts/yr 11.2
+confirm 3 of 4, up, wait max none     47.8/2.011/-19.3 | real -0.150 15-20 -0.089 21-26 -0.200 07-15 +0.087 lag -0.108 | differs  4.6% shifts/yr 11.0
+confirm 4 of 4, both, wait max 5      47.7/1.969/-21.4 | real -0.192 15-20 -0.288 21-26 -0.114 07-15 -0.039 lag -0.237 | differs  8.6% shifts/yr  9.8
+confirm 4 of 4, both, wait max 10     43.8/1.854/-23.1 | real -0.307 15-20 -0.185 21-26 -0.421 07-15 -0.047 lag -0.292 | differs 11.9% shifts/yr  8.6
+confirm 4 of 4, both, wait max none   38.3/1.658/-23.2 | real -0.503 15-20 -0.272 21-26 -0.708 07-15 -0.056 lag -0.385 | differs 14.7% shifts/yr  7.6
+confirm 4 of 4, down, wait max 5      50.6/2.036/-20.5 | real -0.125 15-20 -0.277 21-26 +0.001 07-15 -0.001 lag -0.192 | differs  4.6% shifts/yr 10.7
+confirm 4 of 4, down, wait max 10     47.2/1.933/-21.0 | real -0.229 15-20 -0.232 21-26 -0.231 07-15 -0.054 lag -0.229 | differs  6.2% shifts/yr 10.0
+confirm 4 of 4, down, wait max none   42.5/1.767/-23.2 | real -0.394 15-20 -0.214 21-26 -0.556 07-15 -0.068 lag -0.283 | differs  7.9% shifts/yr  9.2
+confirm 4 of 4, up, wait max 5        51.0/2.097/-18.1 | real -0.065 15-20 -0.005 21-26 -0.116 07-15 -0.032 lag -0.039 | differs  4.2% shifts/yr 11.3
+confirm 4 of 4, up, wait max 10       50.2/2.086/-19.3 | real -0.076 15-20 +0.057 21-26 -0.188 07-15 -0.006 lag -0.058 | differs  6.3% shifts/yr 10.9
+confirm 4 of 4, up, wait max none     46.4/1.982/-19.3 | real -0.179 15-20 -0.048 21-26 -0.288 07-15 -0.003 lag -0.162 | differs  8.9% shifts/yr 10.5
+confirm 2 of 3, both, wait max 5      50.0/2.028/-22.0 | real -0.133 15-20 -0.184 21-26 -0.092 07-15 +0.048 lag -0.114 | differs  2.8% shifts/yr 11.1
+confirm 2 of 3, both, wait max none   49.7/2.021/-23.2 | real -0.140 15-20 -0.203 21-26 -0.090 07-15 +0.065 lag -0.108 | differs  3.7% shifts/yr 10.5
+confirm 3 of 3, both, wait max 5      47.2/1.940/-21.5 | real -0.221 15-20 -0.285 21-26 -0.171 07-15 -0.047 lag -0.218 | differs  7.5% shifts/yr  9.8
+confirm 3 of 3, both, wait max none   43.8/1.829/-20.9 | real -0.333 15-20 -0.363 21-26 -0.309 07-15 -0.032 lag -0.241 | differs 10.9% shifts/yr  8.3
+lead 2 of 4                           48.0/1.967/-18.4 | real -0.195 15-20 -0.163 21-26 -0.220 07-15 -0.063 lag -0.247 | differs 14.5% shifts/yr 10.1
+lead 3 of 4                           46.2/1.895/-24.7 | real -0.266 15-20 -0.299 21-26 -0.241 07-15 -0.095 lag -0.253 | differs 15.3% shifts/yr  8.6
+lead 2 of 3                           50.3/2.028/-18.7 | real -0.134 15-20 -0.201 21-26 -0.078 07-15 -0.020 lag -0.160 | differs  9.8% shifts/yr 10.9
+rank 2 of 4                           45.2/1.855/-19.3 | real -0.307 15-20 -0.266 21-26 -0.339 07-15 -0.043 lag -0.319 | differs 14.1% shifts/yr 12.1
+rank 3 of 4                           42.7/1.832/-18.4 | real -0.329 15-20 -0.246 21-26 -0.384 07-15 -0.176 lag -0.394 | differs 16.2% shifts/yr 14.5
+rank 2 of 3                           48.3/1.960/-21.7 | real -0.201 15-20 -0.212 21-26 -0.188 07-15 -0.053 lag -0.204 | differs  9.2% shifts/yr 12.9

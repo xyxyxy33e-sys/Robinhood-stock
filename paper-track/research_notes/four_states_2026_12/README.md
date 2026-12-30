@@ -8,3 +8,9 @@
   F with 2+ of 3 in A-D, 50% core +0.011, 10 spells, worse on 2007-15. Live 53.9% / 2.161 / -16.7.
 - Follow-up: more risk in D when none is weaker, x1.25: 57.3% / 2.186 / -17.7 (+0.024; +0.029, +0.018, +0.002 on 2007-15). Same on all D days 57.6% / 2.169 / -17.7. Mostly extra leverage (it goes past the 2.0x cap), deeper drawdown, and chosen after seeing the data.
 - 29 Dec 2026: QQQ C, QQEW B, SPY C, RSP D; none counted weaker.
+
+## Voting (2026-12-30, owner "2 or 3 states have shifted then we shift") - `vote.py`, `vote.log`, `vote_check.py`, `vote_check.log`
+37 forms (confirm a QQQ shift with 2, 3 or 4 of 4 votes; down only / up only; waiting 5, 10 or unlimited sessions; lead: go where 2 or 3 agree; rank; also without RSP). All worse on 2015-26, none passes.
+- Best: 2 of 4 for shifts down only, wait up to 10: 53.1% / 2.110 / -19.4. 2 of 4 both ways, 5 sessions: 49.0% / 1.994 / -22.0; 3 of 4: 49.2% / 2.012 / -21.5. Lead 2 of 4: 48.0% / 1.967; lead 3 of 4: 46.2% / 1.895 / -24.7. Live 53.9% / 2.161 / -16.7.
+- 2 of 4 delayed QQQ 27 times in 2015-26: helped 4, hurt 15, summed -32 points. 3 of 4: 52 times, helped 16, hurt 23, -33. The cost is late entry to A when QQQ turns first (Mar 2023 -8.2, Apr 2026 -11.9 with 3 of 4, May 2018 -6.7).
+- 2007-15 was slightly better with 2 of 4 (+0.04 to +0.06), so older data was kinder to it.
