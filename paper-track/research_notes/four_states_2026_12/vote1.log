@@ -1,0 +1,16 @@
+live  53.9/2.161/-16.7
+first mover        of 4          40.5/1.768/-23.4 | real -0.394 15-20 -0.237 21-26 -0.509 07-15 -0.245 lag -0.612 | differs 19.4% shifts/yr 22.9
+first mover        of 3          44.0/1.887/-18.0 | real -0.274 15-20 -0.179 21-26 -0.338 07-15 -0.224 lag -0.380 | differs 14.2% shifts/yr 20.0
+first mover        of QQQ+QQEW   47.0/1.983/-18.8 | real -0.178 15-20 -0.069 21-26 -0.266 07-15 -0.188 lag -0.295 | differs  8.2% shifts/yr 16.6
+first mover down   of 4          39.0/1.783/-16.7 | real -0.378 15-20 -0.253 21-26 -0.473 07-15 -0.256 lag -0.526 | differs 16.9% shifts/yr 17.9
+first mover down   of 3          42.3/1.876/-16.7 | real -0.285 15-20 -0.204 21-26 -0.342 07-15 -0.175 lag -0.381 | differs 11.8% shifts/yr 17.1
+first mover down   of QQQ+QQEW   45.8/1.958/-16.7 | real -0.203 15-20 -0.111 21-26 -0.279 07-15 -0.158 lag -0.255 | differs  6.5% shifts/yr 15.3
+first mover up     of 4          48.6/1.946/-26.9 | real -0.215 15-20 +0.020 21-26 -0.400 07-15 -0.028 lag -0.208 | differs  6.9% shifts/yr 14.0
+first mover up     of 3          52.9/2.098/-18.0 | real -0.064 15-20 +0.012 21-26 -0.121 07-15 -0.062 lag -0.055 | differs  5.0% shifts/yr 13.6
+first mover up     of QQQ+QQEW   53.8/2.153/-18.8 | real -0.008 15-20 +0.007 21-26 -0.021 07-15 -0.041 lag -0.044 | differs  2.1% shifts/yr 13.0
+weakest            of 4          38.6/1.808/-18.7 | real -0.353 15-20 -0.083 21-26 -0.571 07-15 -0.321 lag -0.543 | differs 23.5% shifts/yr 16.7
+weakest            of 3          40.0/1.827/-18.7 | real -0.335 15-20 -0.114 21-26 -0.506 07-15 -0.270 lag -0.380 | differs 17.7% shifts/yr 15.9
+weakest            of QQQ+QQEW   41.3/1.826/-18.7 | real -0.336 15-20 -0.149 21-26 -0.489 07-15 -0.205 lag -0.286 | differs 11.6% shifts/yr 14.7
+strongest          of 4          42.3/1.740/-32.6 | real -0.422 15-20 -0.169 21-26 -0.644 07-15 -0.070 lag -0.440 | differs 12.9% shifts/yr 11.3
+strongest          of 3          48.5/1.928/-17.9 | real -0.234 15-20 -0.191 21-26 -0.273 07-15 -0.093 lag -0.243 | differs 10.0% shifts/yr 11.4
+strongest          of QQQ+QQEW   52.5/2.065/-19.1 | real -0.096 15-20 -0.075 21-26 -0.112 07-15 -0.008 lag -0.140 | differs  4.6% shifts/yr 12.2

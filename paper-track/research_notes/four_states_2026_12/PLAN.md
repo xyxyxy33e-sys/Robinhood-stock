@@ -7,3 +7,12 @@ all risk scaled by 1 - 0.5 n/3. Pass: Sharpe +0.01 on 2015-26, both halves, 2007
 Voters: QQQ, QQEW, SPY, RSP (and the three without RSP). Forms: *confirm* = take QQQ's new state only when k voters (QQQ counts) have moved at least as far the same way, waiting at most
 5 / 10 sessions or without limit; the same for shifts down only and up only; *lead* = hold the last state until k voters are in one and the same state, then take it, QQQ or not;
 *rank* = the state that at least k voters are in or better than. k = 2, 3 (4). Same pass bar as above.
+
+1 of 4 (owner 2026-12-30 "Can be 1 of 4"): *first mover* = whenever any voter changes state, take its new state (down only / up only: only moves that way, the way back follows QQQ);
+*weakest* / *strongest* = the worst / best of the voters each day. Voters: all 4, without RSP, QQQ + QQEW. Same pass bar.
+
+Separate counts (owner 2026-12-30 "And separate downgrade and upgrade"): hold a state; downgrade when at least kd of the 4 voters are weaker than it (take the kd-th weakest voter's state),
+upgrade when at least ku are stronger (take the ku-th strongest); "QQQ" = QQQ alone decides that direction. Grid kd, ku in QQQ, 1, 2, 3, 4. Same pass bar.
+
+Added after vote2.py (its low counts flip daily while voters disagree, up to 93 shifts a year): *shift counting*. After each move, remember every voter's state; downgrade once kd voters have
+become weaker since then, upgrade once ku have become stronger (new state = QQQ's if QQQ is one of them, else the mildest of the movers'). When all four agree, take that state. Same grid and bar.
