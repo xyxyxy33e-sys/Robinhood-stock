@@ -1,0 +1,10 @@
+# QQQ, QQEW, SPY and RSP states together (2026-12-30, owner request) - research only, nothing adopted
+`PLAN.md` first, `four.py <json>` / `four.log`, `follow.py` / `follow.log` (picked after seeing four.log). Since 2007-03; "weaker" = worse state than QQQ.
+- All four in the same state on 65% of days (54% over the last 5 years).
+- QQQ after 20 days: all days +1.3%, up 66%; none of the three weaker +1.3% / 67%; one +1.9% / 65%; two +1.2% / 63%; all three -0.4% / 47% (254 days, 54 starts), but halves -2.2% to 2016, +5.3% from 2017.
+- QQQ in D is the one clear split: none weaker +2.9%, up 81% (538 days, 60 starts; halves +3.1 / +2.8); any weaker about +0.1%, up about 52% (220 days).
+  Most of it is already in the D gate: none weaker with the gate off +3.4%, up 85%; with the gate on -0.2%, up 59%. Any weaker with the gate off +1.4%, up 62% (98 days); gate on -0.9%, up 43%.
+- 21 trade rules, none passes. Average of four books 42.8% / 1.945; 3-of-4 majority 49.8% / 1.997; cutting A on weakness worse at every setting on 2015-26; D cut with 1+ or 2+ weaker +0.019 / +0.015 on 2015-26 but -0.06 on 2007-15, 9 and 5 spells;
+  F with 2+ of 3 in A-D, 50% core +0.011, 10 spells, worse on 2007-15. Live 53.9% / 2.161 / -16.7.
+- Follow-up: more risk in D when none is weaker, x1.25: 57.3% / 2.186 / -17.7 (+0.024; +0.029, +0.018, +0.002 on 2007-15). Same on all D days 57.6% / 2.169 / -17.7. Mostly extra leverage (it goes past the 2.0x cap), deeper drawdown, and chosen after seeing the data.
+- 29 Dec 2026: QQQ C, QQEW B, SPY C, RSP D; none counted weaker.

@@ -1,0 +1,9 @@
+live  53.9/2.161/-16.7
+D, none weaker   risk x1.25  57.3/2.186/-17.7 real +0.024 15-20 +0.029 21-26 +0.018 07-15 +0.002
+D, none weaker   risk x1.5  58.1/2.181/-17.7 real +0.019 15-20 +0.021 21-26 +0.015 07-15 -0.001
+all D days       risk x1.25  57.6/2.169/-17.7 real +0.007 15-20 +0.016 21-26 +0.000 07-15 +0.026
+all D days       risk x1.5  58.5/2.157/-17.7 real -0.004 15-20 -0.009 21-26 -0.002 07-15 +0.029
+QQQ D, none weaker, gate off: 463d, 20d +3.4% up 85%
+QQQ D, none weaker, gate on: 75d, 20d -0.2% up 59%
+QQQ D, any weaker, gate off: 98d, 20d +1.4% up 62%
+QQQ D, any weaker, gate on: 122d, 20d -0.9% up 43%
