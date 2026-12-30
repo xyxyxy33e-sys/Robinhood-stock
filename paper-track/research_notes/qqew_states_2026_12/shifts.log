@@ -1,0 +1,53 @@
+--- inside each QQQ state: QQQ next 20 days, mean / share up / days / starts, halves
+A QQEW weaker          +0.7% up  62%   322d  62 | -1.7 / +3.2
+A QQEW same or equal   +1.0% up  66%  2894d  76 | +0.9 / +1.1
+B QQEW same or equal   -3.2% up  29%    35d   8 | -3.2 / +nan
+B QQEW stronger        +3.1% up  92%    36d   5 | +0.9 / +6.5
+C QQEW same or equal   +0.9% up  62%   232d  33 | +1.4 / +0.1
+C QQEW stronger        +0.1% up  52%    42d   7 | +2.4 / -0.4
+D QQEW weaker          +0.7% up  53%   132d  28 | +0.3 / +1.0
+D QQEW same or equal   +2.5% up  76%   560d  64 | +2.6 / +2.4
+D QQEW stronger        +1.9% up  79%    66d  21 | +2.0 / +1.4
+E QQEW weaker          +2.0% up  59%   113d  12 | +1.1 / +4.2
+E QQEW same or equal   +2.6% up  60%   144d  15 | +2.3 / +2.8
+E QQEW stronger        +2.2% up  71%    42d  10 | +3.1 / -0.3
+F QQEW same or equal   +1.3% up  62%   317d  28 | +1.0 / +1.8
+F QQEW stronger        +4.1% up  80%    43d  18 | +3.3 / +6.0
+--- at each QQQ shift: had QQEW already moved that way? QQQ after 5 and 20 days (mean, share up, n)
+A->D  QQEW there: 5d  +0.5%  64% 20d  +1.7%  66% n 47      | not yet: 5d  -0.3%  50% 20d  +1.2%  71% n 14
+C->A  QQEW there: 5d  +1.6%  78% 20d  +3.1%  67% n  9      | not yet: 5d  +1.7% 100% 20d  +0.5%  67% n  3
+C->F  QQEW there: 5d  -0.0%  38% 20d  -2.5%  38% n 13      | not yet: 5d  -0.8%  25% 20d  +5.4% 100% n  4
+D->A  QQEW there: 5d  +0.0%  70% 20d  +1.5%  70% n 27      | not yet: 5d  +0.5%  54% 20d  +1.8%  77% n 26
+D->E  QQEW there: 5d  -0.9%  47% 20d  +0.1%  58% n 19      | not yet: 5d  +4.3% 100% 20d  +9.1% 100% n  2
+E->D  QQEW there: 5d  +1.1%  60% 20d  +1.3%  60% n  5      | not yet: 5d  -0.5%  57% 20d  +2.7%  43% n  7
+E->F  QQEW there: 5d  -2.5%  17% 20d  +7.0%  83% n  6      | not yet: 5d  +2.0%  67% 20d  +1.6%  50% n  3
+F->C  QQEW there: 5d  +0.5%  62% 20d  +2.8%  65% n 21      | not yet: 5d  -0.5%  67% 20d  -2.0%  67% n  3
+--- as trades, live  53.9/2.161/-16.7
+A, QQEW weaker: risk x0.5           49.6/2.097/-16.9 | real -0.065 15-20 -0.024 21-26 -0.098 07-15 -0.006 lag -0.038
+A, QQEW weaker: risk x0.0           45.3/1.971/-17.8 | real -0.190 15-20 -0.107 21-26 -0.258 07-15 -0.047 lag -0.125
+C, QQEW weaker: risk x0.5           53.7/2.157/-17.1 | real -0.004 15-20 +0.000 21-26 -0.007 07-15 -0.010 lag -0.005
+C, QQEW weaker: risk x0.0           53.6/2.153/-17.4 | real -0.008 15-20 +0.000 21-26 -0.015 07-15 -0.021 lag -0.011
+D, QQEW weaker: risk x0.5           53.2/2.170/-17.5 | real +0.009 15-20 +0.009 21-26 +0.006 07-15 -0.062 lag +0.017
+D, QQEW weaker: risk x0.0           52.5/2.157/-18.7 | real -0.005 15-20 +0.012 21-26 -0.022 07-15 -0.139 lag +0.010
+E, QQEW A-D: 50% core               54.2/2.172/-16.7 | real +0.011 15-20 +0.043 21-26 -0.016 07-15 +0.003 lag -0.009
+F, QQEW A-D: 50% core               54.6/2.181/-16.7 | real +0.019 15-20 -0.001 21-26 +0.036 07-15 -0.017 lag +0.014
+A->D: wait for QQEW, max 5          53.7/2.146/-17.9 | real -0.015 15-20 -0.013 21-26 -0.017 07-15 -0.005 lag -0.008
+A->D: wait for QQEW, max 10         53.5/2.139/-17.9 | real -0.023 15-20 -0.009 21-26 -0.033 07-15 -0.005 lag -0.011
+C->A: wait for QQEW, max 5          53.9/2.161/-16.7 | real +0.000 15-20 +0.000 21-26 +0.000 07-15 -0.021 lag +0.000
+C->A: wait for QQEW, max 10         53.9/2.161/-16.7 | real +0.000 15-20 +0.000 21-26 +0.000 07-15 -0.006 lag +0.000
+C->F: wait for QQEW, max 5          53.8/2.157/-17.2 | real -0.004 15-20 -0.001 21-26 -0.006 07-15 -0.005 lag +0.007
+C->F: wait for QQEW, max 10         54.2/2.169/-16.7 | real +0.008 15-20 -0.001 21-26 +0.016 07-15 -0.007 lag +0.010
+D->A: wait for QQEW, max 5          53.4/2.156/-16.7 | real -0.005 15-20 -0.012 21-26 -0.000 07-15 +0.013 lag -0.001
+D->A: wait for QQEW, max 10         53.1/2.153/-16.7 | real -0.008 15-20 -0.003 21-26 -0.013 07-15 +0.030 lag -0.004
+D->E: wait for QQEW, max 5          54.9/2.188/-16.7 | real +0.026 15-20 +0.057 21-26 +0.000 07-15 +0.006 lag +0.015
+D->E: wait for QQEW, max 10         54.9/2.188/-16.7 | real +0.026 15-20 +0.057 21-26 +0.000 07-15 +0.036 lag +0.015
+E->D: wait for QQEW, max 5          54.6/2.187/-16.7 | real +0.026 15-20 +0.052 21-26 +0.004 07-15 +0.000 lag +0.036
+E->D: wait for QQEW, max 10         54.2/2.175/-16.7 | real +0.014 15-20 +0.027 21-26 +0.004 07-15 +0.000 lag +0.034
+E->F: wait for QQEW, max 5          53.9/2.161/-16.7 | real -0.000 15-20 +0.000 21-26 -0.000 07-15 -0.001 lag -0.000
+E->F: wait for QQEW, max 10         53.9/2.161/-16.7 | real -0.000 15-20 +0.000 21-26 -0.000 07-15 -0.001 lag -0.000
+F->C: wait for QQEW, max 5          53.8/2.158/-17.2 | real -0.003 15-20 +0.000 21-26 -0.005 07-15 -0.002 lag -0.002
+F->C: wait for QQEW, max 10         53.8/2.158/-17.2 | real -0.003 15-20 +0.000 21-26 -0.005 07-15 -0.002 lag -0.002
+time-shifted QQEW, D->E: wait for QQEW, max 5 share at least as good: 2015-26 0%, worst window 0%
+time-shifted QQEW, D->E: wait for QQEW, max 10 share at least as good: 2015-26 0%, worst window 0%
+time-shifted QQEW, E->D: wait for QQEW, max 5 share at least as good: 2015-26 4%, worst window 50%
+time-shifted QQEW, E->D: wait for QQEW, max 10 share at least as good: 2015-26 5%, worst window 38%

@@ -14,3 +14,9 @@ Since 2007-03, 4,989 days, forward QQQ price return (all days: 20d +1.3%, up 66%
 - QQEW leaves A first 30 times: QQQ followed 19 times, QQEW came back 11 times, median 4 sessions; QQQ after 20 days: median 0.0%, up 50%. QQEW leaves E/F first 19 times: QQQ followed up 12 times; after 60 days up 83%.
 - Today's pair (QQQ C, QQEW B) had 3 earlier starts since 2007 (2009-05, 2010-09, 2016-04), QQQ up after 20 and 60 days each time: too few to use.
 - Matching rules in `run.py` (A needs QQEW A; D to cash on QQEW E/F; F to C on QQEW A-C) already failed.
+
+## By state and by state shift (2026-12-29) - `shifts.py`, `shifts.log`, `cases.py`, `cases.log`
+24 trade rules, none passes. Closest:
+- D->E, wait for QQEW: 54.9% / 2.188 / -16.7, but it changed 2 of 21 shifts since 2007 and all of the gain is one (3 Jun 2019, +7.7%). E->D, wait: 54.6% / 2.187, 7 of 12 shifts, nearly all of it Oct 2018 (+5.2%). The time-shift comparison does not rescue them: the case count is the limit.
+- F with QQEW in A-D, 50% core: 54.6% / 2.181, better in 2021-26 (+0.036) but not 2015-20 (-0.001) or 2007-15 (-0.017). QQQ after 20 days +4.1%, up 80%, against +1.3% / 62% for the rest of F (43 days, 18 starts). Most of this is already the live fast read.
+- A with QQEW weaker, risk halved: 49.6% / 2.097, worse in every window. D with QQEW weaker: QQQ up 53% after 20 days against 76% when the same, but halving risk there is +0.009 and worse in 2007-15; the D gate already uses QQEW.
