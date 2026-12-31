@@ -120,7 +120,24 @@
    }
   },
   "2026-12-31": {
-   "no_trade": "ask 2.60 is 289% above fair value 0.67"
+   "no_trade": "ask 2.60 is 289% above fair value 0.67",
+   "close": 7265.61,
+   "equity": 5277.6,
+   "compare": {
+    "bot-style tilt": [
+     626.2,
+     61.0
+    ],
+    "always call": [
+     626.2,
+     61.0
+    ],
+    "always put": [
+     426.2,
+     0
+    ],
+    "tilt_call_share": 0.62
+   }
   }
  }
 }
