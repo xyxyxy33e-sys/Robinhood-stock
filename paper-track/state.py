@@ -921,6 +921,40 @@ def effective_state(state, fast_state):
     return FAST_REENTRY_MAP.get((state, fast_state), state)
 
 
+# MAIN WINS ON A DOWNGRADE (owner 2026-12-31 "Put these two to live"; research_notes/macro_first_2026_12, setup MD).
+# When the main (50/200) state drops to a weaker one, the fast 20/100 read may not lift it (F -> C, B/C -> A) until
+# the fast read itself changes. Weaker is by rank: A, D, B/C, E, F. Few cases (8 since 2001): an owner decision,
+# not a proven gain. Applied through the fast read: a suppressed day carries FAST_SUPPRESSED, which lifts nothing.
+MAIN_WINS_ENABLED = True
+MAIN_WINS_FROM_SESSION = '2026-12-31'
+STATE_RANK = {'A': 0, 'D': 1, 'B': 2, 'C': 2, 'E': 3, 'F': 4}
+FAST_SUPPRESSED = 'F'
+
+
+def main_wins_series(dates, states, fast):
+    """{date: True while the main state overrules the fast read}. On when the main state drops a rank, kept until the
+    fast read changes or the main state moves without dropping. states: list by date; fast: {date: state}."""
+    out, on = {}, False
+    for i, d in enumerate(dates):
+        if i and states[i] != states[i - 1]:
+            on = STATE_RANK[states[i]] > STATE_RANK[states[i - 1]]
+        elif i and fast[d] != fast[dates[i - 1]]:
+            on = False
+        out[d] = on
+    return out
+
+
+def live_fast_states(dates, px, states=None, fast=None):
+    """compute_fast_states with the days on which the main state wins set to FAST_SUPPRESSED (from
+    MAIN_WINS_FROM_SESSION). Every live reading uses this one."""
+    fast = fast if fast is not None else compute_fast_states(dates, px)
+    if not MAIN_WINS_ENABLED:
+        return dict(fast)
+    states = states if states is not None else compute_states(dates, px)
+    won = main_wins_series(dates, states, fast)
+    return {d: FAST_SUPPRESSED if won[d] and d >= MAIN_WINS_FROM_SESSION else fast[d] for d in dates}
+
+
 # ---------------------------------------------------------------------------
 # EXTENSION TRIM -- added 2026-09-06 (paper-track/research_plan_gaps.py,
 # research_plan_gaps_r2.py; STRATEGY.md "Extension trim").
@@ -1158,13 +1192,13 @@ def a_trim_row(base, held):
     return (core, tqqq, 0.0, 0.0, 1.0 - core - tqqq)
 
 
-def a_trim_series(dates, px):
+def a_trim_series(dates, px, fast=None):
     """Per-date trim-v2 state over the whole history: {date: dict(eff, in_a,
     spell_start, base, raw, held)}. Pure function of the closes."""
     dates = list(dates)
     closes = [px[d] for d in dates]
     st = compute_states(dates, px)
-    fa = compute_fast_states(dates, px)
+    fa = fast if fast is not None else compute_fast_states(dates, px)
     gp = compute_extension_gaps(dates, px)
     n = EXTENSION_REENTRY_HIGH_N
     out = {}; held = 0; start = None; gapn = 0
@@ -1240,7 +1274,7 @@ def a_trim_state(dates, px, as_of=None, backfill=True):
         raise MissingOverlayInputs(
             f"a_trim_state: only {len(upto) - 1} sessions before {as_of}; need >= {A_TRIM_MIN_HISTORY} "
             f"for the regime classifier to converge -- pull more history")
-    out = a_trim_series(upto, px2)[as_of]
+    out = a_trim_series(upto, px2, live_fast_states(upto, px2))[as_of]
     if out['in_a']:
         k = upto.index(out['spell_start'])
         if k < A_TRIM_MIN_HISTORY:

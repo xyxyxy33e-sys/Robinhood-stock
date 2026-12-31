@@ -292,6 +292,11 @@ def check_fast_reentry():
         assert target_weights_with_voltarget(m, False, 0.15) == target_weights_with_voltarget(m, False, 0.15, fast_state=None)
     assert effective_state('C', 'A') == 'A' and effective_state('B', 'B') == 'A' and effective_state('F', 'C') == 'C'
     assert effective_state('F', 'D') == 'F' and effective_state('C', 'C') == 'C'
+    import state as _S                                   # main wins on a downgrade (owner 2026-12-31)
+    _d = ['2027-01-0%d' % k for k in range(1, 9)]; _st = ['C', 'F', 'F', 'F', 'F', 'A', 'B', 'B']; _f = dict(zip(_d, 'CCCDCAAB'))
+    assert list(_S.main_wins_series(_d, _st, _f).values()) == [False, True, True, False, False, False, True, False]
+    assert _S.effective_state('B', _S.FAST_SUPPRESSED) == 'B' and _S.effective_state('C', _S.FAST_SUPPRESSED) == 'C' \
+        and _S.effective_state('F', _S.FAST_SUPPRESSED) == 'F'
     print("OK: fast re-entry overlay touches only B/C/F, only adds exposure, and is a no-op without a fast reading")
 
 check_fast_reentry()

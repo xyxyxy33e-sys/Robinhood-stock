@@ -206,7 +206,8 @@ def reading(dates, qqq, qqew, as_of, qqq_high=None):
     qqq_high: QQQ intraday high up to the run (D gate on the high, 2026-11-11)."""
     i = dates.index(as_of)
     states_all = S.compute_states(dates, qqq)
-    fast_all = S.compute_fast_states(dates, qqq)
+    fast_raw = S.compute_fast_states(dates, qqq)
+    fast_all = S.live_fast_states(dates, qqq, states_all, fast_raw)     # main wins on a downgrade (owner 2026-12-31)
     gaps_all = S.compute_extension_gaps(dates, qqq)
     state, fast, gaps = states_all[i], fast_all[as_of], gaps_all[as_of]
     # deep-E leg with its hold-through-F latch (2026-11-23), replayed from the closes
@@ -222,7 +223,7 @@ def reading(dates, qqq, qqew, as_of, qqq_high=None):
     g200 = S.gate_gap200(gaps[200], qqq[as_of], qqq_high, as_of)
     gate = S.d_gate_active(state, br['pct'], g200)
     zone = S.d_zone_series(dates[:i + 1], qqq)[as_of] if eff == 'D' and not gate else None
-    return dict(date=as_of, state=state, fast=fast, eff=eff, gaps=gaps, micro=micro, vol=vol,
+    return dict(date=as_of, state=state, fast=fast, fast_raw=fast_raw[as_of], eff=eff, gaps=gaps, micro=micro, vol=vol,
                 d_zone=zone,                                      # buffered (2026-10-29)
                 d_zone_plain=S.d_zone(gaps) if eff == 'D' and not gate else None,
                 mult=S.vol_target_multiplier(vol), breadth_pct=br['pct'], x60=br['x60'],
@@ -707,7 +708,9 @@ def cmd_signal(inp, write=True):
     vz = vx if vx.get('available') else {}
     print(f"=== {today} {inp.get('time', '')} ET snapshot (15:5x proxy for the close) ===")
     prev_eff = '' if r['eff'] == rp['eff'] else f"  [prev effective {rp['eff']}]"
-    print(f"macro {r['state']} ({S.STATE_LABEL[r['state']]}), fast {r['fast']}, effective {r['eff']}{prev_eff}")
+    print(f"macro {r['state']} ({S.STATE_LABEL[r['state']]}), fast {r.get('fast_raw', r['fast'])}, effective {r['eff']}{prev_eff}")
+    if r.get('fast_raw', r['fast']) != r['fast']:
+        print(f"      main state wins: it dropped to {r['state']}, so the fast read ({r['fast_raw']}) may not lift it until the fast read changes")
     g = r['gaps']
     print(f"gaps 100/150/200: {g[100]*100:+.1f}% / {g[150]*100:+.1f}% / {g[200]*100:+.1f}%; trim votes raw "
           f"{r['raw_votes']} held {r['a_trim']['held']} (prev {rp['a_trim']['held']}); A spell from "
