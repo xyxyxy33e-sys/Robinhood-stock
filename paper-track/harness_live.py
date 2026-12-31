@@ -5,6 +5,7 @@ this module imports it and adds them as the default:
   1. gross cap 2.0x          (state.GROSS_CAP / apply_gross_cap; MC engine cfg['gross_cap'])
   2. volatility sleeve = VIXY at 35% of the cash leg (state.VIXM_INSTRUMENT / VIXM_CASH_SHARE),
      full VIXY history 2011- so it also runs on the proxy panel (off before 2011-01-04)
+  2c. from 2026-12-31: the main state wins on a downgrade (state.main_wins_series) and half risk in D while RSP is weaker than SPY
   2b. from 2026-12-24 the sleeve has a 15-session cap with buy-back (state.vixm_cap) and is off in full C (state.VIXM_OFF_FULL_C)
   3. D gate read on the day's high "L1" (state.DGATE_HIGH_ENABLED / gate_gap200): the gap-to-200d half of
      the gate reads max(close, high) against the 200-day SMA; the trade still fills at the close.
@@ -74,6 +75,36 @@ def highs(use_live=True):
     h = np.array([m[d] for d in _PD]) * _scale
     return np.maximum(h, Q0), 0
 
+def _main_wins(sg):
+    """signals with the main state winning on a downgrade (state.main_wins_series, live 2026-12-31): eff and the held trim votes."""
+    m, f = sg['macro'][0], sg['fast'][0]; L = 'ABCDEF'; ds = list(_PD)
+    won = S.main_wins_series(ds, [L[x] for x in m], {d: L[x] for d, x in zip(ds, f)}); w = np.array([won[d] for d in ds])
+    eff = np.where(w, m, sg['eff'][0]); px = Q0; T = len(px); held = np.zeros((1, T), np.int8); h = 0; gap = 0; vt = sg['votes'][0]
+    for t in range(T):
+        a = eff[t] == 0; gap = 0 if a else gap + 1
+        if not a and gap > S.A_SPELL_GAP_CARRY: h = 0
+        if a:
+            r = vt[t]; h = r if r > h else h - 1 if h > r and px[t] >= px[max(0, t - 14):t + 1].max() else h
+            held[0, t] = h
+    out = {k: v for k, v in sg.items() if not isinstance(k, tuple)}; out['eff'] = eff[None].astype(sg['eff'].dtype); out['held'] = held
+    return out
+
+def _rsp_weaker():
+    """per proxy-axis date: RSP ranks below SPY (rsp_rule.py); False before RSP has 200 sessions (2004-03)."""
+    import rsp_rule as RR
+    st = {}
+    for s in RR.FILES:
+        px = RR.load(s); px.update({r['date']: float(r[s]) for r in H.LC if r.get(s) and r['date'] > max(px)})
+        dd = sorted(px)
+        ms, fs = S.compute_states(dd, px), S.compute_fast_states(dd, px); st[s] = {d: S.STATE_RANK[S.effective_state(x, fs[d])] for d, x in zip(dd, ms)}
+    miss = [d for d in _PD if d >= '2004-03-01' and (d not in st['RSP'] or d not in st['SPY'])]
+    if len(miss) > 3 or any(d < _PD[-3] for d in miss): raise ValueError(f'SPY/RSP history has no close for {miss[:3]}')
+    last = False; out = np.zeros(len(_PD), bool)                       # at most the last 3 sessions may wait for Yahoo: carry
+    for i, d in enumerate(_PD):
+        if d >= '2004-03-01': last = st['RSP'][d] > st['SPY'][d] if d in st['RSP'] and d in st['SPY'] else last; out[i] = last
+    return out
+_RW = {}
+
 _SG = {}
 def signals(l1, use_live=True):
     """(proxy-axis signal dict, real-axis signal dict); L1 recomputes only the gap200 half of the gate."""
@@ -86,6 +117,7 @@ def signals(l1, use_live=True):
             with np.errstate(invalid='ignore'):
                 g = (H.sig['macro'][0] == 3) & (Hh / s200 - 1 < S.D_GATE_GAP200)
             gate_g = g[None]; sg['gate_g'] = gate_g; sg['gate'] = H.sig['gate_b'] | gate_g
+        if S.MAIN_WINS_ENABLED: sg = _main_wins(sg)
         _SG[k] = (sg, H.slice_sig(sg, H.OFF))
     return _SG[k]
 
@@ -178,6 +210,10 @@ def build(track='real', **kw):
         legs.append(pn['qqq']); W.append(x); names.append('qqq'); key = key + (sh > 0).astype(np.int64) * (10 ** (6 + j))
     legs.append(pn['cash']); W.append(cash - used); names.append('cash')
     W = np.stack(W, -1); L = np.stack(legs, -1)
+    if S.RSP_HALF_ENABLED:                                              # half risk in D while RSP is weaker (live 2026-12-31)
+        if not _RW: _RW[0] = _rsp_weaker()
+        hz = _RW[0][H.OFF if real else 0:] & (eff == 3) & ~gate; ix = [i for i, x in enumerate(names) if x in ('core', 'tqqq', 'qld', 'qqq')]
+        cut = W[np.ix_(hz, ix)] * (1 - S.RSP_HALF_SCALE); W[np.ix_(hz, ix)] -= cut; W[hz, -1] += cut.sum(1); key = key + hz.astype(np.int64) * 7 * 10 ** 11
     eqgross = (W[:, [i for i, n in enumerate(names) if n not in ('vixy', 'cash')]] *
                np.array([dict(core=1, tqqq=3, qld=2, xlu=1, qqq=1)[n] for n in names if n not in ('vixy', 'cash')])).sum(1)
     return dict(W=W, L=L, key=key, names=names, ds=ds, real=real, eff=eff, gate=gate, gross=eqgross, a_mask=amask, cfg=c)
