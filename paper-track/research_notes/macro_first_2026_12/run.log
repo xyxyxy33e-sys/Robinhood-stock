@@ -1,0 +1,19 @@
+live                        53.9/2.161/-16.7 | real +0.000 15-20 +0.000 21-26 +0.000 01-10 +0.000 10-15 +0.000 lag +0.000 | days differing 0, sum +0.0
+F until fast turns again    54.8/2.187/-16.7 | real +0.025 15-20 +0.056 21-26 +0.000 01-10 +0.003 10-15 -0.028 lag +0.014 | days differing 4, sum +6.7
+same, only from C           53.9/2.161/-16.7 | real +0.000 15-20 +0.000 21-26 +0.000 01-10 +0.003 10-15 +0.000 lag +0.000 | days differing 0, sum +0.0
+F for 3 sessions            54.8/2.187/-16.7 | real +0.025 15-20 +0.056 21-26 +0.000 01-10 -0.004 10-15 -0.028 lag +0.014 | days differing 4, sum +6.7
+F for 5 sessions            54.8/2.187/-16.7 | real +0.025 15-20 +0.056 21-26 +0.000 01-10 -0.003 10-15 -0.028 lag +0.014 | days differing 4, sum +6.7
+F for 10 sessions           54.8/2.187/-16.7 | real +0.025 15-20 +0.056 21-26 +0.000 01-10 +0.003 10-15 -0.028 lag +0.014 | days differing 4, sum +6.7
+half the core               54.1/2.169/-16.7 | real +0.008 15-20 +0.018 21-26 +0.000 01-10 +0.000 10-15 -0.014 lag +0.003 | days differing 4, sum +1.8
+no F->C lift at all         54.4/2.179/-17.6 | real +0.018 15-20 +0.028 21-26 +0.009 01-10 -0.015 10-15 -0.067 lag +0.011 | days differing 83, sum +4.0
+cases: macro turns F with the fast read already up
+  2001-04-24 from C   3d QQQ  +1.9% then C/C | 5d  +8.5% 20d +14.9%
+  2001-10-30 from C   2d QQQ  +5.9% then C/C | 5d +14.4% 20d +16.1%
+  2002-03-13 from C   8d QQQ  -4.1% then F/F | 5d  -2.8% 20d -11.0%
+  2008-12-18 from C   6d QQQ  -2.6% then F/F | 5d  -1.8% 20d  -5.7%
+  2010-07-21 from E   1d QQQ  +2.5% then C/C | 5d  +3.2% 20d  +2.0%
+  2012-12-13 from E   3d QQQ  +1.9% then B/C | 5d  +1.5% 20d  +2.5%
+  2018-12-03 from E   3d QQQ  -6.4% then F/F | 5d  -5.1% 20d -13.1%
+n 7 while held C: mean -0.1% up 4 | 5d mean +2.6% up 4 | 20d mean +0.8% up 4 | macro came back 4
+fast already up (your case) 26 days, QQQ next day -0.032%
+fast turned up later (bounce) 262 days, QQQ next day +0.134%
