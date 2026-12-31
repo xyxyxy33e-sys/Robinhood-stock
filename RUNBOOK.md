@@ -44,7 +44,7 @@ stop at once, fetch nothing and **write nothing** — on an early-close day `dat
 12:50 run's input and must not be overwritten. Exit 0: carry on with 1.1; its `QUOTES:` line is the symbol list for 1.1. (Holidays still exit 3 at 1.3.)
 
 1.1 **Fetch** (four calls, nothing else):
-- `get_equity_quotes` for the symbols on preflight's `QUOTES:` line (`live_run.py quotes` prints the same list): normally `QQQ QQEW SPY TQQQ QLD VIXY SQQQ BOXX VTI`, plus one ranked backup core ticker (IWB, then SCHX VV VONE ITOT SCHB) once the rotation is active -- VTI or a backup held, SPY inside a wash window, or the last core open not SPY (owner 2026-12-18). A held backup is quoted too. (XLU retired 2026-12-18: no quote, no close) (the core trades SPY from 2026-11-20, SPMO before, and rotates to VTI for wash sales from 2026-12-17, see 2.3b-core; the volatility sleeve trades VIXY from 2026-11-11, VIXM before)
+- `get_equity_quotes` for the symbols on preflight's `QUOTES:` line (`live_run.py quotes` prints the same list): normally `QQQ QQEW SPY TQQQ QLD VIXY SQQQ BOXX VTI RSP` (RSP from 2026-12-31: half-risk rule in D, `rsp_rule.py`; read only in state D, where a missing RSP price is a guard), plus one ranked backup core ticker (IWB, then SCHX VV VONE ITOT SCHB) once the rotation is active -- VTI or a backup held, SPY inside a wash window, or the last core open not SPY (owner 2026-12-18). A held backup is quoted too. (XLU retired 2026-12-18: no quote, no close) (the core trades SPY from 2026-11-20, SPMO before, and rotates to VTI for wash sales from 2026-12-17, see 2.3b-core; the volatility sleeve trades VIXY from 2026-11-11, VIXM before)
 - `get_index_quotes` for VIX, id `3b912aa2-88f9-4682-8ae3-e39520bdf4db`
 - `get_equity_positions` and `get_portfolio` for `576391551`
 - `get_equity_historicals` for `["QQQ"]`, interval `30minute`, start_time `<today>T14:30:00Z` (regular session):
@@ -116,7 +116,7 @@ Only after the orders are placed: one short line to the session ("traded / no tr
 
 2.3 **Record.** Write `data/runs/in/<today>-record.json`:
 ```json
-{"date": "<today>", "closes": {"<SYM>": <last_trade_price now, for every symbol `live_run.py quotes` prints (QQQ QQEW SPY TQQQ QLD VIXY SQQQ BOXX VTI, plus any backup core ticker), plus SPMO for the shadow tracks>},
+{"date": "<today>", "closes": {"<SYM>": <last_trade_price now, for every symbol `live_run.py quotes` prints (QQQ QQEW SPY TQQQ QLD VIXY SQQQ BOXX VTI RSP, plus any backup core ticker), plus SPMO for the shadow tracks>},
  "fills": [{"symbol": "...", "side": "buy|sell", "quantity": <cumulative_quantity>, "price": <average_price>}],
  "realized": [{"symbol": "SPY|VTI|<backup>", "realized_gain": <realized_gain>}],
  "session_lag": 0, "total_value": <get_portfolio total_value>}

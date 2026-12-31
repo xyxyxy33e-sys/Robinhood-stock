@@ -1626,6 +1626,28 @@ def check_preflight_and_fit_buys():
 check_preflight_and_fit_buys()
 
 
+def check_rsp_half():
+    """Half risk in D while RSP is weaker than SPY (owner 2026-12-31; rsp_rule.py, state.rsp_half)."""
+    import state as S, live_run as L, rsp_rule as RR
+    assert S.RSP_HALF_ENABLED and S.RSP_HALF_SCALE == 0.5 and S.RSP_HALF_FROM_SESSION == '2026-12-31' and 'RSP' in L.QUOTE_BASE
+    w = S.rsp_half((.26, .1, .16, 0, .168, 0, 0, .312))
+    assert abs(sum(w) - 1) < 1e-9 and [round(x, 3) for x in w] == [.13, .05, .08, 0, .168, 0, 0, .572]
+    S.validate_weights_live8('D', *w)
+    ds = ['%04d' % i for i in range(300)]
+    up, dn = {d: 100 + i for i, d in enumerate(ds)}, {d: 500 - i for i, d in enumerate(ds)}
+    assert RR.weaker(ds[-1], {}, ds[-5:], dict(SPY=up, RSP=dn)) == (True, 'SPY A / RSP F')
+    assert not RR.weaker(ds[-1], {}, ds[-5:], dict(SPY=dn, RSP=up))[0] and not RR.weaker(ds[-1], {}, ds[-5:], dict(SPY=up, RSP=up))[0]
+    hole = {d: v for d, v in up.items() if d != ds[-3]}
+    try:
+        RR.weaker(ds[-1], {}, ds[-5:], dict(SPY=up, RSP=hole)); raise AssertionError('a hole must raise')
+    except ValueError:
+        pass
+    print('OK: RSP half-risk rule in D -- weights, states and the missing-data guard')
+
+
+check_rsp_half()
+
+
 def check_core_rotation():
     """Core SPY/VTI rotation for wash sales (owner 2026-12-16, live from the 2026-12-17 session; core_rotation.py):
     the core opens in the first candidate with no loss sale inside 30 days, stays in a held ticker, never holds both;

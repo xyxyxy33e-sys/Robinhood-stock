@@ -31,6 +31,7 @@ YAHOO_FILES = {
     'qld_ohlc.csv':          ('QLD',  ['d', 'o', 'h', 'l', 'c']),
     'QQEW_daily_ext.csv':    ('QQEW', ['d', 'c']),
     'spy_long_history.csv':  ('SPY',  ['d', 'c']),
+    'rsp_long_history.csv':  ('RSP',  ['d', 'c']),      # half-risk rule in D (rsp_rule.py, 2026-12-31)
     'vixm_daily.csv':        ('VIXM', ['d', 'c']),
 }
 FRED_FILES = {   # file -> FRED series id

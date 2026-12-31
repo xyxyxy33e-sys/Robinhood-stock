@@ -2208,6 +2208,19 @@ def to_live8(w7, sqqq_on):
 LIVE_LEGS_NOW = ('core', 'tqqq', 'qld', 'vixm', 'qqq', 'sqqq', 'cash')
 
 
+# HALF RISK IN D WHILE RSP IS WEAKER THAN SPY (owner 2026-12-31; rsp_rule.py reads the states)
+RSP_HALF_ENABLED = True
+RSP_HALF_FROM_SESSION = '2026-12-31'
+RSP_HALF_SCALE = 0.5
+
+
+def rsp_half(w8):
+    """8-leg live target with the risk legs (core, TQQQ, QLD, QQQ) halved into cash. VIXY keeps its size."""
+    core, tqqq, qld, xlu, vixm, qqq, sqqq, cash = w8
+    k = RSP_HALF_SCALE
+    return (core * k, tqqq * k, qld * k, xlu, vixm, qqq * k, sqqq, cash + (core + tqqq + qld + qqq) * (1 - k))
+
+
 def drop_xlu(w8, tol=1e-9):
     """8-leg live target (LIVE_LEGS8) -> the 7-leg book without XLU (LIVE_LEGS_NOW)."""
     if abs(w8[3]) > tol:

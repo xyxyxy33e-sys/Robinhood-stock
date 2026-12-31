@@ -45,7 +45,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import state as S                 # noqa: E402
 import breadth_tracker as BT      # noqa: E402
-import core_rotation as CR        # noqa: E402
+import core_rotation as CR
+import rsp_rule as RR        # noqa: E402
 import cash_sweep as CS           # noqa: E402
 import deposit_plan as DP         # noqa: E402
 import drawdown_tracker as DT     # noqa: E402
@@ -111,7 +112,8 @@ LEGS5 = ('SPMO', 'TQQQ', 'QLD', 'XLU', 'BOXX')             # shadow tracks / old
 SYMS = ('QQQ', 'QQEW') + tuple(l for l in LEGS if l not in ('QQQ', 'QQEW'))
 SYMS = SYMS + tuple(l for l in ('VIXM', 'SPMO') if l not in SYMS)   # legacy columns: VIXM (sleeve until 2026-11-10), SPMO (core until 2026-11-19; shadow tracks)
 SYMS = SYMS + tuple(l for l in S.CORE_CANDIDATES if l not in SYMS)  # core rotation (2026-12-17): VTI alongside SPY; ranked backups (2026-12-18) quoted only when active
-QUOTE_BASE = ('QQQ', 'QQEW') + tuple(l for l in LEGS if l not in ('QQQ', 'QQEW')) + ('VTI',)
+QUOTE_BASE = ('QQQ', 'QQEW') + tuple(l for l in LEGS if l not in ('QQQ', 'QQEW')) + ('VTI', 'RSP')   # RSP: rsp_rule.py
+RSP_NOW = {}     # SPY and RSP quotes of the run in progress, for rsp_rule (set by cmd_signal)
 # Funding-policy triggers (drawdown tiers, D/E/F -> A/B/C turn) and their margin draws:
 # OFF from 2026-10-19 (owner: "remove the funding trigger"). The drawdown log still
 # records the tiers (drawdown_tracker); nothing is pushed and nothing is borrowed.
@@ -223,7 +225,13 @@ def reading(dates, qqq, qqew, as_of, qqq_high=None):
     g200 = S.gate_gap200(gaps[200], qqq[as_of], qqq_high, as_of)
     gate = S.d_gate_active(state, br['pct'], g200)
     zone = S.d_zone_series(dates[:i + 1], qqq)[as_of] if eff == 'D' and not gate else None
-    return dict(date=as_of, state=state, fast=fast, fast_raw=fast_raw[as_of], eff=eff, gaps=gaps, micro=micro, vol=vol,
+    rw, rnote, rerr = False, '', None
+    if S.RSP_HALF_ENABLED and as_of >= S.RSP_HALF_FROM_SESSION and eff == 'D' and not gate:
+        try:
+            rw, rnote = RR.weaker(as_of, RSP_NOW, dates[max(0, i - 200):i + 1])
+        except Exception as e:   # noqa: BLE001  -- cmd_signal turns this into a guard
+            rerr = str(e)
+    return dict(rsp_weaker=rw, rsp_note=rnote, rsp_err=rerr, date=as_of, state=state, fast=fast, fast_raw=fast_raw[as_of], eff=eff, gaps=gaps, micro=micro, vol=vol,
                 d_zone=zone,                                      # buffered (2026-10-29)
                 d_zone_plain=S.d_zone(gaps) if eff == 'D' and not gate else None,
                 mult=S.vol_target_multiplier(vol), breadth_pct=br['pct'], x60=br['x60'],
@@ -262,7 +270,8 @@ def weights7(r, vx):
 
 def weights8(r, vx):
     """The live weights from 2026-12-18: weights7 plus SQQQ on breadth-gated D days, LEGS8 order."""
-    return S.to_live8(weights7(r, vx), S.sqqq_gate_active(r['state'], r['eff'], r.get('breadth_pct'), r['date']))
+    w = S.to_live8(weights7(r, vx), S.sqqq_gate_active(r['state'], r['eff'], r.get('breadth_pct'), r['date']))
+    return S.rsp_half(w) if r.get('rsp_weaker') else w
 
 
 def weights_live(r, vx):
@@ -492,6 +501,9 @@ def cmd_signal(inp, write=True):
             save_highs(hi)
     elif today >= S.DGATE_HIGH_FROM_SESSION and S.DGATE_HIGH_ENABLED:
         notes.append('qqq_high missing from the input: D gate read on the 15:50 price only')
+    RSP_NOW.clear()
+    RSP_NOW.update({s: dict(last=q[s].get('last'), close=q[s].get('close'), close_date=q[s].get('close_date'), date=today)
+                    for s in ('SPY', 'RSP') if s in q})
     r = reading(dates, qqq, qqew, today, qqq_high=hi.get(today))
     rp = reading(dates[:-1], {d: v for d, v in qqq.items() if d != today},
                  {d: v for d, v in qqew.items() if d != today}, prev, qqq_high=hi.get(prev))
@@ -539,6 +551,8 @@ def cmd_signal(inp, write=True):
             raise Guard(f"VIX DATA MISSING: nothing traded, all positions kept ({vx.get('reason')})")
         if core_err:
             raise Guard(core_err)
+        if r.get('rsp_err'):
+            raise Guard(f"RSP DATA MISSING in state D: nothing traded ({r['rsp_err']})")
         if extra:
             raise Guard(f'positions outside the strategy legs: {extra} -- ask the owner (old dust such as XLU/IAU is not '
                         f'the band; anything else is not this strategy)')
@@ -623,6 +637,8 @@ def cmd_signal(inp, write=True):
             changed.append(f"held trim votes {rp['a_trim']['held']}->{r['a_trim']['held']}")
         if r['eff'] == rp['eff'] == 'A' and tuple(r['a_trim']['base']) != tuple(rp['a_trim']['base']):
             changed.append(f"A base {tuple(rp['a_trim']['base'])}->{tuple(r['a_trim']['base'])}")
+        if bool(r.get('rsp_weaker')) != bool(rp.get('rsp_weaker')) and r['eff'] == rp['eff'] == 'D':
+            changed.append(f"half risk in D {'on' if r['rsp_weaker'] else 'off'} ({r.get('rsp_note') or 'gate on'})")
         if r['d_gate'] != rp['d_gate']:
             changed.append(f"D gate {'on' if r['d_gate'] else 'off'}")
         if r.get('d_zone') != rp.get('d_zone') and r['eff'] == rp['eff'] == 'D':
@@ -711,6 +727,8 @@ def cmd_signal(inp, write=True):
     print(f"macro {r['state']} ({S.STATE_LABEL[r['state']]}), fast {r.get('fast_raw', r['fast'])}, effective {r['eff']}{prev_eff}")
     if r.get('fast_raw', r['fast']) != r['fast']:
         print(f"      main state wins: it dropped to {r['state']}, so the fast read ({r['fast_raw']}) may not lift it until the fast read changes")
+    if r.get('rsp_note'):
+        print(f"      {r['rsp_note']}: " + ('RSP is weaker, risk legs halved' if r['rsp_weaker'] else 'RSP is not weaker, full size'))
     g = r['gaps']
     print(f"gaps 100/150/200: {g[100]*100:+.1f}% / {g[150]*100:+.1f}% / {g[200]*100:+.1f}%; trim votes raw "
           f"{r['raw_votes']} held {r['a_trim']['held']} (prev {rp['a_trim']['held']}); A spell from "
@@ -847,7 +865,8 @@ def cmd_record(inp):
     # 2. closes cache (provisional; the next signal run overwrites with the official close)
     c = load_closes()
     for s, v in closes.items():
-        c[s][date] = v
+        if s in SYMS:                       # RSP is kept by refresh_data.py in data/rsp_long_history.csv
+            c[s][date] = v
     save_closes(c)
     # 3. NAV: the weights held into today (yesterday's target) x today's close-to-close returns
     prev = max(d for d in c['QQQ'] if d < date)
