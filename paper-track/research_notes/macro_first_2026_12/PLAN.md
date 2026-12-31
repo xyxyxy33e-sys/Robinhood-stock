@@ -12,3 +12,8 @@ Arms: after macro turns F from another state with the fast read already up, hold
 (1) Fast rises first (stronger than the state held) at each fast shift: follow it until the main read changes or the fast read weakens; by fast shift, by main state held, and for any fast upgrade.
 (2) Main rises first with the fast read still weaker: stay in the old state until the fast read confirms, max 5 or 10 sessions; by main shift and for any main upgrade.
 (3) Main rises: ignore the fast lift and use the main state only (no B/C -> A lift; no F -> C lift). Same pass bar.
+
+## Combine the higher-Sharpe setups (owner "Pick the higher sharpe setup from these tests and combine them") - written before the run
+Eight setups that beat live on 2015-26: MD main wins on a main downgrade; CD main C / fast D follow fast; CA main C / fast A follow main; CF fast C->F fast wins; DU fast rises in main D, follow; EW E->D waits for fast (5);
+RD half risk in D while RSP is weaker than SPY; QF half core in F while QQEW is A-D. All 256 mixes. They were picked for doing well on 2015-26, so the headline is biased: the test that counts is
+picking the best mix on one half (2015-20 or 2021-26, or 2001-15) and reading it on the other, plus the full bar. Conflicts: first setup in the list wins.

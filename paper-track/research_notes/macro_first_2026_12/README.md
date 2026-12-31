@@ -12,3 +12,9 @@
 - Fast rises first: follow it anywhere 53.4% / 2.144 / -22.7; while main is E 52.1% / 2.108 / -22.7; while main is D 54.7% / 2.178 / -16.7 (22 cases, but 2001-10 -0.117).
 - Main rises first, wait up to 5 sessions for the fast read: any rise 50.1% / 2.070 / -19.1 (64 cases); D->A 51.6% / 2.096; B->A 52.2% / 2.117; C->A 52.8% / 2.140; E->D 54.6% / 2.187 (11 cases, Oct 2018 +5.7; 2010-15 -0.052).
 - Taking out the live lifts: no B/C -> A lift 50.4% / 2.129 (467 days; better only on 2015-20); no F -> C lift 54.4% / 2.179 / -17.6 (worse on 2001-10 and 2010-15).
+
+## The higher-Sharpe setups combined (2026-12-31, owner request) - `combine.py`, `combine_eras.py` and logs
+Eight setups that beat live on 2015-26 (MD, CD, CA, CF, DU, EW, RD, QF; see PLAN.md), all 256 mixes. None passes; 255 beat live on 2015-26 because that is how the eight were picked.
+- All eight: 56.7% / 2.325 / -16.3, but Sharpe -0.349 on 2001-10 and -0.150 on 2010-15. 33.6 of the points come from 2018 and 2022; 2020, 2023 and 2025 are worse.
+- Cross-check: best mix on 2015-20 gives +0.080 on 2021-26 (better than only 30% of mixes), best on 2021-26 gives +0.058 on 2015-20 (48%). The setups were chosen on both halves, so even these are flattering.
+- Best mix on 2001-10 is MD+RD (main wins on a main downgrade; half risk in D while RSP is weaker than SPY): +0.055 on 2015-26, -0.03 or so on 2010-15. The only mild candidate; MD rests on 8 cases, RD on 9.
