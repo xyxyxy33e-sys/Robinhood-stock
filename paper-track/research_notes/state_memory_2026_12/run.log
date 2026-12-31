@@ -1,0 +1,8 @@
+no gap between run and close: {'real': '54.6/2.211/-16.7', '15-20': '56.7/2.320/-16.3', '21-26': '52.8/2.120/-16.7', '10-15': '30.8/1.312/-16.1', '01-10': '16.5/0.933/-22.6'}
+live (closes)      real 54.2/2.195/-17.7 15-20 56.1/2.298/-17.0 21-26 52.5/2.109/-17.3 10-15 30.5/1.300/-16.1 01-10 16.6/0.939/-22.6 | trades/yr 48.2 state changes/yr 13.2 undone next day/yr 0.80
+remember the run   real 54.0/2.191/-17.8 15-20 56.1/2.298/-17.0 21-26 52.2/2.101/-17.4 10-15 29.9/1.275/-18.3 01-10 16.0/0.908/-22.9 | trades/yr 47.8 state changes/yr 12.7 undone next day/yr 0.35
+real   Sharpe difference mean -0.005 (5-95% -0.025..+0.022), better on 28% of paths
+15-20  Sharpe difference mean -0.000 (5-95% -0.022..+0.050), better on 25% of paths
+21-26  Sharpe difference mean -0.008 (5-95% -0.033..+0.035), better on 22% of paths
+10-15  Sharpe difference mean -0.025 (5-95% -0.120..+0.023), better on 38% of paths
+01-10  Sharpe difference mean -0.030 (5-95% -0.062..+0.004), better on 8% of paths
