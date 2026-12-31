@@ -118,6 +118,9 @@
     ],
     "tilt_call_share": 0.64
    }
+  },
+  "2026-12-31": {
+   "no_trade": "ask 2.60 is 289% above fair value 0.67"
   }
  }
 }
