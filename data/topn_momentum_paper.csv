@@ -89,3 +89,9 @@ date,basket,nav,week_return,turnover,cost_bp,n_names,note
 2026-12-24,SPMO,0.847905,-0.004399,0,0,1,benchmark
 2026-12-24,QQQ,0.918138,0.004382,0,0,1,benchmark
 2026-12-24,SPY,0.956831,0.017585,0,0,1,benchmark
+2026-12-31,top5,0.755698,-0.049887,0.0288,0.1,5,weekly mark; last regular-session trades
+2026-12-31,top10,0.747333,-0.040071,0.0241,0.1,10,weekly mark; last regular-session trades
+2026-12-31,top15,0.766655,-0.035837,0.0236,0.1,15,weekly mark; last regular-session trades
+2026-12-31,SPMO,0.826707,-0.025000,0,0,1,benchmark
+2026-12-31,QQQ,0.893457,-0.026881,0,0,1,benchmark
+2026-12-31,SPY,0.934853,-0.022970,0,0,1,benchmark

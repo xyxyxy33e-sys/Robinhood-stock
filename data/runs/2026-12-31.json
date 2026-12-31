@@ -299,7 +299,7 @@
  "pushes": [
   "Regime shift: macro C -> F (established downtrend)"
  ],
- "status": "signal",
+ "status": "recorded",
  "input": {
   "date": "2026-12-31",
   "time": "15:50",
@@ -466,5 +466,54 @@
  "final_sweep": {
   "dollars": 1800.43,
   "buying_power": 1800.43
+ },
+ "record": {
+  "fills": [
+   {
+    "symbol": "SPY",
+    "side": "sell",
+    "quantity": 488,
+    "price": 722.21
+   },
+   {
+    "symbol": "SPY",
+    "side": "sell",
+    "quantity": 0.041406,
+    "price": 722.163
+   },
+   {
+    "symbol": "VIXY",
+    "side": "buy",
+    "quantity": 13224,
+    "price": 17.928
+   },
+   {
+    "symbol": "VIXY",
+    "side": "buy",
+    "quantity": 0.909861,
+    "price": 17.9258
+   },
+   {
+    "symbol": "BOXX",
+    "side": "buy",
+    "quantity": 948,
+    "price": 119.695
+   },
+   {
+    "symbol": "BOXX",
+    "side": "buy",
+    "quantity": 0.779949,
+    "price": 119.7
+   },
+   {
+    "symbol": "BOXX",
+    "side": "buy",
+    "quantity": 15.041186,
+    "price": 119.7
+   }
+  ],
+  "nav_return": -0.004669945055756279,
+  "tier": null,
+  "session_lag": 0
  }
 }

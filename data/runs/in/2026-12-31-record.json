@@ -1,0 +1,6 @@
+{"date": "2026-12-31", "closes": {"QQQ": 662.47, "QQEW": 146.99, "SPY": 723.11, "TQQQ": 50.07, "QLD": 73.56, "VIXY": 17.82, "SQQQ": 41.43, "BOXX": 119.69, "VTI": 356.36, "RSP": 213.34, "SPMO": 125.775},
+ "fills": [{"symbol": "SPY", "side": "sell", "quantity": 488, "price": 722.21}, {"symbol": "SPY", "side": "sell", "quantity": 0.041406, "price": 722.163},
+  {"symbol": "VIXY", "side": "buy", "quantity": 13224, "price": 17.928}, {"symbol": "VIXY", "side": "buy", "quantity": 0.909861, "price": 17.9258},
+  {"symbol": "BOXX", "side": "buy", "quantity": 948, "price": 119.695}, {"symbol": "BOXX", "side": "buy", "quantity": 0.779949, "price": 119.70}, {"symbol": "BOXX", "side": "buy", "quantity": 15.041186, "price": 119.70}],
+ "realized": [{"symbol": "SPY", "realized_gain": 1826.18}],
+ "session_lag": 0, "total_value": 679980.49}
