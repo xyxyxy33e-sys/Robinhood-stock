@@ -7,3 +7,8 @@ Arms: after macro turns F from another state with the fast read already up, hold
 (1) For every pair where the main and fast reads differ (20+ days since 2001): do the opposite of the live rule (live follows fast in B/C with fast A/B and in F with fast A-C; the main read elsewhere).
 (2) For every main-state shift down or up with the fast read disagreeing: main wins until the fast read next changes; and for downgrades of the fast read alone, fast wins until the main read next changes.
 (3) Blanket forms: main always wins; fast always wins; the weaker always wins; the stronger always wins; main wins on any main downgrade; fast wins on any fast downgrade. Same pass bar.
+
+## Rising (owner "What about uprising") - written before the run
+(1) Fast rises first (stronger than the state held) at each fast shift: follow it until the main read changes or the fast read weakens; by fast shift, by main state held, and for any fast upgrade.
+(2) Main rises first with the fast read still weaker: stay in the old state until the fast read confirms, max 5 or 10 sessions; by main shift and for any main upgrade.
+(3) Main rises: ignore the fast lift and use the main state only (no B/C -> A lift; no F -> C lift). Same pass bar.
